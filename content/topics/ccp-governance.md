@@ -14,7 +14,7 @@ noindex: false
 
 分析压力传导、组织控制、宣传与危机管理的实际机制。
 
-<div class="topic-hero-note"><strong>核心判断</strong><p>统治能力并不等于治理能力；短期控制工具的叠加，可能持续消耗长期组织信用。</p><small>11 篇相关文章 · 最近更新 2026-08-25</small></div>
+<div class="topic-hero-note"><strong>核心判断</strong><p>统治能力并不等于治理能力；短期控制工具的叠加，可能持续消耗长期组织信用。</p><small>12 篇相关文章 · 最近更新 2026-11-28</small></div>
 
 ## 推荐阅读顺序
 
@@ -25,6 +25,12 @@ noindex: false
 ## 全部相关文章
 
 <div class="knowledge-grid">
+<article class="knowledge-card" data-knowledge-card data-topics="ccp-governance" data-concepts="ruling-techniques crisis-management bureaucratic-shock order-evaporation fiscal-debt political-debt">
+  <p class="knowledge-card__meta"><span>2026-11-28</span><span>24 分钟阅读</span></p>
+  <h3><a href="/china/xi-political-transition">中国政治转轨的头号功臣：习近平</a></h3>
+  <p class="knowledge-card__summary">本文从组织结构、权力分配、财政体制和利益关系出发，分析习近平时代中共由合作分利向垂直管控转变的过程，结合重大政治案件、党政机构改革、财税政策及纪检监察数据，讨论体制内人员由政治合伙人向行政雇员转变的制度影响，以及这种变化与中国未来和平政治转轨之间的关系。</p>
+  <p class="knowledge-card__chips"><span>专题：中共统治术</span><span>概念：统治术</span></p>
+</article>
 <article class="knowledge-card" data-knowledge-card data-topics="ccp-governance" data-concepts="ruling-techniques crisis-management">
   <p class="knowledge-card__meta"><span>2026-08-25</span><span>8 分钟阅读</span></p>
   <h3><a href="/china/chengguan-power-logic">城管背后的权力逻辑：中共如何制度化统治，又如何灵活化治理</a></h3>

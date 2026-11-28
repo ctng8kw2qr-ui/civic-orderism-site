@@ -17,7 +17,7 @@ coverAlt: "一片裸露的台地地面向下收成一条阶梯状的通道，两
 <h1 class="inst4l-title">中国政治经济观察</h1>
 <p class="inst4l-lead">从政治权力、经济结构与官僚体系三个入口，观察中国正在发生的变化。</p>
 <p class="inst4-route__intro">本栏目不以一篇“解析中共”长文代替全栏目入口。最新观察、分类研究、专题与概念，分别提供不同的阅读路径。</p>
-<p class="inst4l-status">55 篇观察 · 更新至 2026-10-29</p>
+<p class="inst4l-status">56 篇观察 · 更新至 2026-11-28</p>
   </section>
 
   <figure class="v6-primary-visual">
@@ -31,6 +31,11 @@ coverAlt: "一片裸露的台地地面向下收成一条阶梯状的通道，两
 <p class="inst4l-section__desc">按文章真实发布日期排序；完整列表见“最新观察”。</p>
 </div>
 <div class="inst4l-list">
+<a class="inst4l-row" href="/china/xi-political-transition">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · ccp-governance</span><span class="inst4l-row__title">中国政治转轨的头号功臣：习近平</span></span>
+  <span class="inst4l-row__desc">本文从组织结构、权力分配、财政体制和利益关系出发，分析习近平时代中共由合作分利向垂直管控转变的过程，结合重大政治案件、党政机构改革、财税政策及纪检监察数据，讨论体制内人员由政治合伙人向行政雇员转变的制度影响，以及这种变化与中国未来和平政治转轨之间的关系。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/china/the-world-xi-jinping-sees">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-10-29 · xi-era</span><span class="inst4l-row__title">习近平眼中的世界</span></span>
   <span class="inst4l-row__desc">最高权力并不直接观察整个中国，而是通过官僚体系获得经过筛选的现实。本文从信息过滤、压力上交、问题放大与调查验证出发，分析风险认知如何塑造安全政策，又如何反过来改变官僚体系的信息生产。</span>
@@ -65,7 +70,7 @@ coverAlt: "一片裸露的台地地面向下收成一条阶梯状的通道，两
 <div class="inst4l-secindex">
   <a class="inst4l-secindex__item" href="/china/ccp-politics/">
     <span class="inst4l-secindex__num" aria-hidden="true">01</span>
-    <span class="inst4l-secindex__body"><span class="inst4l-secindex__title">中共政治</span><span class="inst4l-secindex__en" lang="en">CCP POLITICS</span><span class="inst4l-secindex__desc">33 篇 · 最高权力、组织运行与安全外交。</span></span>
+    <span class="inst4l-secindex__body"><span class="inst4l-secindex__title">中共政治</span><span class="inst4l-secindex__en" lang="en">CCP POLITICS</span><span class="inst4l-secindex__desc">34 篇 · 最高权力、组织运行与安全外交。</span></span>
   </a>
   <a class="inst4l-secindex__item" href="/china/china-economy/">
     <span class="inst4l-secindex__num" aria-hidden="true">02</span>
