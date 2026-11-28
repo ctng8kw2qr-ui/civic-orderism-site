@@ -15,7 +15,7 @@ noindex: false
 <p class="inst4-eyebrow">RESEARCH ARCHIVE</p>
 <h1 class="inst4l-title">全部研究</h1>
 <p class="inst4l-lead">按四个一级主栏目浏览全部已发布研究。需要按问题搜索时，可以使用页面上方的搜索入口。</p>
-<p class="inst4l-status">106 篇研究 · 4 个一级主栏目</p>
+<p class="inst4l-status">107 篇研究 · 4 个一级主栏目</p>
   </section>
 
 <section class="inst4l-section" id="01">
@@ -166,9 +166,14 @@ noindex: false
 <div class="inst4l-section__head">
 <p class="inst4-eyebrow">02 POLITICAL & ECONOMIC OBSERVATION</p>
 <h2 class="inst4l-section__title">政治经济观察</h2>
-<p class="inst4l-section__desc">55 篇研究 · 按真实发布日期排序</p>
+<p class="inst4l-section__desc">56 篇研究 · 按真实发布日期排序</p>
 </div>
 <div class="inst4l-list">
+<a class="inst4l-row" href="/china/xi-political-transition">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · 中共政治</span><span class="inst4l-row__title">中国政治转轨的头号功臣：习近平</span></span>
+  <span class="inst4l-row__desc">本文从组织结构、权力分配、财政体制和利益关系出发，分析习近平时代中共由合作分利向垂直管控转变的过程，结合重大政治案件、党政机构改革、财税政策及纪检监察数据，讨论体制内人员由政治合伙人向行政雇员转变的制度影响，以及这种变化与中国未来和平政治转轨之间的关系。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/china/the-world-xi-jinping-sees">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-10-29 · 中共政治</span><span class="inst4l-row__title">习近平眼中的世界</span></span>
   <span class="inst4l-row__desc">最高权力并不直接观察整个中国，而是通过官僚体系获得经过筛选的现实。本文从信息过滤、压力上交、问题放大与调查验证出发，分析风险认知如何塑造安全政策，又如何反过来改变官僚体系的信息生产。</span>

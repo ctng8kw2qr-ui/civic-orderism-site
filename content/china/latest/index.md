@@ -13,11 +13,16 @@ noindex: false
   <section class="inst4l-hero">
 <p class="inst4-eyebrow">LATEST · 中国政治经济观察</p>
 <h1 class="inst4l-title">最新观察</h1>
-<p class="inst4l-lead">按文章发布日期排序的全部观察，共 55 篇。</p>
+<p class="inst4l-lead">按文章发布日期排序的全部观察，共 56 篇。</p>
 <p class="inst4l-status">更新至 2026-10-29</p>
 </section>
 <section class="inst4l-section">
 <div class="inst4l-list">
+<a class="inst4l-row" href="/china/xi-political-transition">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · ccp-governance</span><span class="inst4l-row__title">中国政治转轨的头号功臣：习近平</span></span>
+  <span class="inst4l-row__desc">本文从组织结构、权力分配、财政体制和利益关系出发，分析习近平时代中共由合作分利向垂直管控转变的过程，结合重大政治案件、党政机构改革、财税政策及纪检监察数据，讨论体制内人员由政治合伙人向行政雇员转变的制度影响，以及这种变化与中国未来和平政治转轨之间的关系。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/china/the-world-xi-jinping-sees">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-10-29 · xi-era</span><span class="inst4l-row__title">习近平眼中的世界</span></span>
   <span class="inst4l-row__desc">最高权力并不直接观察整个中国，而是通过官僚体系获得经过筛选的现实。本文从信息过滤、压力上交、问题放大与调查验证出发，分析风险认知如何塑造安全政策，又如何反过来改变官僚体系的信息生产。</span>

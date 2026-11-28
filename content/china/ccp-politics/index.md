@@ -14,7 +14,7 @@ noindex: false
 <p class="inst4-eyebrow">POLITICAL &amp; ECONOMIC OBSERVATION · CCP POLITICS</p>
 <h1 class="inst4l-title">中共政治</h1>
 <p class="inst4l-lead">理解最高权力的形成与交接、中共组织如何运行，以及安全、外交与军事如何反过来塑造体制。</p>
-<p class="inst4l-status">33 篇研究 · 更新至 2026-10-29</p>
+<p class="inst4l-status">34 篇研究 · 更新至 2026-11-28</p>
 <p class="inst4l-link"><a href="/china/">返回中国政治经济观察 <span aria-hidden="true">→</span></a></p>
   </section>
 <section class="inst4l-section">
@@ -60,6 +60,11 @@ noindex: false
 <h2 class="inst4l-section__title">组织运行</h2>
 </div>
 <div class="inst4l-list">
+<a class="inst4l-row" href="/china/xi-political-transition">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · ccp-governance</span><span class="inst4l-row__title">中国政治转轨的头号功臣：习近平</span></span>
+  <span class="inst4l-row__desc">本文从组织结构、权力分配、财政体制和利益关系出发，分析习近平时代中共由合作分利向垂直管控转变的过程，结合重大政治案件、党政机构改革、财税政策及纪检监察数据，讨论体制内人员由政治合伙人向行政雇员转变的制度影响，以及这种变化与中国未来和平政治转轨之间的关系。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/china/chengguan-power-logic">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-08-25 · ccp-governance</span><span class="inst4l-row__title">城管背后的权力逻辑：中共如何制度化统治，又如何灵活化治理</span></span>
   <span class="inst4l-row__desc">城管的特殊之处，不在于它管什么，而在于它的权力如何形成。公民秩序主义认为，中共并不是按照社会治理需求平均制度化国家权力，而是按照政治价值对权力进行差序配置：越接近政治安全，权力越清晰、越集中；越接近日常治理，越强调综合、划转、下沉和灵活调用。</span>
