@@ -1,0 +1,126 @@
+/**
+ * Section sub-navigation — 栏目首页 / 二级分类页共用
+ * 一条细线 + 面包屑 + 横向二级入口。与首页同一套容器、字体和间距。
+ */
+
+.section-subnav {
+  box-sizing: border-box;
+  width: 100%;
+  border-bottom: 1px solid var(--v6-border);
+  background: var(--v6-background);
+}
+
+.section-subnav__inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: var(--v6-container);
+  margin: 0 auto;
+  padding: 1.05rem var(--v6-gutter) 0;
+}
+
+.section-subnav__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: var(--v6-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.section-subnav__crumbs a {
+  color: var(--v6-text-muted);
+  text-decoration: none;
+  background-image: none;
+}
+
+.section-subnav__crumbs a:hover,
+.section-subnav__crumbs a:focus-visible {
+  color: var(--v6-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.section-subnav__crumbs a[aria-current="page"] {
+  color: var(--v6-text-secondary);
+}
+
+.section-subnav__sep {
+  color: var(--v6-text-muted);
+  opacity: 0.55;
+}
+
+.section-subnav__current {
+  color: var(--v6-text-secondary);
+}
+
+.section-subnav__tabs {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.section-subnav__tabs > ul {
+  display: flex;
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section-subnav__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.1rem 0;
+  color: var(--v6-text-secondary);
+  font-size: 0.88rem;
+  font-weight: 480;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  background-image: none;
+}
+
+.section-subnav__tab:hover,
+.section-subnav__tab:focus-visible {
+  color: var(--v6-text-primary);
+}
+
+.section-subnav__tab[aria-current="page"] {
+  color: var(--v6-brand-text);
+  font-weight: 600;
+}
+
+.section-subnav__tab[aria-current="page"]::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--v6-brand);
+  content: "";
+}
+
+.section-subnav__tab:focus-visible {
+  outline: 2px solid var(--v6-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .section-subnav__inner {
+    padding-top: 0.85rem;
+  }
+
+  .section-subnav__tabs > ul {
+    gap: 1.1rem;
+  }
+
+  .section-subnav__tab {
+    min-height: 44px;
+  }
+}

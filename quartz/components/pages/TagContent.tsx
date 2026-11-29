@@ -143,13 +143,16 @@ export default ((opts?: Partial<TagContentOptions>) => {
 
       return (
         <div class="popover-hint" id="main-content" role="main" tabIndex={-1}>
-          <article class={classes}>{content}</article>
-          <div class="page-listing">
-            <p>
+          <header class="tag-index__head">
+            <h1 class="tag-index__title">{tag}</h1>
+            <p class="tag-index__count">
               {i18n(cfg.locale).pages.tagContent.itemsUnderTag({
                 count: pages.length,
               })}
             </p>
+          </header>
+          <article class={classes}>{content}</article>
+          <div class="page-listing">
             <div>
               <PageList {...listProps} sort={options?.sort} />
             </div>

@@ -428,22 +428,10 @@ body[data-page-kind="article"] {
     box-sizing: border-box;
     width: 100%;
     height: auto;
-    /* Editorial Cover 的 canonical 比例（见 assets/v6/SPEC.md 与
-       --v6-cover）。首页 Lead 使用同一 token，因此一套视觉即可同时服务
-       文章页与首页 Lead。社交卡片为 1200x630（--v6-cover-social），
-       与 canonical 差 0.25%，两者刻意分开定义。 */
-    aspect-ratio: var(--v6-cover);
-    object-fit: cover;
+    /* 封面按原始比例完整展示：现行 1.9:1 封面（1600x842）与 5:2 封面
+       （1600x640）都不被强制裁切或拉伸。首页 Lead 仍沿用 1.9:1 版式。 */
     border: 1px solid var(--v6-border);
     border-radius: var(--v6-radius-sm);
     background: var(--v6-surface-sunken);
-  }
-
-  /* One supplied cover artwork is 5:2. It is shown at its original
-     proportion instead of being cropped to the canonical 1.9:1 — the
-     override is scoped to that single asset, so every other cover keeps the
-     canonical treatment. */
-  .article-inst__cover img[src$="editorial-economic-future-horizon.webp"] {
-    aspect-ratio: 5 / 2;
   }
 }

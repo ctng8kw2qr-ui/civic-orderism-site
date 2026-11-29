@@ -329,3 +329,234 @@ body[data-page-kind="article"] {
     --official-nav-space: 118px;
   }
 }
+
+/**
+ * V6 — second-level navigation
+ * ================================================================
+ * 桌面端：一级栏目 hover / 键盘聚焦时展开轻量下拉，只列二级栏目。
+ * 移动端：一级栏目行右侧的展开按钮切换手风琴子列表。
+ * 两级之外不再展开，也不展示后台英文标识或技术路径。
+ */
+
+.v6-nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.v6-nav__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Desktop-only affordances are hidden by default and re-enabled below. */
+.v6-nav__group-toggle,
+.v6-nav__dropdown {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .v6-nav__item:hover > .v6-nav__dropdown,
+  .v6-nav__item:focus-within > .v6-nav__dropdown {
+    display: block;
+  }
+
+  .v6-nav__dropdown {
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--v6-space-sm));
+    z-index: 70;
+    min-width: 232px;
+    padding: var(--v6-space-md) var(--v6-space-md) 0.85rem;
+    border: 1px solid var(--v6-border);
+    border-top: 2px solid var(--v6-brand);
+    background: var(--v6-background);
+  }
+
+  /* Keep right-edge panels inside the viewport. */
+  .v6-nav__links > .v6-nav__item:nth-last-child(-n + 3) > .v6-nav__dropdown {
+    right: calc(-1 * var(--v6-space-sm));
+    left: auto;
+  }
+
+  .v6-nav__dropdown-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--v6-space-xs);
+  }
+
+  .v6-nav__dropdown-group + .v6-nav__dropdown-group {
+    padding-top: var(--v6-space-xs);
+    border-top: 1px solid var(--v6-border);
+  }
+
+  .v6-nav__dropdown-label {
+    margin: 0 0 0.25rem;
+    color: var(--v6-text-muted);
+    font-size: 0.66rem;
+    font-weight: var(--v6-weight-label);
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+  }
+
+  .v6-nav__dropdown-group--plain > .v6-nav__dropdown-label {
+    display: none;
+  }
+
+  .v6-nav__dropdown-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .v6-nav__sublink {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0.15rem 0;
+    color: var(--v6-text-secondary);
+    font-size: 0.88rem;
+    font-weight: 480;
+    line-height: 1.45;
+    text-decoration: none;
+    background-image: none;
+  }
+
+  .v6-nav__sublink:hover,
+  .v6-nav__sublink:focus-visible {
+    color: var(--v6-text-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  .v6-nav__sublink[aria-current="page"] {
+    color: var(--v6-brand-text);
+    font-weight: var(--v6-weight-strong);
+  }
+
+  .v6-nav__sublink:focus-visible,
+  .v6-nav__group-toggle:focus-visible {
+    outline: 2px solid var(--v6-focus);
+    outline-offset: var(--v6-nav-focus-offset);
+  }
+}
+
+/* ── Mobile accordion ─────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .v6-nav__item {
+    display: block;
+  }
+
+  .v6-nav__row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--v6-border);
+  }
+
+  .v6-nav__row > .v6-nav__link {
+    flex: 1 1 auto;
+    min-height: var(--v6-nav-mobile-row);
+    align-items: center;
+    border-bottom: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .v6-nav__group-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-height: var(--v6-nav-mobile-row);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--v6-text-muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .v6-nav__group-toggle-icon {
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .v6-nav__item.is-open .v6-nav__group-toggle-icon {
+    transform: rotate(-135deg);
+  }
+
+  .v6-nav__group-toggle:focus-visible {
+    outline: 2px solid var(--v6-focus);
+    outline-offset: var(--v6-nav-focus-offset);
+  }
+
+  /* On the drawer, hover/focus-within must not open the panel: only the
+     explicit accordion toggle does. */
+  .v6-nav__item:hover > .v6-nav__dropdown,
+  .v6-nav__item:focus-within > .v6-nav__dropdown {
+    display: none;
+  }
+
+  .v6-nav__item.is-open > .v6-nav__dropdown {
+    display: block;
+  }
+
+  .v6-nav__dropdown {
+    position: static;
+    padding: 0.1rem 0 0.55rem 0.9rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .v6-nav__dropdown-inner {
+    display: block;
+  }
+
+  .v6-nav__dropdown-group + .v6-nav__dropdown-group {
+    margin-top: 0.3rem;
+    padding-top: 0.3rem;
+    border-top: 1px solid var(--v6-border);
+  }
+
+  .v6-nav__dropdown-label {
+    display: none;
+  }
+
+  .v6-nav__dropdown-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .v6-nav__sublink {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.3rem 0.2rem;
+    border-bottom: 1px solid var(--v6-border);
+    color: var(--v6-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.45;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .v6-nav__sublink:last-child {
+    border-bottom: 0;
+  }
+
+  .v6-nav__sublink[aria-current="page"] {
+    color: var(--v6-brand-text);
+    font-weight: var(--v6-weight-strong);
+  }
+
+  .v6-nav__sublink:focus-visible {
+    outline: 2px solid var(--v6-focus);
+    outline-offset: var(--v6-nav-focus-offset);
+  }
+}

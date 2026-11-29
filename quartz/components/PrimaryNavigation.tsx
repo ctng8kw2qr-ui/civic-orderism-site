@@ -15,11 +15,24 @@ import contentMap from "../../data/phase2-content-map.json";
 /**
  * V6 — Institutional Editorial · Primary Navigation
  *
- * 保留正式内容 URL，按已批准的政治路线 / 观察 / 理论 / 人物 / 组织排序。
- * 组织建设保持指向既有 URL /preparation，不做 URL 迁移。
- * 董事会筹备属于组织建设内部项目，从该页与页脚进入，不再占用一级入口。
+ * 一级栏目保留正式内容 URL，二级栏目只作为「查看入口」出现：
+ *   - 桌面端：悬停 / 键盘聚焦展开的轻量下拉，仅展示二级栏目；
+ *   - 移动端：手风琴列表，点击一级栏目行右侧按钮展开二级栏目。
+ * 不在前台展示后台英文分类标识或文件路径；不改变任何既有 URL。
  */
-const navItems = navigation.primary;
+
+type NavChildLink = { label: string; href: string };
+type NavChildGroup = { group: string; links: NavChildLink[] };
+type NavChild = NavChildLink | NavChildGroup;
+
+type NavItem = {
+  label: string;
+  href: string;
+  match: string[];
+  children?: NavChild[];
+};
+
+const navItems = navigation.primary as NavItem[];
 const articleSectionNav = navigation.articleSectionNav as Record<
   string,
   string
@@ -35,6 +48,24 @@ const contentBySlug = new Map(
     contentMap.articles as Array<{ slug: string; primary_section?: string }>
   ).map((entry) => [entry.slug, entry]),
 );
+
+const normalizeHref = (href: string) =>
+  href.replace(/^\//, "").replace(/\/$/, "").replace(/\/index$/, "");
+
+function childGroups(item: NavItem): NavChildGroup[] {
+  if (!item.children) return [];
+  const groups: NavChildGroup[] = [];
+  const loose: NavChildLink[] = [];
+  for (const child of item.children) {
+    if ("links" in child) {
+      if (child.links.length > 0) groups.push(child);
+    } else {
+      loose.push(child);
+    }
+  }
+  if (loose.length > 0) groups.unshift({ group: "", links: loose });
+  return groups;
+}
 
 const PrimaryNavigation: QuartzComponent = ({
   fileData,
@@ -65,6 +96,8 @@ const PrimaryNavigation: QuartzComponent = ({
       (entry) => slug === entry || slug.startsWith(`${entry}/`),
     );
   };
+
+  const isChildCurrent = (href: string) => normalizeHref(href) === slug;
 
   return (
     <nav class="v6-nav" aria-label="主要导航">
@@ -108,15 +141,73 @@ const PrimaryNavigation: QuartzComponent = ({
         </button>
 
         <div class="v6-nav__links" id="v6-nav-links">
-          {navItems.map((item) => (
-            <a
-              class="v6-nav__link"
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item, index) => {
+            const active = isActive(item.href);
+            const groups = childGroups(item);
+            const subId = `v6-nav-sub-${index}`;
+            return (
+              <div
+                class={`v6-nav__item${active ? " is-active" : ""}${groups.length > 0 ? " has-children" : ""}`}
+              >
+                <div class="v6-nav__row">
+                  <a
+                    class="v6-nav__link"
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                  {groups.length > 0 ? (
+                    <button
+                      class="v6-nav__group-toggle"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls={subId}
+                      aria-label={`展开${item.label}子栏目`}
+                    >
+                      <span class="v6-nav__group-toggle-icon" aria-hidden="true" />
+                    </button>
+                  ) : null}
+                </div>
+                {groups.length > 0 ? (
+                  <div class="v6-nav__dropdown" id={subId}>
+                    <div class="v6-nav__dropdown-inner">
+                      {groups.map((group) => (
+                        <div
+                          class={
+                            group.group
+                              ? "v6-nav__dropdown-group"
+                              : "v6-nav__dropdown-group v6-nav__dropdown-group--plain"
+                          }
+                        >
+                          {group.group ? (
+                            <p class="v6-nav__dropdown-label">{group.group}</p>
+                          ) : null}
+                          <ul class="v6-nav__dropdown-list">
+                            {group.links.map((link) => (
+                              <li>
+                                <a
+                                  class="v6-nav__sublink"
+                                  href={link.href}
+                                  aria-current={
+                                    isChildCurrent(link.href)
+                                      ? "page"
+                                      : undefined
+                                  }
+                                >
+                                  {link.label}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
           <button
             class="v6-nav__search"
             type="button"

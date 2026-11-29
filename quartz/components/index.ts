@@ -32,6 +32,7 @@ import ConditionalRender from "./ConditionalRender";
 import ManualModals from "./ManualModals";
 import ArticleAttribution from "./ArticleAttribution";
 import PrimaryNavigation from "./PrimaryNavigation";
+import SectionSubnav from "./SectionSubnav";
 import KnowledgeSidebar from "./KnowledgeSidebar";
 import {
   ArticleContinueReading,
@@ -78,6 +79,7 @@ export {
   ManualModals,
   ArticleAttribution,
   PrimaryNavigation,
+  SectionSubnav,
   KnowledgeSidebar,
   ArticleContinueReading,
   ArticleCoreJudgmentCard,

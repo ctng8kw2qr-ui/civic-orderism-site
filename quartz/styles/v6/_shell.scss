@@ -1,0 +1,289 @@
+/**
+ * V6 — inner-page shell
+ * ================================================================
+ * 二级及以下页面的统一外壳：
+ *   1. 面包屑与列表页容器对齐首页容器（1200 + 边距），不再贴到视口左缘。
+ *   2. 正式文件页（公开承诺 / 隐私 / 版权 / 介绍手册）收窄阅读栏宽，
+ *      压低标题体量，统一版本、编号、修订记录等元信息的呈现。
+ *   3. 列表页正文与页脚保持同一左右边界。
+ */
+
+/* ── 1. 非文章页：面包屑对齐容器 ─────────────────────────────── */
+body:not([data-page-kind="article"]) {
+  .breadcrumb-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--v6-container);
+    margin: 0 auto;
+    padding: 0.95rem var(--v6-gutter) 0;
+    color: var(--v6-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .breadcrumb-container a,
+  .breadcrumb-current,
+  .breadcrumb-element p {
+    color: var(--v6-text-muted);
+    font-weight: 500;
+  }
+
+  .breadcrumb-container a:hover,
+  .breadcrumb-container a:focus-visible {
+    color: var(--v6-text-primary);
+  }
+}
+
+/* ── 2. 正式文件页：收窄阅读栏，回到文档排版 ─────────────────── */
+body:is(
+  [data-slug="about/commitments"],
+  [data-slug="privacy"],
+  [data-slug="copyright"],
+  [data-slug="introduction-manual"]
+) {
+  .inst4l {
+    max-width: calc(880px + 2 * var(--v6-gutter));
+    background: var(--v6-background);
+  }
+
+  .inst4l-hero {
+    padding-block: clamp(2.6rem, 5vw, 3.6rem) 1.6rem;
+  }
+
+  .inst4l .inst4l-title {
+    margin-top: 0.9rem;
+    font-size: clamp(1.9rem, 3.1vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  .inst4l .inst4l-lead {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .inst4l .inst4l-status {
+    margin-top: 1.1rem;
+    font-size: 0.8rem;
+  }
+
+  .inst4l .inst4l-section {
+    padding-block: 2rem;
+    border-top: 1px solid var(--v6-border);
+  }
+
+  .inst4l .inst4l-section__title {
+    font-size: 1.24rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .inst4l .inst4l-section p {
+    font-size: 0.98rem;
+    line-height: 1.85;
+  }
+
+  .inst4l .inst4l-section__head {
+    max-width: none;
+  }
+
+  /* 版本行 / 编号 / 修订记录：文档元信息，不再做成彩色块。 */
+  .inst4l .inst4l-commitments__meta {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.3rem 1.4rem;
+    margin: 1.4rem 0 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--v6-border);
+    color: var(--v6-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .inst4l .inst4l-commitments__meta dt {
+    font-weight: 600;
+  }
+
+  .inst4l .inst4l-commitments__meta dd {
+    margin: 0;
+  }
+
+  .inst4l .inst4l-statement {
+    max-width: 40em;
+    margin-top: 1.4rem;
+    padding: 0.9rem 0 0.9rem 1.1rem;
+    border-left: 2px solid var(--v6-brand);
+    color: var(--v6-text-primary);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.75;
+  }
+}
+
+/* ── 3. 列表 / 标签页正文与容器对齐 ─────────────────────────── */
+body:not([data-page-kind="article"]) .center > .page-body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--v6-container);
+  margin-inline: auto;
+  padding-inline: var(--v6-gutter);
+}
+
+@media (max-width: 800px) {
+  body:not([data-page-kind="article"]) .breadcrumb-container {
+    padding-top: 0.7rem;
+  }
+}
+
+/* ── 4. 去掉空的左右侧栏，让内容回到页面中线 ─────────────────────
+   当前 Quartz 布局仍输出空的 .left/.right sidebar 占位，导致文章、
+   栏目页整体向左偏移、右侧留下 272px 空白。这里只在非首页移除空栏，
+   首页继续使用自己的版式规则。 */
+body:not([data-slug="index"]) {
+  .page > #quartz-body {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+
+  .left.sidebar,
+  .right.sidebar {
+    display: none;
+  }
+
+  .center {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* ── 5. 文章页单栏阅读 ──────────────────────────────────────────
+   旧规则为「右侧目录栏」保留了 flex 布局与 17rem 空侧栏，导致正文
+   整体左偏。现在目录只保留正文上方可折叠的目录，文章页回到单栏
+   居中阅读：760px 阅读宽度，页面左右留白对称。 */
+html body[data-page-kind="article"] {
+  .page > #quartz-body {
+    display: block !important;
+    padding: var(--official-nav-space) 0 0 !important;
+  }
+
+  .page > #quartz-body .center {
+    width: 100% !important;
+    max-width: none !important;
+    flex: none !important;
+  }
+
+  .page > #quartz-body .center > article {
+    max-width: var(--article-reading-width) !important;
+    margin-inline: auto !important;
+  }
+
+  /* 页头组件（面包屑 / 封面 / 标题 / 目录）与正文同栏居中。 */
+  .page > #quartz-body .center > .page-header {
+    max-width: var(--article-reading-width) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .page > #quartz-body .sidebar.right,
+  .page > #quartz-body .sidebar.left {
+    display: none !important;
+  }
+}
+
+/* ── 6. 标签 / 专题索引页：统一为简洁文章列表 ─────────────────── */
+body[data-slug^="tags/"] {
+  #main-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--v6-container);
+    margin: 0 auto;
+    padding: 1.4rem var(--v6-gutter) 3.4rem;
+  }
+
+  .tag-index__head {
+    display: block;
+    margin: 0.2rem 0 1.2rem;
+  }
+
+  .tag-index__title {
+    margin: 0;
+    color: var(--v6-text-primary);
+    font-family: var(--v6-font-serif);
+    font-size: clamp(1.6rem, 2.6vw, 2rem);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .tag-index__count {
+    margin: 0.45rem 0 0;
+    color: var(--v6-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .page-listing {
+    margin-top: 0.6rem;
+  }
+
+  .page-listing > p {
+    display: none;
+  }
+
+  .page-listing ul.section-ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .page-listing li.section-li {
+    border-top: 1px solid var(--v6-border);
+    padding: 0.95rem 0;
+  }
+
+  .page-listing li.section-li .meta {
+    color: var(--v6-text-muted);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page-listing li.section-li h3 {
+    margin: 0.2rem 0 0;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .page-listing li.section-li h3 a {
+    color: var(--v6-text-primary);
+    text-decoration: none;
+  }
+
+  .page-listing li.section-li h3 a:hover,
+  .page-listing li.section-li h3 a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .page-listing li.section-li .desc > p {
+    margin: 0.25rem 0 0;
+    color: var(--v6-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .page-listing .tags {
+    margin-top: 0.4rem;
+    gap: 0.35rem;
+  }
+
+  .page-listing .tags a,
+  .page-listing .tags span {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    color: var(--v6-text-muted);
+    font-size: 0.78rem;
+  }
+}

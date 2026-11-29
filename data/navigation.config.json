@@ -3,12 +3,76 @@
     {
       "label": "政治路线",
       "href": "/civic-orderism/",
-      "match": ["civic-orderism"]
+      "match": [
+        "civic-orderism"
+      ],
+      "children": [
+        {
+          "label": "路线总览",
+          "href": "/civic-orderism/"
+        },
+        {
+          "label": "经济赎买",
+          "href": "/civic-orderism/economic-redemption/"
+        },
+        {
+          "label": "研究索引",
+          "href": "/civic-orderism/research/"
+        }
+      ]
     },
     {
       "label": "政治经济观察",
       "href": "/china/",
-      "match": ["china", "china-stage", "topics"]
+      "match": [
+        "china",
+        "china-stage",
+        "topics"
+      ],
+      "children": [
+        {
+          "group": "研究",
+          "links": [
+            {
+              "label": "观察总览",
+              "href": "/china/"
+            },
+            {
+              "label": "最新观察",
+              "href": "/china/latest/"
+            },
+            {
+              "label": "解析中共",
+              "href": "/china/analysis/"
+            }
+          ]
+        },
+        {
+          "group": "专题与分类",
+          "links": [
+            {
+              "label": "中共政治",
+              "href": "/china/ccp-politics/"
+            },
+            {
+              "label": "中国经济",
+              "href": "/china/china-economy/"
+            },
+            {
+              "label": "官僚体系",
+              "href": "/china/bureaucracy/"
+            },
+            {
+              "label": "国家承接与连续运行",
+              "href": "/china-future/"
+            },
+            {
+              "label": "阶段判断",
+              "href": "/china-stage/"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "理论与制度",
@@ -21,22 +85,111 @@
         "concepts",
         "articles",
         "china-future"
+      ],
+      "children": [
+        {
+          "group": "理论",
+          "links": [
+            {
+              "label": "理论总览",
+              "href": "/theory/"
+            },
+            {
+              "label": "核心概念",
+              "href": "/concepts/"
+            },
+            {
+              "label": "研究专题",
+              "href": "/topics/"
+            }
+          ]
+        },
+        {
+          "group": "制度",
+          "links": [
+            {
+              "label": "制度设计",
+              "href": "/institution-design/"
+            },
+            {
+              "label": "制度机制",
+              "href": "/institution/"
+            },
+            {
+              "label": "制度架构",
+              "href": "/institutional-architecture"
+            }
+          ]
+        }
       ]
     },
     {
       "label": "未来中国",
       "href": "/future-china/",
-      "match": ["future-china"]
+      "match": [
+        "future-china"
+      ],
+      "children": [
+        {
+          "label": "栏目首页",
+          "href": "/future-china/"
+        },
+        {
+          "label": "经济与发展",
+          "href": "/tags/经济与发展"
+        },
+        {
+          "label": "社会与文化",
+          "href": "/tags/社会与文化"
+        }
+      ]
     },
     {
       "label": "关于赵鹏博",
       "href": "/about/initiator",
-      "match": ["about"]
+      "match": [
+        "about"
+      ],
+      "children": [
+        {
+          "label": "发起人",
+          "href": "/about/initiator"
+        },
+        {
+          "label": "关于本站",
+          "href": "/about"
+        },
+        {
+          "label": "公开承诺",
+          "href": "/about/commitments"
+        }
+      ]
     },
     {
       "label": "组织建设",
       "href": "/preparation",
-      "match": ["preparation", "participate"]
+      "match": [
+        "preparation",
+        "participate"
+      ],
+      "children": [
+        {
+          "label": "组织筹备",
+          "href": "/preparation"
+        },
+        {
+          "label": "董事会筹备",
+          "href": "/preparation/board"
+        },
+        {
+          "label": "参与方式",
+          "href": "/participate"
+        },
+        {
+          "label": "5分钟了解",
+          "href": "/start-here/"
+        }
+      ]
     }
   ],
   "footerSecondary": [

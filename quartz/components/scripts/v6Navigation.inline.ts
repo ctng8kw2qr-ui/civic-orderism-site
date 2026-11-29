@@ -1,8 +1,9 @@
 // V6 — Institutional Editorial · Primary Navigation behaviour
 //
-// 只做四件事：移动端抽屉开合、Escape 关闭、点击外部关闭、搜索触发。
+// 三组行为：移动端抽屉开合、移动端二级栏目手风琴、搜索触发。
 // 不做装饰性动效。桌面端完全不写 data-open（由 CSS 媒体查询控制），
-// 以免出现「桌面误判为折叠」的状态。
+// 以免出现「桌面误判为折叠」的状态。桌面端的二级下拉由 :hover /
+// :focus-within 完成，不需要脚本。
 
 function setupV6Navigation() {
   const mobileQuery = window.matchMedia("(max-width: 1100px)");
@@ -13,6 +14,28 @@ function setupV6Navigation() {
     if (!toggle || !links || toggle.dataset.bound === "true") continue;
     toggle.dataset.bound = "true";
 
+    const subItems = () =>
+      Array.from(nav.querySelectorAll<HTMLElement>(".v6-nav__item"));
+    const subToggleFor = (item: HTMLElement) =>
+      item.querySelector<HTMLButtonElement>(".v6-nav__group-toggle");
+    const labelFor = (item: HTMLElement) =>
+      item.querySelector<HTMLElement>(".v6-nav__link")?.textContent?.trim() ??
+      "子栏目";
+
+    const setItemOpen = (item: HTMLElement, open: boolean) => {
+      item.classList.toggle("is-open", open);
+      const subToggle = subToggleFor(item);
+      subToggle?.setAttribute("aria-expanded", String(open));
+      subToggle?.setAttribute(
+        "aria-label",
+        `${open ? "收起" : "展开"}${labelFor(item)}子栏目`,
+      );
+    };
+
+    const closeAllItems = () => {
+      for (const item of subItems()) setItemOpen(item, false);
+    };
+
     const setOpen = (open: boolean) => {
       nav.dataset.open = String(open);
       toggle.setAttribute("aria-expanded", String(open));
@@ -20,6 +43,7 @@ function setupV6Navigation() {
         "aria-label",
         open ? "菜单：关闭导航" : "菜单：打开导航",
       );
+      if (!open) closeAllItems();
     };
 
     const close = () => setOpen(false);
@@ -39,8 +63,27 @@ function setupV6Navigation() {
       requestAnimationFrame(() => toggle.focus());
     };
 
+    // 手风琴：同一时间只展开一个一级栏目。
+    const onGroupToggle = (event: Event) => {
+      const subToggle = (event.target as HTMLElement).closest<HTMLElement>(
+        ".v6-nav__group-toggle",
+      );
+      if (!subToggle) return;
+      event.preventDefault();
+      const item = subToggle.closest<HTMLElement>(".v6-nav__item");
+      if (!item) return;
+      const willOpen = !item.classList.contains("is-open");
+      for (const other of subItems()) {
+        if (other !== item) setItemOpen(other, false);
+      }
+      setItemOpen(item, willOpen);
+    };
+
     // 点击任一条目后立即收起，避免 SPA 跳转后菜单残留。
-    const onLinkClick = () => close();
+    const onLinkClick = (event: Event) => {
+      const target = event.target as HTMLElement;
+      if (!target.closest(".v6-nav__sublink")) close();
+    };
 
     // 视口回到桌面宽度时清掉展开状态，防止旋转屏幕后抽屉卡住。
     const onViewportChange = () => {
@@ -51,6 +94,7 @@ function setupV6Navigation() {
     document.addEventListener("pointerdown", onOutsidePointer);
     document.addEventListener("keydown", onKeyDown);
     links.addEventListener("click", onLinkClick);
+    links.addEventListener("click", onGroupToggle);
     mobileQuery.addEventListener("change", onViewportChange);
 
     // 初始状态：移动端收起，桌面端不设置 data-open。
@@ -62,6 +106,7 @@ function setupV6Navigation() {
       document.removeEventListener("pointerdown", onOutsidePointer);
       document.removeEventListener("keydown", onKeyDown);
       links.removeEventListener("click", onLinkClick);
+      links.removeEventListener("click", onGroupToggle);
       mobileQuery.removeEventListener("change", onViewportChange);
     });
   }
@@ -86,6 +131,9 @@ function setupV6Navigation() {
         nav
           .querySelector<HTMLButtonElement>(".v6-nav__toggle")
           ?.setAttribute("aria-expanded", "false");
+        nav
+          .querySelectorAll<HTMLElement>(".v6-nav__item.is-open")
+          .forEach((item) => item.classList.remove("is-open"));
       }
     };
     trigger.addEventListener("click", openSearch);

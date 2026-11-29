@@ -61,6 +61,29 @@ const shouldShowContentMeta = (page: QuartzComponentProps) => {
   );
 };
 
+// 栏目首页 / 二级分类页：统一显示面包屑 + 二级栏目入口。
+// 只覆盖研究型栏目；关于、组织、索引类页面维持原有页面结构。
+const sectionPageSlugs = new Set([
+  "civic-orderism",
+  "civic-orderism/economic-redemption",
+  "civic-orderism/research",
+  "china",
+  "china/analysis",
+  "china/latest",
+  "china/ccp-politics",
+  "china/china-economy",
+  "china/bureaucracy",
+  "china-stage",
+  "china-future",
+  "theory",
+  "institution",
+  "institution-design",
+  "institutional-architecture",
+  "concepts",
+  "topics",
+  "future-china",
+]);
+
 const landingPageSlugs = new Set([
   "about",
   "theory",
@@ -140,6 +163,13 @@ export const defaultContentPageLayout: PageLayout = {
     Component.PoliticalRouteContext(),
     // Approved B homepage renders six sections from Quartz content data.
     Component.ConditionalRender({
+      component: Component.SectionSubnav(),
+      condition: (page) =>
+        sectionPageSlugs.has(
+          (page.fileData.slug ?? "").replace(/\/index$/, ""),
+        ),
+    }),
+    Component.ConditionalRender({
       component: Component.OfficialHome(),
       condition: (page) => page.fileData.slug === "index",
     }),
@@ -201,7 +231,20 @@ export const defaultContentPageLayout: PageLayout = {
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [
     Component.PoliticalRouteContext(),
-    Component.Breadcrumbs({ rootName: "首页", spacerSymbol: "/" }),
+    Component.ConditionalRender({
+      component: Component.SectionSubnav(),
+      condition: (page) =>
+        sectionPageSlugs.has(
+          (page.fileData.slug ?? "").replace(/\/index$/, ""),
+        ),
+    }),
+    Component.ConditionalRender({
+      component: Component.Breadcrumbs({ rootName: "首页", spacerSymbol: "/" }),
+      condition: (page) =>
+        !sectionPageSlugs.has(
+          (page.fileData.slug ?? "").replace(/\/index$/, ""),
+        ),
+    }),
     Component.ConditionalRender({
       component: Component.ContentMeta(),
       condition: shouldShowContentMeta,

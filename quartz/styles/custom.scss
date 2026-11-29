@@ -9141,18 +9141,18 @@ body[data-slug="preparation"] {
 
 /* Hero */
 .inst4l-hero {
-  padding: clamp(5rem, 10vw, 7.5rem) 0 clamp(3.5rem, 6vw, 5rem);
+  padding: clamp(2.6rem, 4.6vw, 3.6rem) 0 clamp(1.6rem, 2.6vw, 2.2rem);
 }
 
 .inst4l-title {
   font-family: var(--v6-font-serif);
-  max-width: 12em;
-  margin: 1.6rem 0 0;
+  max-width: 14em;
+  margin: 1rem 0 0;
   color: var(--inst4-ink);
-  font-size: clamp(2.8rem, 5.5vw, 4rem);
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
   font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
 }
 
 .inst4l-title a[role="anchor"] {
@@ -10960,34 +10960,34 @@ body:has(.inst4l) {
 
 /* ---- Shared institutional landing rhythm ------------------------- */
 .inst4l .inst4l-hero {
-  padding-top: clamp(3.4rem, 6vw, 5.25rem);
-  padding-bottom: clamp(2.2rem, 4vw, 3.35rem);
+  padding-top: clamp(2.4rem, 4.2vw, 3.2rem);
+  padding-bottom: clamp(1.4rem, 2.4vw, 2rem);
 }
 
 .inst4l .inst4l-title {
-  max-width: 13em;
-  margin-top: 1.35rem;
-  font-size: clamp(2.75rem, 4.7vw, 3.75rem);
+  max-width: 16em;
+  margin-top: 0.9rem;
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
   font-weight: 520;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.18;
 }
 
 .inst4l .inst4l-lead {
   max-width: 45em;
-  margin-top: 1.3rem;
-  font-size: clamp(1.02rem, 1.45vw, 1.12rem);
-  line-height: 1.85;
+  margin-top: 0.9rem;
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  line-height: 1.8;
 }
 
 .inst4l .inst4l-status {
-  margin-top: 1.45rem;
-  padding-top: 0.85rem;
+  margin-top: 1.1rem;
+  padding-top: 0.7rem;
 }
 
 .inst4l .inst4l-section {
-  padding-top: clamp(2.75rem, 4.8vw, 4.2rem);
-  padding-bottom: clamp(2.75rem, 4.8vw, 4.2rem);
+  padding-top: clamp(2.2rem, 3.6vw, 3rem);
+  padding-bottom: clamp(2.2rem, 3.6vw, 3rem);
 }
 
 .inst4l .inst4l-section__head {
@@ -11100,7 +11100,7 @@ body:has(.inst4l) {
 }
 
 .inst4l-route .inst4l-title {
-  font-size: clamp(2.65rem, 4.4vw, 3.55rem);
+  font-size: clamp(2.05rem, 3.3vw, 2.6rem);
 }
 
 .inst4l-route .inst4-route__judgment {
@@ -11174,10 +11174,10 @@ body:has(.inst4l) {
 
 /* ---- Article: reading column and section turns -------------------- */
 body[data-page-kind="article"] {
-  --article-reading-width: 740px;
-  --article-font-size: 17.5px;
-  --article-line-height: 1.92;
-  --article-paragraph-spacing: 1.32em;
+  --article-reading-width: 760px;
+  --article-font-size: 18px;
+  --article-line-height: 1.85;
+  --article-paragraph-spacing: 1.25em;
   --article-h2-spacing: 2.25em;
   --article-h3-spacing: 1.9em;
 }
@@ -11222,14 +11222,14 @@ body[data-page-kind="article"] .article-inst__meta {
 
 @media (max-width: 760px) {
   .inst4l .inst4l-hero {
-    padding-top: clamp(2rem, 7vw, 3rem);
-    padding-bottom: 1.6rem;
+    padding-top: clamp(1.9rem, 6vw, 2.6rem);
+    padding-bottom: 1.3rem;
   }
 
   .inst4l .inst4l-title {
-    margin-top: 1.1rem;
-    font-size: clamp(2.3rem, 8.5vw, 3rem);
-    line-height: 1.12;
+    margin-top: 0.8rem;
+    font-size: clamp(1.85rem, 7vw, 2.3rem);
+    line-height: 1.2;
   }
 
   .inst4l .inst4l-section {
@@ -11273,9 +11273,9 @@ body[data-page-kind="article"] .article-inst__meta {
   }
 
   body[data-page-kind="article"] {
-    --article-font-size: 16.5px;
-    --article-line-height: 1.88;
-    --article-paragraph-spacing: 1.28em;
+    --article-font-size: 17px;
+    --article-line-height: 1.85;
+    --article-paragraph-spacing: 1.2em;
   }
 
   body[data-page-kind="article"] .article-inst__title {
@@ -11285,7 +11285,7 @@ body[data-page-kind="article"] .article-inst__meta {
 
 @media (max-width: 375px) {
   .inst4l .inst4l-title {
-    font-size: 2.25rem;
+    font-size: 2.05rem;
   }
 }
 
