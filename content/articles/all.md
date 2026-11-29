@@ -15,7 +15,7 @@ noindex: false
 <p class="inst4-eyebrow">RESEARCH ARCHIVE</p>
 <h1 class="inst4l-title">全部研究</h1>
 <p class="inst4l-lead">按四个一级主栏目浏览全部已发布研究。需要按问题搜索时，可以使用页面上方的搜索入口。</p>
-<p class="inst4l-status">108 篇研究 · 4 个一级主栏目</p>
+<p class="inst4l-status">109 篇研究 · 4 个一级主栏目</p>
   </section>
 
 <section class="inst4l-section" id="01">
@@ -166,12 +166,17 @@ noindex: false
 <div class="inst4l-section__head">
 <p class="inst4-eyebrow">02 POLITICAL & ECONOMIC OBSERVATION</p>
 <h2 class="inst4l-section__title">政治经济观察</h2>
-<p class="inst4l-section__desc">57 篇研究 · 按真实发布日期排序</p>
+<p class="inst4l-section__desc">58 篇研究 · 按真实发布日期排序</p>
 </div>
 <div class="inst4l-list">
 <a class="inst4l-row" href="/china/socialist-superiority-political-credit">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · 中共政治</span><span class="inst4l-row__title">社会主义优越性破产：中央自己先喊不动了</span></span>
   <span class="inst4l-row__desc">从土地出让收入、基层财政与孔繁森学习活动入手，分析中共的制度叙事如何失去激励干部的现实基础，以及中央为典型背书所要承担的政治责任。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/china/taxpayer-consciousness-and-governance-costs">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · 中共政治</span><span class="inst4l-row__title">中共为什么忌惮纳税人意识？</span></span>
+  <span class="inst4l-row__desc">从行政复议、北京12345热线与财政收支出发，分析社会如何承担行政低效的隐性成本，以及回应诉求与维持强制能力分别给财政带来的压力。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 <a class="inst4l-row" href="/china/xi-political-transition">
