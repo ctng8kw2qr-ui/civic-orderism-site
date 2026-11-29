@@ -14,7 +14,7 @@ noindex: false
 <p class="inst4-eyebrow">POLITICAL &amp; ECONOMIC OBSERVATION · CCP POLITICS</p>
 <h1 class="inst4l-title">中共政治</h1>
 <p class="inst4l-lead">理解最高权力的形成与交接、中共组织如何运行，以及安全、外交与军事如何反过来塑造体制。</p>
-<p class="inst4l-status">34 篇研究 · 更新至 2026-11-28</p>
+<p class="inst4l-status">35 篇研究 · 更新至 2026-11-28</p>
 <p class="inst4l-link"><a href="/china/">返回中国政治经济观察 <span aria-hidden="true">→</span></a></p>
   </section>
 <section class="inst4l-section">
@@ -60,6 +60,11 @@ noindex: false
 <h2 class="inst4l-section__title">组织运行</h2>
 </div>
 <div class="inst4l-list">
+<a class="inst4l-row" href="/china/socialist-superiority-political-credit">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · ccp-governance</span><span class="inst4l-row__title">社会主义优越性破产：中央自己先喊不动了</span></span>
+  <span class="inst4l-row__desc">从土地出让收入、基层财政与孔繁森学习活动入手，分析中共的制度叙事如何失去激励干部的现实基础，以及中央为典型背书所要承担的政治责任。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/china/xi-political-transition">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · ccp-governance</span><span class="inst4l-row__title">中国政治转轨的头号功臣：习近平</span></span>
   <span class="inst4l-row__desc">本文从组织结构、权力分配、财政体制和利益关系出发，分析习近平时代中共由合作分利向垂直管控转变的过程，结合重大政治案件、党政机构改革、财税政策及纪检监察数据，讨论体制内人员由政治合伙人向行政雇员转变的制度影响，以及这种变化与中国未来和平政治转轨之间的关系。</span>

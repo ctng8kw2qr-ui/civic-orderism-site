@@ -3,6 +3,30 @@
   "generated_from": "content-migration-map.json",
   "articles": [
     {
+      "slug": "china/socialist-superiority-political-credit",
+      "title": "社会主义优越性破产：中央自己先喊不动了",
+      "date": "2026-11-28",
+      "updated": "2026-11-28",
+      "summary": "从土地出让收入、基层财政与孔繁森学习活动入手，分析中共的制度叙事如何失去激励干部的现实基础，以及中央为典型背书所要承担的政治责任。",
+      "primary_section": "政治经济观察",
+      "section": "解析中共",
+      "category": "中共政治",
+      "subcategory": "组织运行",
+      "primary_topic": "ccp-governance",
+      "topics": [
+        "ccp-governance"
+      ],
+      "tags": [
+        "解析中共",
+        "官僚体系",
+        "土地财政",
+        "政治信用",
+        "组织认同"
+      ],
+      "url": "/china/socialist-superiority-political-credit",
+      "source": "editorial"
+    },
+    {
       "slug": "china/xi-political-transition",
       "title": "中国政治转轨的头号功臣：习近平",
       "date": "2026-11-28",
