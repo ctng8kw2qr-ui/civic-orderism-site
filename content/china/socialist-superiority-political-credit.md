@@ -9,6 +9,8 @@ articleType: institutional
 author: "公民秩序主义"
 status: published
 featured: false
+cover: "/static/assets/v6/editorial/editorial-socialist-superiority-political-credit.webp"
+coverAlt: "深蓝灰色石梁向右悬伸，三块浅色垫石叠在左侧，梁下留出一道空隙。"
 slug: china/socialist-superiority-political-credit
 summary: "从土地出让收入、基层财政与孔繁森学习活动入手，分析中共的制度叙事如何失去激励干部的现实基础，以及中央为典型背书所要承担的政治责任。"
 description: "从土地出让收入、基层财政与孔繁森学习活动入手，分析中共的制度叙事如何失去激励干部的现实基础，以及中央为典型背书所要承担的政治责任。"
