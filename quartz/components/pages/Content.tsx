@@ -3,6 +3,7 @@ import type { Element, Root, Text } from "hast";
 import { clone } from "../../util/clone";
 import { htmlToJsx } from "../../util/jsx";
 import { isArticleSlug } from "../../util/articlePage";
+import { isSectionLayoutSlug } from "../../util/sectionPages";
 import {
   QuartzComponent,
   QuartzComponentConstructor,
@@ -81,12 +82,20 @@ const Content: QuartzComponent = ({ fileData, tree }: QuartzComponentProps) => {
 
   if (!isArticleSlug(fileData.slug) || !isRootNode(tree)) {
     const content = htmlToJsx(fileData.filePath!, tree) as ComponentChildren;
+    const isSectionLayout = isSectionLayoutSlug(fileData.slug ?? "");
     return (
       <article
         class={classString}
-        id={fileData.slug === "index" ? undefined : "main-content"}
-        role={fileData.slug === "index" ? undefined : "main"}
+        id={
+          fileData.slug === "index" || isSectionLayout
+            ? undefined
+            : "main-content"
+        }
+        role={
+          fileData.slug === "index" || isSectionLayout ? undefined : "main"
+        }
         tabIndex={-1}
+        data-original-content={isSectionLayout ? "true" : undefined}
       >
         {content}
       </article>

@@ -33,6 +33,10 @@ import ManualModals from "./ManualModals";
 import ArticleAttribution from "./ArticleAttribution";
 import PrimaryNavigation from "./PrimaryNavigation";
 import SectionSubnav from "./SectionSubnav";
+import SectionOverview from "./SectionOverview";
+import SectionBreadcrumbs from "./SectionBreadcrumbs";
+import ArticleArchive from "./ArticleArchive";
+import ArticleHub from "./ArticleHub";
 import KnowledgeSidebar from "./KnowledgeSidebar";
 import {
   ArticleContinueReading,
@@ -80,6 +84,10 @@ export {
   ArticleAttribution,
   PrimaryNavigation,
   SectionSubnav,
+  SectionOverview,
+  SectionBreadcrumbs,
+  ArticleArchive,
+  ArticleHub,
   KnowledgeSidebar,
   ArticleContinueReading,
   ArticleCoreJudgmentCard,

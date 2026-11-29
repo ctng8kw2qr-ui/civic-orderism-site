@@ -6,7 +6,10 @@
 // :focus-within 完成，不需要脚本。
 
 function setupV6Navigation() {
-  const mobileQuery = window.matchMedia("(max-width: 1100px)");
+  centerActiveSectionTab();
+  collapseOriginalSectionContent();
+
+  const mobileQuery = window.matchMedia("(max-width: 900px)");
 
   for (const nav of document.querySelectorAll<HTMLElement>(".v6-nav")) {
     const toggle = nav.querySelector<HTMLButtonElement>(".v6-nav__toggle");
@@ -28,7 +31,7 @@ function setupV6Navigation() {
       subToggle?.setAttribute("aria-expanded", String(open));
       subToggle?.setAttribute(
         "aria-label",
-        `${open ? "收起" : "展开"}${labelFor(item)}子栏目`,
+        `${open ? "收起" : "展开"}${labelFor(item)}栏目`,
       );
     };
 
@@ -39,11 +42,27 @@ function setupV6Navigation() {
     const setOpen = (open: boolean) => {
       nav.dataset.open = String(open);
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute(
-        "aria-label",
-        open ? "菜单：关闭导航" : "菜单：打开导航",
+      toggle.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+      toggle.textContent = open ? "关闭" : "菜单";
+      document.body.classList.toggle(
+        "v6-nav-open",
+        open && mobileQuery.matches,
       );
-      if (!open) closeAllItems();
+
+      if (!open) {
+        closeAllItems();
+        return;
+      }
+
+      // On phones, open the current section immediately so the visitor can
+      // see where they are without hunting for the correct chevron.
+      if (mobileQuery.matches) {
+        const active = nav.querySelector<HTMLElement>(
+          ".v6-nav__item.is-active.has-children",
+        );
+        closeAllItems();
+        if (active) setItemOpen(active, true);
+      }
     };
 
     const close = () => setOpen(false);
@@ -82,7 +101,7 @@ function setupV6Navigation() {
     // 点击任一条目后立即收起，避免 SPA 跳转后菜单残留。
     const onLinkClick = (event: Event) => {
       const target = event.target as HTMLElement;
-      if (!target.closest(".v6-nav__sublink")) close();
+      if (target.closest("a[href]")) close();
     };
 
     // 视口回到桌面宽度时清掉展开状态，防止旋转屏幕后抽屉卡住。
@@ -102,6 +121,7 @@ function setupV6Navigation() {
     else delete nav.dataset.open;
 
     window.addCleanup(() => {
+      document.body.classList.remove("v6-nav-open");
       toggle.removeEventListener("click", onToggle);
       document.removeEventListener("pointerdown", onOutsidePointer);
       document.removeEventListener("keydown", onKeyDown);
@@ -128,17 +148,59 @@ function setupV6Navigation() {
       bar?.focus();
       for (const nav of document.querySelectorAll<HTMLElement>(".v6-nav")) {
         nav.dataset.open = "false";
-        nav
-          .querySelector<HTMLButtonElement>(".v6-nav__toggle")
-          ?.setAttribute("aria-expanded", "false");
+        const navToggle = nav.querySelector<HTMLButtonElement>(
+          ".v6-nav__toggle",
+        );
+        navToggle?.setAttribute("aria-expanded", "false");
+        if (navToggle) navToggle.textContent = "菜单";
         nav
           .querySelectorAll<HTMLElement>(".v6-nav__item.is-open")
           .forEach((item) => item.classList.remove("is-open"));
+        document.body.classList.remove("v6-nav-open");
       }
     };
     trigger.addEventListener("click", openSearch);
     window.addCleanup(() => trigger.removeEventListener("click", openSearch));
   }
+}
+
+
+/**
+ * Section indexes replace the long original copy with a short, generated
+ * overview. Move the original body into the collapsed disclosure so every
+ * original link and paragraph remains reachable without lengthening the
+ * default page.
+ */
+function collapseOriginalSectionContent() {
+  const mount = document.querySelector<HTMLElement>(
+    "[data-original-content-mount]",
+  );
+  const article = document.querySelector<HTMLElement>(
+    "[data-original-content='true']",
+  );
+  if (!mount || !article || mount.dataset.filled === "true") return;
+
+  while (article.firstChild) mount.appendChild(article.firstChild);
+  mount.dataset.filled = "true";
+  article.hidden = true;
+}
+
+/**
+ * The section strip is horizontally scrollable on narrow screens. Centre
+ * the current tab on load so deep sections do not start half-clipped.
+ */
+function centerActiveSectionTab() {
+  if (!window.matchMedia("(max-width: 1000px)").matches) return;
+
+  const active = document.querySelector<HTMLElement>(
+    ".section-subnav__tab[aria-current='page']",
+  );
+  const scroller = active?.closest<HTMLElement>(".section-subnav__tabs");
+  if (!active || !scroller) return;
+
+  const left =
+    active.offsetLeft - (scroller.clientWidth - active.offsetWidth) / 2;
+  scroller.scrollTo({ left: Math.max(0, left), behavior: "instant" });
 }
 
 document.addEventListener("nav", setupV6Navigation);

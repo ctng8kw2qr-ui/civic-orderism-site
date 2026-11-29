@@ -73,11 +73,22 @@ const PrimaryNavigation: QuartzComponent = ({
   const slug = (fileData.slug ?? "").replace(/\/index$/, "");
 
   const isActive = (href: string): boolean => {
+    // The archive spans every research section, so no single top-level
+    // destination should look selected there.
+    if (slug === "articles" || slug === "articles/all") return false;
+
     const item = navItems.find((entry) => entry.href === href);
     if (!item) return false;
 
-    // 文章按最终内容归属（phase2/3 内容映射）高亮，而不是按历史 URL 前缀。
-    // 这保证第三阶段重新归类的理论文章高亮“理论与制度”。
+    // Exact child links are more reliable than broad `match` prefixes for
+    // deciding which primary section a listed page belongs to.
+    const owner = navItems.find((candidate) =>
+      childGroups(candidate).some((group) =>
+        group.links.some((link) => normalizeHref(link.href) === slug),
+      ),
+    );
+    if (owner) return owner.href === href;
+
     const primary = contentBySlug.get(slug)?.primary_section;
     const primaryHref: Record<string, string> = {
       政治路线: "/civic-orderism/",
@@ -100,9 +111,9 @@ const PrimaryNavigation: QuartzComponent = ({
   const isChildCurrent = (href: string) => normalizeHref(href) === slug;
 
   return (
-    <nav class="v6-nav" aria-label="主要导航">
+    <nav class="v6-nav" aria-label="主导航">
       <a class="v6-nav__skip" href="#main-content" data-router-ignore>
-        跳至主要内容
+        跳到正文
       </a>
       <div class="v6-nav__inner">
         <a
@@ -133,7 +144,7 @@ const PrimaryNavigation: QuartzComponent = ({
         <button
           class="v6-nav__toggle"
           type="button"
-          aria-label="菜单：打开导航"
+          aria-label="打开菜单"
           aria-expanded="false"
           aria-controls="v6-nav-links"
         >
@@ -144,6 +155,11 @@ const PrimaryNavigation: QuartzComponent = ({
           {navItems.map((item, index) => {
             const active = isActive(item.href);
             const groups = childGroups(item);
+            const linkCount = groups.reduce(
+              (count, group) => count + group.links.length,
+              0,
+            );
+            const useColumns = groups.length > 1 || linkCount > 6;
             const subId = `v6-nav-sub-${index}`;
             return (
               <div
@@ -163,15 +179,21 @@ const PrimaryNavigation: QuartzComponent = ({
                       type="button"
                       aria-expanded="false"
                       aria-controls={subId}
-                      aria-label={`展开${item.label}子栏目`}
+                      aria-label={`展开${item.label}栏目`}
+                      aria-haspopup="true"
                     >
                       <span class="v6-nav__group-toggle-icon" aria-hidden="true" />
                     </button>
                   ) : null}
                 </div>
                 {groups.length > 0 ? (
-                  <div class="v6-nav__dropdown" id={subId}>
-                    <div class="v6-nav__dropdown-inner">
+                  <div
+                    class={`v6-nav__dropdown${useColumns ? " v6-nav__dropdown--columns" : ""}`}
+                    id={subId}
+                  >
+                    <div
+                      class={`v6-nav__dropdown-inner${useColumns ? " v6-nav__dropdown-inner--columns" : ""}`}
+                    >
                       {groups.map((group) => (
                         <div
                           class={
@@ -179,6 +201,8 @@ const PrimaryNavigation: QuartzComponent = ({
                               ? "v6-nav__dropdown-group"
                               : "v6-nav__dropdown-group v6-nav__dropdown-group--plain"
                           }
+                          role={group.group ? "group" : undefined}
+                          aria-label={group.group || undefined}
                         >
                           {group.group ? (
                             <p class="v6-nav__dropdown-label">{group.group}</p>

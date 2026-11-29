@@ -1,0 +1,155 @@
+/**
+ * Shared editorial article list.
+ *
+ * Used by section overview pages and the complete article archive. The row
+ * is one full-width link: date on the left, title and summary stacked on the
+ * right. This avoids the database-table feel of the earlier column layout
+ * while keeping dates easy to scan.
+ */
+
+.article-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 1.1rem;
+  column-gap: 1.5rem;
+  align-items: start;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--v6-border);
+  color: inherit;
+  text-decoration: none;
+  background-image: none;
+  transition:
+    background-color var(--v6-duration) var(--v6-ease),
+    border-color var(--v6-duration) var(--v6-ease);
+}
+
+.article-row:hover,
+.article-row:focus-visible {
+  background: color-mix(in srgb, var(--v6-brand) 3.5%, transparent);
+  outline: none;
+}
+
+.article-row:focus-visible {
+  outline: 2px solid var(--v6-focus);
+  outline-offset: 2px;
+}
+
+.article-row__date {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.18rem;
+  color: var(--v6-text-muted);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.article-row__section {
+  color: var(--v6-text-muted);
+  font-size: 0.68rem;
+  font-weight: 430;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.article-row__body {
+  min-width: 0;
+}
+
+.article-row__title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--v6-text-primary);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  line-height: 1.5;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.article-row__summary {
+  display: -webkit-box;
+  max-width: 62ch;
+  margin: 0.4rem 0 0;
+  overflow: hidden;
+  color: var(--v6-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.72;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.article-row__badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  color: var(--v6-brand-text);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  vertical-align: 0.08em;
+}
+
+.article-row__arrow {
+  justify-self: end;
+  padding-top: 0.2rem;
+  color: var(--v6-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition:
+    color var(--v6-duration) var(--v6-ease),
+    transform var(--v6-duration) var(--v6-ease);
+}
+
+.article-row:hover .article-row__title,
+.article-row:focus-visible .article-row__title {
+  color: var(--v6-brand-text);
+}
+
+.article-row:hover .article-row__arrow,
+.article-row:focus-visible .article-row__arrow {
+  color: var(--v6-brand-text);
+  transform: translateX(3px);
+}
+
+@media (max-width: 800px) {
+  .article-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+    padding: 1.1rem 0;
+  }
+
+  .article-row__date {
+    flex-flow: row wrap;
+    gap: 0.15rem 0.6rem;
+    padding-top: 0;
+    font-size: 0.72rem;
+  }
+
+  .article-row__section {
+    font-size: 0.68rem;
+  }
+
+  .article-row__title {
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+
+  .article-row__summary {
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.68;
+  }
+
+  .article-row__arrow {
+    display: none;
+  }
+}

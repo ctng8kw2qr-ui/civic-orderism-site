@@ -77,7 +77,7 @@ export default ((opts?: Options) => {
 
             {/* 栏目 02 — 站点导航 */}
             {navLinks.length > 0 ? (
-              <nav class="v6-footer__col" aria-label="页脚主要导航">
+              <nav class="v6-footer__col v6-footer__col--sitemap" aria-label="页脚主要导航">
                 <p class="v6-footer__col-head">
                   SITEMAP <span>站点导航</span>
                 </p>

@@ -11,6 +11,10 @@
  *   4. 不使用大面积色块与阴影，只靠一条细边线与留白分层。
  */
 
+body.v6-nav-open {
+  overflow: hidden;
+}
+
 .v6-nav {
   position: relative;
   top: 0;
@@ -72,6 +76,7 @@
 /* Gap is the clear space between adjacent HIT BOXES, not between labels.
    At 2.4px the boxes touched and the focus ring collided with the neighbour. */
 .v6-nav__links {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: var(--v6-nav-item-gap);
@@ -177,7 +182,7 @@
   transition: color var(--v6-duration) var(--v6-ease);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
   .v6-nav__inner {
     min-height: 78px;
     padding: 0 var(--v6-gutter);
@@ -185,6 +190,11 @@
 
   .v6-nav__toggle {
     display: inline-flex;
+  }
+
+  .v6-nav[data-open="true"] .v6-nav__toggle {
+    border-color: var(--v6-brand);
+    color: var(--v6-brand-text);
   }
 
   /* 抽屉：默认不占位、不可聚焦，展开后成为纵向列表。 */
@@ -206,9 +216,11 @@
   }
 
   .v6-nav[data-open="true"] .v6-nav__links {
-    max-height: 70vh;
+    max-height: calc(100vh - 79px);
+    max-height: calc(100dvh - 79px);
     padding-block: 0.3rem 0.7rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
     border-top-color: var(--v6-border);
     visibility: visible;
     transition:
@@ -356,7 +368,7 @@ body[data-page-kind="article"] {
   display: none;
 }
 
-@media (min-width: 1101px) {
+@media (min-width: 901px) {
   .v6-nav__item:hover > .v6-nav__dropdown,
   .v6-nav__item:focus-within > .v6-nav__dropdown {
     display: block;
@@ -367,11 +379,16 @@ body[data-page-kind="article"] {
     top: 100%;
     left: calc(-1 * var(--v6-space-sm));
     z-index: 70;
-    min-width: 232px;
-    padding: var(--v6-space-md) var(--v6-space-md) 0.85rem;
+    min-width: 252px;
+    max-height: calc(100vh - 9rem);
+    padding: 1.15rem 1.25rem 1rem;
+    overflow-y: auto;
     border: 1px solid var(--v6-border);
     border-top: 2px solid var(--v6-brand);
     background: var(--v6-background);
+    box-shadow: 0 18px 40px rgb(20 45 61 / 7%);
+    scrollbar-width: thin;
+    scrollbar-color: var(--v6-border-strong) transparent;
   }
 
   /* Keep right-edge panels inside the viewport. */
@@ -392,11 +409,11 @@ body[data-page-kind="article"] {
   }
 
   .v6-nav__dropdown-label {
-    margin: 0 0 0.25rem;
+    margin: 0 0 0.35rem;
     color: var(--v6-text-muted);
-    font-size: 0.66rem;
+    font-size: 0.62rem;
     font-weight: var(--v6-weight-label);
-    letter-spacing: 0.16em;
+    letter-spacing: 0.15em;
     line-height: 1.4;
   }
 
@@ -413,18 +430,24 @@ body[data-page-kind="article"] {
   .v6-nav__sublink {
     display: flex;
     align-items: center;
-    min-height: 32px;
-    padding: 0.15rem 0;
+    min-height: 34px;
+    padding: 0.2rem 0.45rem 0.2rem 0.7rem;
+    border-left: 1px solid transparent;
     color: var(--v6-text-secondary);
     font-size: 0.88rem;
     font-weight: 480;
     line-height: 1.45;
     text-decoration: none;
     background-image: none;
+    transition:
+      color var(--v6-duration) var(--v6-ease),
+      border-color var(--v6-duration) var(--v6-ease),
+      background-color var(--v6-duration) var(--v6-ease);
   }
 
   .v6-nav__sublink:hover,
   .v6-nav__sublink:focus-visible {
+    border-left-color: var(--v6-border-strong);
     color: var(--v6-text-primary);
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -432,6 +455,8 @@ body[data-page-kind="article"] {
   }
 
   .v6-nav__sublink[aria-current="page"] {
+    border-left-color: var(--v6-brand);
+    background: color-mix(in srgb, var(--v6-brand) 4.5%, transparent);
     color: var(--v6-brand-text);
     font-weight: var(--v6-weight-strong);
   }
@@ -444,7 +469,45 @@ body[data-page-kind="article"] {
 }
 
 /* ── Mobile accordion ─────────────────────────────────────────── */
-@media (max-width: 1100px) {
+/* Grouped dropdowns use two columns once there is enough viewport width.
+   They expand left from their trigger and never use the narrow mobile panel. */
+@media (min-width: 1024px) {
+  .v6-nav__dropdown--columns {
+    right: auto;
+    left: 50%;
+    min-width: 500px;
+    transform: translateX(-50%);
+  }
+
+  .v6-nav__dropdown-inner--columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    align-items: start;
+  }
+
+  .v6-nav__dropdown-inner--columns
+    .v6-nav__dropdown-group
+    + .v6-nav__dropdown-group {
+    padding-top: 0;
+    padding-left: 1.5rem;
+    border-top: 0;
+    border-left: 1px solid var(--v6-border);
+  }
+
+  .v6-nav__dropdown-inner--columns
+    .v6-nav__dropdown-group:only-child
+    .v6-nav__dropdown-list {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+
+  .v6-nav__dropdown-inner--columns .v6-nav__dropdown-list li {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 900px) {
   .v6-nav__item {
     display: block;
   }
@@ -508,7 +571,7 @@ body[data-page-kind="article"] {
 
   .v6-nav__dropdown {
     position: static;
-    padding: 0.1rem 0 0.55rem 0.9rem;
+    padding: 0.15rem 0 0.65rem 0.55rem;
     border: 0;
     background: transparent;
   }
@@ -518,12 +581,24 @@ body[data-page-kind="article"] {
   }
 
   .v6-nav__dropdown-group + .v6-nav__dropdown-group {
-    margin-top: 0.3rem;
-    padding-top: 0.3rem;
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
     border-top: 1px solid var(--v6-border);
   }
 
   .v6-nav__dropdown-label {
+    display: block;
+    margin: 0.55rem 0 0.15rem;
+    padding-left: 0.85rem;
+    color: var(--v6-text-muted);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .v6-nav__dropdown-group--plain > .v6-nav__dropdown-label {
     display: none;
   }
 
@@ -537,8 +612,9 @@ body[data-page-kind="article"] {
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: 0.3rem 0.2rem;
-    border-bottom: 1px solid var(--v6-border);
+    padding: 0.3rem 0.35rem 0.3rem 0.85rem;
+    border-left: 1px solid var(--v6-border);
+    border-bottom: 0;
     color: var(--v6-text-secondary);
     font-size: 0.95rem;
     line-height: 1.45;
@@ -546,11 +622,9 @@ body[data-page-kind="article"] {
     -webkit-tap-highlight-color: transparent;
   }
 
-  .v6-nav__sublink:last-child {
-    border-bottom: 0;
-  }
-
   .v6-nav__sublink[aria-current="page"] {
+    border-left-color: var(--v6-brand);
+    background: color-mix(in srgb, var(--v6-brand) 4.5%, transparent);
     color: var(--v6-brand-text);
     font-weight: var(--v6-weight-strong);
   }
@@ -558,5 +632,26 @@ body[data-page-kind="article"] {
   .v6-nav__sublink:focus-visible {
     outline: 2px solid var(--v6-focus);
     outline-offset: var(--v6-nav-focus-offset);
+  }
+}
+
+/* Tablet portrait: a constrained side panel instead of a stretched phone
+   menu. The page is already scroll-locked while the panel is open. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .v6-nav[data-open="true"] .v6-nav__links {
+    position: fixed;
+    top: 78px;
+    right: 0;
+    left: auto;
+    z-index: 75;
+    width: min(380px, 88vw);
+    height: calc(100dvh - 78px);
+    max-height: none;
+    padding: 0.35rem 1.1rem 0.9rem;
+    overflow-y: auto;
+    border-top: 1px solid var(--v6-border);
+    border-left: 1px solid var(--v6-border);
+    background: var(--v6-background);
+    box-shadow: -14px 0 34px rgb(20 45 61 / 8%);
   }
 }

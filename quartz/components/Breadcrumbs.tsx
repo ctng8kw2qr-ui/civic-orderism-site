@@ -10,22 +10,24 @@ type CrumbData = {
 }
 
 interface BreadcrumbOptions {
-  /**
-   * Symbol between crumbs
-   */
+  /** Separator rendered between crumbs. */
   spacerSymbol: string
-  /**
-   * Name of first crumb
-   */
+
+  /** Label for the first crumb. */
   rootName: string
-  /**
-   * Whether to look up frontmatter title for folders (could cause performance problems with big vaults)
-   */
+
+  /** Use frontmatter titles when available. */
   resolveFrontmatterTitle: boolean
-  /**
-   * Whether to display the current page in the breadcrumbs.
-   */
+
+  /** Include the current page as the final, non-linked crumb. */
   showCurrentPage: boolean
+
+  /**
+   * Optional navigation labels keyed by simplified slug. Navigation labels
+   * are clearer than long content titles for structural pages such as the
+   * article archive.
+   */
+  labels: Record<string, string>
 }
 
 const defaultOptions: BreadcrumbOptions = {
@@ -33,6 +35,7 @@ const defaultOptions: BreadcrumbOptions = {
   rootName: "Home",
   resolveFrontmatterTitle: true,
   showCurrentPage: true,
+  labels: {},
 }
 
 function formatCrumb(displayName: string, baseSlug: FullSlug, currentSlug: SimpleSlug): CrumbData {
@@ -59,7 +62,13 @@ export default ((opts?: Partial<BreadcrumbOptions>) => {
     }
 
     const crumbs: CrumbData[] = pathNodes.map((node, idx) => {
-      const crumb = formatCrumb(node.displayName, fileData.slug!, simplifySlug(node.slug))
+      const simplified = simplifySlug(node.slug)
+      const labelKey = simplified.replace(/\/$/, "")
+      const crumb = formatCrumb(
+        options.labels[labelKey] ?? node.displayName,
+        fileData.slug!,
+        simplified,
+      )
       if (idx === 0) {
         crumb.displayName = options.rootName
       }
@@ -77,7 +86,7 @@ export default ((opts?: Partial<BreadcrumbOptions>) => {
     }
 
     return (
-      <nav class={classNames(displayClass, "breadcrumb-container")} aria-label="breadcrumbs">
+      <nav class={classNames(displayClass, "breadcrumb-container")} aria-label="面包屑">
         {crumbs.map((crumb, index) => (
           <div class="breadcrumb-element">
             {crumb.path ? (

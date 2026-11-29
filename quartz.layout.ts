@@ -2,7 +2,37 @@ import { PageLayout, SharedLayout } from "./quartz/cfg";
 import * as Component from "./quartz/components";
 import { QuartzComponentProps } from "./quartz/components/types";
 import { isArticleSlug } from "./quartz/util/articlePage";
+import {
+  isArticleHubSlug,
+  navLabelMap,
+  normalizeSlug,
+  sectionPageSlugs,
+} from "./quartz/util/sectionPages";
 import navigation from "./data/navigation.config.json";
+
+/**
+ * Structural pages read better with navigation labels than with their
+ * long content titles. Only presentation is changed; every destination and
+ * route stays untouched.
+ */
+const breadcrumbLabels: Record<string, string> = {
+  ...navLabelMap(),
+  articles: "文章",
+  "articles/all": "全部文章",
+  about: "关于赵鹏博",
+  preparation: "组织建设",
+};
+
+const isSectionPage = (page: QuartzComponentProps) =>
+  sectionPageSlugs.has(
+    normalizeSlug(page.fileData.slug ?? ""),
+  );
+
+const isArticleArchive = (page: QuartzComponentProps) =>
+  normalizeSlug(page.fileData.slug ?? "") === "articles/all";
+
+const isArticleHub = (page: QuartzComponentProps) =>
+  isArticleHubSlug(page.fileData.slug ?? "");
 
 const isArticleContentPage = (page: QuartzComponentProps) => {
   return isArticleSlug(page.fileData.slug ?? "");
@@ -63,26 +93,7 @@ const shouldShowContentMeta = (page: QuartzComponentProps) => {
 
 // 栏目首页 / 二级分类页：统一显示面包屑 + 二级栏目入口。
 // 只覆盖研究型栏目；关于、组织、索引类页面维持原有页面结构。
-const sectionPageSlugs = new Set([
-  "civic-orderism",
-  "civic-orderism/economic-redemption",
-  "civic-orderism/research",
-  "china",
-  "china/analysis",
-  "china/latest",
-  "china/ccp-politics",
-  "china/china-economy",
-  "china/bureaucracy",
-  "china-stage",
-  "china-future",
-  "theory",
-  "institution",
-  "institution-design",
-  "institutional-architecture",
-  "concepts",
-  "topics",
-  "future-china",
-]);
+
 
 const landingPageSlugs = new Set([
   "about",
@@ -160,14 +171,39 @@ export const sharedPageComponents: SharedLayout = {
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    Component.PoliticalRouteContext(),
-    // Approved B homepage renders six sections from Quartz content data.
+    // Section pages use navigation-aware breadcrumbs; other pages use the
+    // generic file breadcrumb.
+    Component.ConditionalRender({
+      component: Component.SectionBreadcrumbs(),
+      condition: isSectionPage,
+    }),
+    Component.ConditionalRender({
+      component: Component.Breadcrumbs({
+        rootName: "首页",
+        spacerSymbol: "/",
+        labels: breadcrumbLabels,
+      }),
+      condition: (page) =>
+        page.fileData.slug !== "index" &&
+        !isInstitutionalArticle(page) &&
+        !isSectionPage(page),
+    }),
+    // Same-level siblings only; primary roots rely on the child index below.
     Component.ConditionalRender({
       component: Component.SectionSubnav(),
-      condition: (page) =>
-        sectionPageSlugs.has(
-          (page.fileData.slug ?? "").replace(/\/index$/, ""),
-        ),
+      condition: isSectionPage,
+    }),
+    Component.ConditionalRender({
+      component: Component.SectionOverview(),
+      condition: isSectionPage,
+    }),
+    Component.ConditionalRender({
+      component: Component.ArticleHub(),
+      condition: isArticleHub,
+    }),
+    Component.ConditionalRender({
+      component: Component.ArticleArchive(),
+      condition: isArticleArchive,
     }),
     Component.ConditionalRender({
       component: Component.OfficialHome(),
@@ -181,17 +217,9 @@ export const defaultContentPageLayout: PageLayout = {
       component: Component.ArticleInstitutionalCoreJudgment(),
       condition: isInstitutionalArticle,
     }),
-    // Early theory-phase articles keep their original text, but carry a quiet
-    // version notice. The rule lives inside the component (see
-    // ArticleFrameworkNotice.tsx); nothing is hardcoded per article.
     Component.ConditionalRender({
       component: Component.ArticleFrameworkNotice(),
       condition: isInstitutionalArticle,
-    }),
-    Component.ConditionalRender({
-      component: Component.Breadcrumbs({ rootName: "首页", spacerSymbol: "/" }),
-      condition: (page) =>
-        page.fileData.slug !== "index" && !isInstitutionalArticle(page),
     }),
     Component.ConditionalRender({
       component: Component.ArticleHeader(),
@@ -205,7 +233,11 @@ export const defaultContentPageLayout: PageLayout = {
     }),
     Component.ConditionalRender({
       component: Component.TagList(),
-      condition: isNotInstitutionalArticle,
+      condition: (page) =>
+        isNotInstitutionalArticle(page) &&
+        !isSectionPage(page) &&
+        !isArticleArchive(page) &&
+        !isArticleHub(page),
     }),
     Component.ArticleSeriesNavigation(),
     Component.ConditionalRender({
@@ -230,20 +262,30 @@ export const defaultContentPageLayout: PageLayout = {
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [
-    Component.PoliticalRouteContext(),
     Component.ConditionalRender({
-      component: Component.SectionSubnav(),
-      condition: (page) =>
-        sectionPageSlugs.has(
-          (page.fileData.slug ?? "").replace(/\/index$/, ""),
-        ),
+      component: Component.SectionBreadcrumbs(),
+      condition: isSectionPage,
     }),
     Component.ConditionalRender({
-      component: Component.Breadcrumbs({ rootName: "首页", spacerSymbol: "/" }),
+      component: Component.Breadcrumbs({
+        rootName: "首页",
+        spacerSymbol: "/",
+        labels: breadcrumbLabels,
+      }),
       condition: (page) =>
-        !sectionPageSlugs.has(
-          (page.fileData.slug ?? "").replace(/\/index$/, ""),
-        ),
+        page.fileData.slug !== "index" && !isSectionPage(page),
+    }),
+    Component.ConditionalRender({
+      component: Component.SectionSubnav(),
+      condition: isSectionPage,
+    }),
+    Component.ConditionalRender({
+      component: Component.SectionOverview(),
+      condition: isSectionPage,
+    }),
+    Component.ConditionalRender({
+      component: Component.ArticleHub(),
+      condition: isArticleHub,
     }),
     Component.ConditionalRender({
       component: Component.ContentMeta(),

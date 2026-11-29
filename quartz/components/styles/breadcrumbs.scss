@@ -1,22 +1,68 @@
+/**
+ * Shared breadcrumb trail. Page-specific containers (article header,
+ * section subnav, shell) adjust width and spacing; this file owns the
+ * baseline rhythm, separator treatment and focus state.
+ */
 .breadcrumb-container {
-  margin: 0;
-  margin-top: 0.75rem;
-  padding: 0;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  color: var(--v6-text-muted);
+  font-size: 0.76rem;
+  font-weight: 480;
+  letter-spacing: 0.02em;
+  line-height: 1.55;
 }
 
 .breadcrumb-element {
-  p {
-    margin: 0;
-    margin-left: 0.5rem;
-    padding: 0;
-    line-height: normal;
-  }
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
+  min-width: 0;
+
+  p {
+    margin: 0;
+    margin-left: 0.35rem;
+    padding: 0;
+    color: var(--v6-text-muted);
+    opacity: 0.5;
+    line-height: 1.55;
+  }
+}
+
+.breadcrumb-container a {
+  color: var(--v6-text-muted);
+  text-decoration: none;
+  background-image: none;
+  overflow-wrap: anywhere;
+}
+
+.breadcrumb-container a:hover,
+.breadcrumb-container a:focus-visible {
+  color: var(--v6-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumb-current {
+  color: var(--v6-text-secondary);
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .breadcrumb-container {
+    gap: 0.3rem;
+    margin-top: 0.65rem;
+    font-size: 0.72rem;
+  }
+
+  .breadcrumb-element p {
+    margin-left: 0.3rem;
+  }
 }

@@ -2,6 +2,8 @@
 @use "./tokens.scss";
 @use "./articleTypography.scss";
 @use "./institutionalArticle.scss";
+@use "./articleList.scss";
+@use "./sectionDisclosure.scss";
 
 /* V6 — Institutional Editorial.
    Imported last so the V6 layer wins over the accumulated legacy rules
@@ -11377,5 +11379,112 @@ body[data-page-kind="article"] .article-inst__meta {
     .inst4l-section:last-of-type {
       padding-bottom: 2.85rem;
     }
+  }
+}
+
+/* ==========================================================================
+   List / archive readability
+   The shared row component is used by section landing pages and by the
+   long article archive. Give the title column more room, keep summaries
+   scannable on phones, and align the archive's section rhythm with the
+   rest of the site. No markup or destinations change.
+   ========================================================================== */
+
+.inst4l-row {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 1.4rem);
+  gap: clamp(1rem, 2vw, 2rem);
+  padding-block: 1.35rem;
+}
+
+.inst4l-row__title {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.inst4l-row__desc {
+  font-size: 0.92rem;
+  line-height: 1.72;
+}
+
+.inst4l-archive .inst4l-hero {
+  padding-bottom: 1.65rem;
+}
+
+.inst4l-archive .inst4l-section {
+  padding-block: clamp(2.35rem, 3.8vw, 3.15rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.inst4l-archive .inst4l-section__head {
+  margin-bottom: 1.1rem;
+}
+
+.inst4l-archive .inst4l-row {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.28fr) minmax(0, 1.25rem);
+  padding-block: 1.4rem;
+}
+
+.inst4l-archive .inst4l-row__title {
+  font-size: 1.06rem;
+  line-height: 1.5;
+}
+
+.inst4l-archive .inst4l-row__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.inst4l-archive .inst4l-row__arrow {
+  align-self: center;
+}
+
+@media (max-width: 800px) {
+  .inst4l-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25rem);
+    gap: 0.35rem 0.75rem;
+    padding-block: 1.15rem;
+  }
+
+  .inst4l-row__title {
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+
+  .inst4l-row__desc {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 0.89rem;
+    line-height: 1.68;
+  }
+
+  .inst4l-row__arrow {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    margin-top: 0.25rem;
+  }
+
+  .inst4l-archive .inst4l-section {
+    padding-block: 2.2rem;
+  }
+
+  .inst4l-archive .inst4l-row {
+    padding-block: 1.2rem;
+  }
+
+  .inst4l-archive .inst4l-row__desc {
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (max-width: 375px) {
+  .inst4l-row__title {
+    font-size: 0.99rem;
+  }
+
+  .inst4l-archive .inst4l-row {
+    padding-block: 1.05rem;
   }
 }
