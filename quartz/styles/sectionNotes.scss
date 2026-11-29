@@ -1,0 +1,134 @@
+/**
+ * Normal-display supplements for section and index pages retained from the
+ * original page copy after the legacy disclosure was removed.
+ */
+
+.section-note {
+  max-width: 68ch;
+  margin: 1.35rem 0 0;
+}
+
+.section-note__label {
+  margin: 0 0 0.4rem;
+  color: var(--v6-text-muted);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+
+.section-note p {
+  margin: 0.5rem 0 0;
+  color: var(--v6-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.section-related {
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--v6-border);
+}
+
+.section-related__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.section-related__head h2 {
+  margin: 0;
+  color: var(--v6-text-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.section-related__head span {
+  color: var(--v6-text-muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-related__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section-related__list a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-sizing: border-box;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--v6-border);
+  color: var(--v6-text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-decoration: none;
+  background-image: none;
+  transition: color var(--v6-duration) var(--v6-ease);
+}
+
+.section-related__list a:hover,
+.section-related__list a:focus-visible {
+  color: var(--v6-brand-text);
+}
+
+.section-related__list a:focus-visible {
+  outline: 2px solid var(--v6-focus);
+  outline-offset: 2px;
+}
+
+.section-related__list a > span:first-child {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.section-related__arrow {
+  flex: none;
+  color: var(--v6-text-muted);
+  font-size: 0.9rem;
+}
+
+.section-related__list a:hover .section-related__arrow {
+  color: var(--v6-brand-text);
+}
+
+@media (max-width: 800px) {
+  .section-note {
+    margin-top: 1.1rem;
+  }
+
+  .section-note p {
+    font-size: 0.89rem;
+    line-height: 1.75;
+  }
+
+  .section-related {
+    padding-top: 1.25rem;
+  }
+
+  .section-related__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The legacy content area is gone; do not leave an empty rule between the
+   new page index and the site footer. */
+body:has(.section-overview) .center > hr,
+body:has(.article-archive) .center > hr {
+  display: none;
+}

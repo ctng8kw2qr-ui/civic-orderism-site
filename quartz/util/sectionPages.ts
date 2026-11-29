@@ -16,6 +16,24 @@ export const ARTICLE_HUB_SLUG = "articles";
 export const navItems = navigation.primary as NavItem[];
 
 /** Landing pages that receive the reusable section index layout. */
+/**
+ * Section pages whose original body carries unique institutional content that
+ * the generated index does not reproduce. These keep their real page body in
+ * normal flow; all other section pages use the compact SectionOverview.
+ */
+export const fullContentSectionSlugs = new Set([
+  "civic-orderism",
+  "civic-orderism/economic-redemption",
+  "civic-orderism/research",
+  "china/analysis",
+  "china/latest",
+  "china/ccp-politics",
+  "theory",
+  "institution",
+  "institution-design",
+  "institutional-architecture",
+]);
+
 export const sectionPageSlugs = new Set([
   "civic-orderism",
   "civic-orderism/economic-redemption",

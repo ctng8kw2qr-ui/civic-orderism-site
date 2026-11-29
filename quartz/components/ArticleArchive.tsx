@@ -7,10 +7,20 @@ import style from "./styles/articleArchive.scss";
 // @ts-ignore - inline browser script
 import script from "./scripts/articleArchive.inline";
 import { formatEntryDate } from "../util/articleIndex";
-import { navItems } from "../util/sectionPages";
+import {
+  navItems,
+  normalizeSlug,
+} from "../util/sectionPages";
 import { articleCatalog } from "../util/sectionScope";
+import {
+  collectIntroTexts,
+  collectUniqueLinks,
+} from "../util/originalPage";
 
-const ArticleArchive: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
+const ArticleArchive: QuartzComponent = ({
+  allFiles,
+  tree,
+}: QuartzComponentProps) => {
   const catalog = articleCatalog(allFiles);
   const articles = catalog.articles
     .filter((entry) => entry.slug && entry.title)
@@ -21,6 +31,14 @@ const ArticleArchive: QuartzComponent = ({ allFiles }: QuartzComponentProps) => 
       section: entry.primary_section || "其他",
     }))
     .sort((a, b) => b.date.localeCompare(a.date));
+
+  const covered = new Set<string>(["articles", "articles/all"]);
+  for (const article of articles) covered.add(normalizeSlug(article.slug));
+  const introTexts = collectIntroTexts(
+    tree,
+    "按栏目、年份和发布时间检索全部文章；标题与摘要保持统一的阅读层级。",
+  );
+  const relatedLinks = collectUniqueLinks(tree, "articles/all", covered);
 
   const sectionOrder = navItems.map((item) => item.label);
   const sectionOptions = [
@@ -61,6 +79,15 @@ const ArticleArchive: QuartzComponent = ({ allFiles }: QuartzComponentProps) => 
           {articles.length} 篇 · {sectionOptions.length} 个栏目
         </p>
       </header>
+
+      {introTexts.length > 0 ? (
+        <div class="section-note">
+          <p class="section-note__label">文章说明</p>
+          {introTexts.map((text) => (
+            <p>{text}</p>
+          ))}
+        </div>
+      ) : null}
 
       <div class="article-archive__toolbar">
         <button
@@ -165,15 +192,26 @@ const ArticleArchive: QuartzComponent = ({ allFiles }: QuartzComponentProps) => 
         aria-label="文章分页"
       />
 
-      <details class="section-original">
-        <summary>
-          <span class="section-original__title">原始栏目索引与完整列表</span>
-          <span class="section-original__meta">
-            {articles.length} 项 · 默认收起
-          </span>
-        </summary>
-        <div class="section-original__body" data-original-content-mount />
-      </details>
+      {relatedLinks.length > 0 ? (
+        <section class="section-related" aria-labelledby="archive-related">
+          <div class="section-related__head">
+            <h2 id="archive-related">相关入口</h2>
+            <span>{relatedLinks.length} 个链接</span>
+          </div>
+          <ul class="section-related__list">
+            {relatedLinks.map((link) => (
+              <li>
+                <a href={link.href}>
+                  <span>{link.label}</span>
+                  <span class="section-related__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 };

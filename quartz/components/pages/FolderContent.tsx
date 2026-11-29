@@ -8,7 +8,14 @@ import style from "../styles/listPage.scss";
 import { PageList, SortFn } from "../PageList";
 import { Root } from "hast";
 import { htmlToJsx } from "../../util/jsx";
-import { isSectionLayoutSlug } from "../../util/sectionPages";
+import {
+  fullContentSectionSlugs,
+  isArticleArchiveSlug,
+  isArticleHubSlug,
+  isSectionPageSlug,
+  normalizeSlug,
+} from "../../util/sectionPages";
+import { hasInstitutionalLanding } from "../../util/institutionalLanding";
 import { i18n } from "../../i18n";
 import { QuartzPluginData } from "../../plugins/vfile";
 import { ComponentChildren } from "preact";
@@ -43,38 +50,22 @@ export default ((opts?: Partial<FolderContentOptions>) => {
 
   const FolderContent: QuartzComponent = (props: QuartzComponentProps) => {
     const { tree, fileData, allFiles, cfg } = props;
-    const isSectionLayout = isSectionLayoutSlug(fileData.slug ?? "");
+    const slug = fileData.slug ?? "";
+    if (isArticleArchiveSlug(slug) || isArticleHubSlug(slug)) return null;
+    if (
+      isSectionPageSlug(slug) &&
+      !fullContentSectionSlugs.has(normalizeSlug(slug))
+    ) {
+      return null;
+    }
+    const institutionalLanding = hasInstitutionalLanding(tree);
 
     // Institutional landing pages carry their own content and index rows;
     // do not append the Quartz folder listing on top of them.
-    let hasInstitutionalLanding = false;
-    const visit = (node: unknown) => {
-      if (hasInstitutionalLanding) return;
-      const el = node as {
-        type?: string;
-        properties?: { className?: unknown };
-        children?: unknown[];
-      };
-      if (el?.type === "element") {
-        const cls = String(el.properties?.className ?? "");
-        if (cls === "inst4" || cls.includes("inst4l")) {
-          hasInstitutionalLanding = true;
-          return;
-        }
-      }
-      (el?.children ?? []).forEach(visit);
-    };
-    visit(tree);
-    if (hasInstitutionalLanding) {
+    if (institutionalLanding) {
       const content = htmlToJsx(fileData.filePath!, tree) as ComponentChildren;
       return (
-        <article
-          class="popover-hint"
-          id={isSectionLayout ? undefined : "main-content"}
-          role={isSectionLayout ? undefined : "main"}
-          tabIndex={-1}
-          data-original-content={isSectionLayout ? "true" : undefined}
-        >
+        <article class="popover-hint" id="main-content" role="main" tabIndex={-1}>
           {content}
         </article>
       );
@@ -177,13 +168,7 @@ export default ((opts?: Partial<FolderContentOptions>) => {
     ) as ComponentChildren;
 
     return (
-      <div
-        class="popover-hint"
-        id={isSectionLayout ? undefined : "main-content"}
-        role={isSectionLayout ? undefined : "main"}
-        tabIndex={-1}
-        data-original-content={isSectionLayout ? "true" : undefined}
-      >
+      <div class="popover-hint" id="main-content" role="main" tabIndex={-1}>
         <article class={classes}>{content}</article>
         {isConceptIndex || !hasListedPages ? null : isPrimarySection ? (
           <details class="page-listing section-archive" data-section-archive>

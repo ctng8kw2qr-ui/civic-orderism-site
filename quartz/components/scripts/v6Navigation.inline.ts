@@ -7,7 +7,6 @@
 
 function setupV6Navigation() {
   centerActiveSectionTab();
-  collapseOriginalSectionContent();
 
   const mobileQuery = window.matchMedia("(max-width: 900px)");
 
@@ -164,26 +163,6 @@ function setupV6Navigation() {
   }
 }
 
-
-/**
- * Section indexes replace the long original copy with a short, generated
- * overview. Move the original body into the collapsed disclosure so every
- * original link and paragraph remains reachable without lengthening the
- * default page.
- */
-function collapseOriginalSectionContent() {
-  const mount = document.querySelector<HTMLElement>(
-    "[data-original-content-mount]",
-  );
-  const article = document.querySelector<HTMLElement>(
-    "[data-original-content='true']",
-  );
-  if (!mount || !article || mount.dataset.filled === "true") return;
-
-  while (article.firstChild) mount.appendChild(article.firstChild);
-  mount.dataset.filled = "true";
-  article.hidden = true;
-}
 
 /**
  * The section strip is horizontally scrollable on narrow screens. Centre

@@ -6,15 +6,21 @@ import {
 import style from "./styles/sectionOverview.scss";
 import {
   countForHref,
-  entriesForSection,
   formatEntryDate,
+  linkedEntriesFromTree,
   sortEntries,
   toEntry,
   type IndexEntry,
 } from "../util/articleIndex";
 import { articleCatalog } from "../util/sectionScope";
+import { isArticleSlug } from "../util/articlePage";
+import {
+  collectIntroTexts,
+  collectUniqueLinks,
+} from "../util/originalPage";
 import {
   navContextForSlug,
+  navLabelMap,
   normalizeSlug,
   type NavChildLink,
   type NavChildGroup,
@@ -109,7 +115,7 @@ const SectionOverview: QuartzComponent = ({
   );
   const entries = scopedEntries.length > 0
     ? scopedEntries
-    : entriesForSection(fileData, allFiles, tree);
+    : linkedEntriesFromTree(tree, allFiles, slug);
   const isLeafSection = childGroups.length === 0;
   const recent = entries.slice(0, isLeafSection ? 20 : 6);
   const totalCount = entries.length;
@@ -138,6 +144,33 @@ const SectionOverview: QuartzComponent = ({
     .filter(Boolean)
     .sort()
     .slice(-1)[0] ?? "";
+
+  const covered = new Set<string>();
+  for (const group of childGroups) {
+    for (const link of group.links) covered.add(normalizeSlug(link.href));
+  }
+  for (const articleSlug of scopedSlugs) covered.add(normalizeSlug(articleSlug));
+  for (const entry of entries) covered.add(normalizeSlug(entry.slug));
+  // Article destinations are already preserved by the complete archive.
+  for (const file of allFiles) {
+    const articleSlug = normalizeSlug(file.slug ?? "");
+    if (isArticleSlug(articleSlug)) covered.add(articleSlug);
+  }
+  covered.add("articles/all");
+  const introTexts = collectIntroTexts(tree, description);
+  const labels = navLabelMap();
+  const relatedLinks = collectUniqueLinks(tree, slug, covered).map((link) => {
+    const target = normalizeSlug(link.target);
+    const file = bySlug.get(target);
+    const label =
+      labels[target] ??
+      String(
+        (file?.frontmatter as Record<string, unknown> | undefined)?.title ??
+          link.label,
+      );
+    return { ...link, label };
+  });
+
   const metaParts: string[] = [];
   const countNoun = hasScope ? "篇文章" : "个条目";
   if (childCount > 0) metaParts.push(`${childCount} 个子栏目`);
@@ -179,6 +212,15 @@ const SectionOverview: QuartzComponent = ({
           <p class="section-overview__meta">{metaParts.join(" · ")}</p>
         ) : null}
       </header>
+
+      {introTexts.length > 0 ? (
+        <div class="section-note">
+          <p class="section-note__label">栏目说明</p>
+          {introTexts.map((text) => (
+            <p>{text}</p>
+          ))}
+        </div>
+      ) : null}
 
       {childGroups.length > 0 ? (
         <section
@@ -269,15 +311,26 @@ const SectionOverview: QuartzComponent = ({
         </section>
       ) : null}
 
-      <details class="section-original">
-        <summary>
-          <span class="section-original__title">栏目说明与完整条目</span>
-          <span class="section-original__meta">
-            原有内容 · 默认收起
-          </span>
-        </summary>
-        <div class="section-original__body" data-original-content-mount />
-      </details>
+      {relatedLinks.length > 0 ? (
+        <section class="section-related" aria-labelledby="section-related">
+          <div class="section-related__head">
+            <h2 id="section-related">相关入口</h2>
+            <span>{relatedLinks.length} 个链接</span>
+          </div>
+          <ul class="section-related__list">
+            {relatedLinks.map((link) => (
+              <li>
+                <a href={link.href}>
+                  <span>{link.label}</span>
+                  <span class="section-related__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 };

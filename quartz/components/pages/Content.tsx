@@ -3,7 +3,13 @@ import type { Element, Root, Text } from "hast";
 import { clone } from "../../util/clone";
 import { htmlToJsx } from "../../util/jsx";
 import { isArticleSlug } from "../../util/articlePage";
-import { isSectionLayoutSlug } from "../../util/sectionPages";
+import {
+  fullContentSectionSlugs,
+  isArticleArchiveSlug,
+  isArticleHubSlug,
+  isSectionPageSlug,
+  normalizeSlug,
+} from "../../util/sectionPages";
 import {
   QuartzComponent,
   QuartzComponentConstructor,
@@ -77,25 +83,26 @@ function normalizeLocalJudgmentLabels(tree: Root) {
 }
 
 const Content: QuartzComponent = ({ fileData, tree }: QuartzComponentProps) => {
+  const slug = fileData.slug ?? "";
+  if (isArticleArchiveSlug(slug) || isArticleHubSlug(slug)) return null;
+  if (
+    isSectionPageSlug(slug) &&
+    !fullContentSectionSlugs.has(normalizeSlug(slug))
+  ) {
+    return null;
+  }
+
   const classes: string[] = fileData.frontmatter?.cssclasses ?? [];
   const classString = ["popover-hint", ...classes].join(" ");
 
   if (!isArticleSlug(fileData.slug) || !isRootNode(tree)) {
     const content = htmlToJsx(fileData.filePath!, tree) as ComponentChildren;
-    const isSectionLayout = isSectionLayoutSlug(fileData.slug ?? "");
     return (
       <article
         class={classString}
-        id={
-          fileData.slug === "index" || isSectionLayout
-            ? undefined
-            : "main-content"
-        }
-        role={
-          fileData.slug === "index" || isSectionLayout ? undefined : "main"
-        }
+        id={fileData.slug === "index" ? undefined : "main-content"}
+        role={fileData.slug === "index" ? undefined : "main"}
         tabIndex={-1}
-        data-original-content={isSectionLayout ? "true" : undefined}
       >
         {content}
       </article>

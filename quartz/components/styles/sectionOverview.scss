@@ -1,9 +1,8 @@
 /**
  * Reusable section landing page.
  *
- * The visible page is an index: a short masthead, child-section cards and
- * recent articles. The original long section copy is kept in the collapsed
- * "栏目说明与完整条目" disclosure and is moved there by the shared nav script.
+ * The visible page is an index: a short masthead, child-section cards,
+ * recent articles, and a compact set of uniquely linked destinations.
  */
 
 .section-overview {
@@ -310,9 +309,5 @@
 
   .section-overview__group-label {
     margin-top: 0.9rem;
-  }
-
-  .section-original > summary {
-    min-height: 48px;
   }
 }

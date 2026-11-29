@@ -3,6 +3,7 @@ import * as Component from "./quartz/components";
 import { QuartzComponentProps } from "./quartz/components/types";
 import { isArticleSlug } from "./quartz/util/articlePage";
 import {
+  fullContentSectionSlugs,
   isArticleHubSlug,
   navLabelMap,
   normalizeSlug,
@@ -27,6 +28,10 @@ const isSectionPage = (page: QuartzComponentProps) =>
   sectionPageSlugs.has(
     normalizeSlug(page.fileData.slug ?? ""),
   );
+
+const isIndexSectionPage = (page: QuartzComponentProps) =>
+  isSectionPage(page) &&
+  !fullContentSectionSlugs.has(normalizeSlug(page.fileData.slug ?? ""));
 
 const isArticleArchive = (page: QuartzComponentProps) =>
   normalizeSlug(page.fileData.slug ?? "") === "articles/all";
@@ -195,7 +200,7 @@ export const defaultContentPageLayout: PageLayout = {
     }),
     Component.ConditionalRender({
       component: Component.SectionOverview(),
-      condition: isSectionPage,
+      condition: isIndexSectionPage,
     }),
     Component.ConditionalRender({
       component: Component.ArticleHub(),
@@ -281,7 +286,7 @@ export const defaultListPageLayout: PageLayout = {
     }),
     Component.ConditionalRender({
       component: Component.SectionOverview(),
-      condition: isSectionPage,
+      condition: isIndexSectionPage,
     }),
     Component.ConditionalRender({
       component: Component.ArticleHub(),
