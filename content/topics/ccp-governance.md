@@ -14,7 +14,7 @@ noindex: false
 
 分析压力传导、组织控制、宣传与危机管理的实际机制。
 
-<div class="topic-hero-note"><strong>核心判断</strong><p>统治能力并不等于治理能力；短期控制工具的叠加，可能持续消耗长期组织信用。</p><small>13 篇相关文章 · 最近更新 2026-11-28</small></div>
+<div class="topic-hero-note"><strong>核心判断</strong><p>统治能力并不等于治理能力；短期控制工具的叠加，可能持续消耗长期组织信用。</p><small>14 篇相关文章 · 最近更新 2026-11-28</small></div>
 
 ## 推荐阅读顺序
 
@@ -29,6 +29,12 @@ noindex: false
   <p class="knowledge-card__meta"><span>2026-11-28</span><span>15 分钟阅读</span></p>
   <h3><a href="/china/socialist-superiority-political-credit">社会主义优越性破产：中央自己先喊不动了</a></h3>
   <p class="knowledge-card__summary">从土地出让收入、基层财政与孔繁森学习活动入手，分析中共的制度叙事如何失去激励干部的现实基础，以及中央为典型背书所要承担的政治责任。</p>
+  <p class="knowledge-card__chips"><span>专题：中共统治术</span><span>概念：统治术</span></p>
+</article>
+<article class="knowledge-card" data-knowledge-card data-topics="ccp-governance" data-concepts="ruling-techniques crisis-management fiscal-debt political-debt order-evaporation">
+  <p class="knowledge-card__meta"><span>2026-11-28</span><span>14 分钟阅读</span></p>
+  <h3><a href="/china/taxpayer-consciousness-and-governance-costs">中共为什么忌惮纳税人意识？</a></h3>
+  <p class="knowledge-card__summary">从行政复议、北京12345热线与财政收支出发，分析社会如何承担行政低效的隐性成本，以及回应诉求与维持强制能力分别给财政带来的压力。</p>
   <p class="knowledge-card__chips"><span>专题：中共统治术</span><span>概念：统治术</span></p>
 </article>
 <article class="knowledge-card" data-knowledge-card data-topics="ccp-governance" data-concepts="ruling-techniques crisis-management bureaucratic-shock order-evaporation fiscal-debt political-debt">

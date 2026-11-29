@@ -14,7 +14,7 @@ noindex: false
 <p class="inst4-eyebrow">POLITICAL &amp; ECONOMIC OBSERVATION · CCP POLITICS</p>
 <h1 class="inst4l-title">中共政治</h1>
 <p class="inst4l-lead">理解最高权力的形成与交接、中共组织如何运行，以及安全、外交与军事如何反过来塑造体制。</p>
-<p class="inst4l-status">35 篇研究 · 更新至 2026-11-28</p>
+<p class="inst4l-status">36 篇研究 · 更新至 2026-11-28</p>
 <p class="inst4l-link"><a href="/china/">返回中国政治经济观察 <span aria-hidden="true">→</span></a></p>
   </section>
 <section class="inst4l-section">
@@ -60,6 +60,11 @@ noindex: false
 <h2 class="inst4l-section__title">组织运行</h2>
 </div>
 <div class="inst4l-list">
+<a class="inst4l-row" href="/china/taxpayer-consciousness-and-governance-costs">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · ccp-governance</span><span class="inst4l-row__title">中共为什么忌惮纳税人意识？</span></span>
+  <span class="inst4l-row__desc">从行政复议、北京12345热线与财政收支出发，分析社会如何承担行政低效的隐性成本，以及回应诉求与维持强制能力分别给财政带来的压力。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/china/socialist-superiority-political-credit">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · ccp-governance</span><span class="inst4l-row__title">社会主义优越性破产：中央自己先喊不动了</span></span>
   <span class="inst4l-row__desc">从土地出让收入、基层财政与孔繁森学习活动入手，分析中共的制度叙事如何失去激励干部的现实基础，以及中央为典型背书所要承担的政治责任。</span>

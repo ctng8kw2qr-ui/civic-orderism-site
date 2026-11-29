@@ -3,6 +3,29 @@
   "generated_from": "content-migration-map.json",
   "articles": [
     {
+      "slug": "china/taxpayer-consciousness-and-governance-costs",
+      "title": "中共为什么忌惮纳税人意识？",
+      "date": "2026-11-28",
+      "updated": "2026-11-28",
+      "summary": "从行政复议、北京12345热线与财政收支出发，分析社会如何承担行政低效的隐性成本，以及回应诉求与维持强制能力分别给财政带来的压力。",
+      "primary_section": "政治经济观察",
+      "section": "解析中共",
+      "category": "中共政治",
+      "subcategory": "组织运行",
+      "primary_topic": "ccp-governance",
+      "topics": [
+        "ccp-governance"
+      ],
+      "tags": [
+        "解析中共",
+        "纳税人意识",
+        "行政成本",
+        "公共财政"
+      ],
+      "url": "/china/taxpayer-consciousness-and-governance-costs",
+      "source": "editorial"
+    },
+    {
       "slug": "china/socialist-superiority-political-credit",
       "title": "社会主义优越性破产：中央自己先喊不动了",
       "date": "2026-11-28",
