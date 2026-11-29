@@ -118,17 +118,12 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
                   以非暴力方式完成中国政治转轨，改变政治制度。
                 </p>
               </article>
-              <article class="route-item route-item--linked">
+              <article class="route-item">
                 <p class="route-item__label">核心机制</p>
                 <h3>经济赎买</h3>
                 <p class="route-item__body">
                   通过制度化利益安排，为和平权力交接创造条件。
                 </p>
-                <a
-                  class="route-item__link"
-                  href="/civic-orderism/economic-redemption/"
-                  aria-label="经济赎买：了解完整说明"
-                ></a>
               </article>
               <article class="route-item">
                 <p class="route-item__label">基本原则</p>
