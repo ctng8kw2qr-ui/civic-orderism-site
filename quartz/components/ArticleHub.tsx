@@ -4,24 +4,21 @@ import {
   QuartzComponentProps,
 } from "./types";
 import style from "./styles/sectionOverview.scss";
-import contentMap from "../../data/phase2-content-map.json";
+import { articleCatalog } from "../util/sectionScope";
 import { navItems } from "../util/sectionPages";
-
-type ArticleRecord = { primary_section?: string };
-
-const articles = contentMap.articles as ArticleRecord[];
-const sections = navItems.slice(0, 4).map((item) => ({
-  label: item.label,
-  count: articles.filter(
-    (article) => article.primary_section === item.label,
-  ).length,
-}));
 
 /**
  * Short editorial hub for /articles. The complete, filterable index lives at
  * /articles/all; the original long index stays available in the disclosure.
  */
-const ArticleHub: QuartzComponent = (_props: QuartzComponentProps) => {
+const ArticleHub: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
+  const { articles } = articleCatalog(allFiles);
+  const sections = navItems.slice(0, 4).map((item) => ({
+    label: item.label,
+    count: articles.filter(
+      (article) => article.primary_section === item.label,
+    ).length,
+  }));
   return (
     <div
       class="section-overview article-hub"

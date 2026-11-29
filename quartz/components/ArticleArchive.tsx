@@ -6,52 +6,42 @@ import {
 import style from "./styles/articleArchive.scss";
 // @ts-ignore - inline browser script
 import script from "./scripts/articleArchive.inline";
-import contentMap from "../../data/phase2-content-map.json";
 import { formatEntryDate } from "../util/articleIndex";
 import { navItems } from "../util/sectionPages";
-import { scopesForArticle } from "../util/sectionScope";
+import { articleCatalog } from "../util/sectionScope";
 
-type ArticleEntry = {
-  slug: string;
-  title: string;
-  date?: string;
-  summary?: string;
-  primary_section?: string;
-  featured?: boolean;
-  recommended?: boolean;
-};
+const ArticleArchive: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
+  const catalog = articleCatalog(allFiles);
+  const articles = catalog.articles
+    .filter((entry) => entry.slug && entry.title)
+    .map((entry) => ({
+      ...entry,
+      date: String(entry.date ?? ""),
+      summary: String(entry.summary ?? ""),
+      section: entry.primary_section || "其他",
+    }))
+    .sort((a, b) => b.date.localeCompare(a.date));
 
-const articles = (contentMap.articles as ArticleEntry[])
-  .filter((entry) => entry.slug && entry.title)
-  .map((entry) => ({
-    ...entry,
-    date: String(entry.date ?? ""),
-    summary: String(entry.summary ?? ""),
-    section: entry.primary_section || "其他",
-  }))
-  .sort((a, b) => b.date.localeCompare(a.date));
+  const sectionOrder = navItems.map((item) => item.label);
+  const sectionOptions = [
+    ...new Set(articles.map((article) => article.section)),
+  ].sort((a, b) => {
+    const ai = sectionOrder.indexOf(a);
+    const bi = sectionOrder.indexOf(b);
+    if (ai === -1 && bi === -1) return a.localeCompare(b, "zh-CN");
+    if (ai === -1) return 1;
+    if (bi === -1) return -1;
+    return ai - bi;
+  });
 
-const sectionOrder = navItems.map((item) => item.label);
-const sectionOptions = [
-  ...new Set(articles.map((article) => article.section)),
-].sort((a, b) => {
-  const ai = sectionOrder.indexOf(a);
-  const bi = sectionOrder.indexOf(b);
-  if (ai === -1 && bi === -1) return a.localeCompare(b, "zh-CN");
-  if (ai === -1) return 1;
-  if (bi === -1) return -1;
-  return ai - bi;
-});
+  const yearOptions = [
+    ...new Set(
+      articles
+        .map((article) => article.date.slice(0, 4))
+        .filter((year) => /^\d{4}$/.test(year)),
+    ),
+  ].sort((a, b) => b.localeCompare(a));
 
-const yearOptions = [
-  ...new Set(
-    articles
-      .map((article) => article.date.slice(0, 4))
-      .filter((year) => /^\d{4}$/.test(year)),
-  ),
-].sort((a, b) => b.localeCompare(a));
-
-const ArticleArchive: QuartzComponent = (_props: QuartzComponentProps) => {
   return (
     <div
       class="article-archive"
@@ -136,7 +126,7 @@ const ArticleArchive: QuartzComponent = (_props: QuartzComponentProps) => {
               data-section={article.section}
               data-year={year}
               data-date={article.date}
-              data-scopes={scopesForArticle(article.slug).join(" ")}
+              data-scopes={(catalog.articleScopes[article.slug] ?? []).join(" ")}
             >
               <a class="article-row" href={`/${article.slug}`}>
                 <span class="article-row__date">

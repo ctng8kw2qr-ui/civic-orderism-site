@@ -12,7 +12,7 @@ import {
   toEntry,
   type IndexEntry,
 } from "../util/articleIndex";
-import { scopeCountForSection, scopeSlugsForSection } from "../util/sectionScope";
+import { articleCatalog } from "../util/sectionScope";
 import {
   navContextForSlug,
   normalizeSlug,
@@ -99,7 +99,8 @@ const SectionOverview: QuartzComponent = ({
     (count, group) => count + group.links.length,
     0,
   );
-  const scopedSlugs = scopeSlugsForSection(slug);
+  const { sectionScopes } = articleCatalog(allFiles);
+  const scopedSlugs = sectionScopes[slug] ?? [];
   const scopedEntries = sortEntries(
     scopedSlugs
       .map((scopedSlug) => bySlug.get(scopedSlug))
@@ -153,7 +154,7 @@ const SectionOverview: QuartzComponent = ({
       : String(childFm.description ?? childFm.summary ?? "查看栏目");
     const count = isTag
       ? countForHref(link.href, allFiles)
-      : scopeCountForSection(childSlug);
+      : (sectionScopes[childSlug]?.length ?? 0);
     return { description, count };
   };
 

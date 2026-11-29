@@ -1,25 +1,27 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import contentMap from "../../data/phase2-content-map.json";
-import { resolveHrefSlug } from "./articleIndex";
+import type { QuartzPluginData } from "../plugins/vfile";
+import { resolveHrefSlug, toEntry } from "./articleIndex";
 import {
   navContextForSlug,
+  findNavItem,
   normalizeSlug,
   sectionPageSlugs,
 } from "./sectionPages";
 
 type ArticleRecord = {
   slug: string;
+  title: string;
+  date?: string;
+  summary?: string;
+  featured?: boolean;
+  recommended?: boolean;
   primary_section?: string;
   category?: string;
   section?: string;
   tags?: string[];
 };
-
-const articles = contentMap.articles as ArticleRecord[];
-const articleSlugs = new Set(
-  articles.map((article) => normalizeSlug(article.slug)),
-);
 
 function sourceForSection(slug: string): string | undefined {
   const flat = resolve(process.cwd(), "content", `${slug}.md`);
@@ -29,7 +31,7 @@ function sourceForSection(slug: string): string | undefined {
   return undefined;
 }
 
-function linkedArticleSlugs(slug: string): string[] {
+function linkedArticleSlugs(slug: string, articleSlugs: Set<string>): string[] {
   const source = sourceForSection(slug);
   if (!source) return [];
 
@@ -53,7 +55,7 @@ function linkedArticleSlugs(slug: string): string[] {
   return [...found];
 }
 
-function fallbackByLabel(slug: string): string[] {
+function fallbackByLabel(slug: string, articles: ArticleRecord[]): string[] {
   const label = navContextForSlug(slug)?.currentLink?.label;
   if (!label) return [];
   return articles
@@ -66,55 +68,48 @@ function fallbackByLabel(slug: string): string[] {
     .map((article) => normalizeSlug(article.slug));
 }
 
-/**
- * The single statistical basis shared by section cards and the archive:
- * - primary section roots use the article index's `primary_section`;
- * - child/leaf sections use the article links on their own curated page;
- * - a label fallback is used only when a page has no article links.
- */
-export const sectionScopeSlugs: Record<string, string[]> = Object.fromEntries(
-  [...sectionPageSlugs].map((slug) => {
-    const context = navContextForSlug(slug);
-    let scoped: string[] = [];
+function buildCatalog(allFiles: QuartzPluginData[]) {
+  const articles: ArticleRecord[] = [...contentMap.articles];
+  const articleSlugs = new Set(articles.map((article) => normalizeSlug(article.slug)));
+  for (const file of allFiles) {
+    const fm = file.frontmatter;
+    if (fm?.contentType !== "文章" || fm.status !== "published" || fm.listed === false || fm.draft) continue;
+    const entry = toEntry(file);
+    if (!entry.slug || articleSlugs.has(entry.slug)) continue;
+    articles.push({
+      ...entry,
+      primary_section: findNavItem(entry.slug)?.label,
+      category: typeof fm.category === "string" ? fm.category : undefined,
+      section: typeof fm.section === "string" ? fm.section : undefined,
+      tags: fm.tags,
+    });
+    articleSlugs.add(entry.slug);
+  }
 
-    if (context?.isRoot) {
-      scoped = articles
-        .filter((article) => article.primary_section === context.item.label)
+  const sectionScopes: Record<string, string[]> = {};
+  const articleScopes: Record<string, string[]> = {};
+  for (const slug of sectionPageSlugs) {
+    const context = navContextForSlug(slug);
+    let members: string[];
+    if (context && (context.isRoot || slug === "china/latest")) {
+      members = articles.filter((article) => article.primary_section === context.item.label)
         .map((article) => normalizeSlug(article.slug));
     } else {
-      scoped = linkedArticleSlugs(slug);
-      if (scoped.length === 0) scoped = fallbackByLabel(slug);
+      members = linkedArticleSlugs(slug, articleSlugs);
+      if (members.length === 0) members = fallbackByLabel(slug, articles);
     }
-
-    return [slug, [...new Set(scoped)]];
-  }),
-);
-
-const scopeSets = new Map(
-  Object.entries(sectionScopeSlugs).map(([slug, slugs]) => [
-    slug,
-    new Set(slugs),
-  ]),
-);
-
-export const articleScopeMap: Record<string, string[]> = (() => {
-  const map: Record<string, string[]> = {};
-  for (const [sectionSlug, slugs] of Object.entries(sectionScopeSlugs)) {
-    for (const articleSlug of slugs) {
-      (map[articleSlug] ??= []).push(sectionSlug);
-    }
+    sectionScopes[slug] = [...new Set(members)];
+    for (const member of sectionScopes[slug]) (articleScopes[member] ??= []).push(slug);
   }
-  return map;
-})();
-
-export function scopeSlugsForSection(slug: string): string[] {
-  return sectionScopeSlugs[normalizeSlug(slug)] ?? [];
+  return { articles, sectionScopes, articleScopes };
 }
 
-export function scopesForArticle(slug: string): string[] {
-  return articleScopeMap[normalizeSlug(slug)] ?? [];
-}
+const catalogs = new WeakMap<QuartzPluginData[], ReturnType<typeof buildCatalog>>();
 
-export function scopeCountForSection(slug: string): number {
-  return scopeSets.get(normalizeSlug(slug))?.size ?? 0;
+export function articleCatalog(allFiles: QuartzPluginData[]) {
+  const cached = catalogs.get(allFiles);
+  if (cached) return cached;
+  const catalog = buildCatalog(allFiles);
+  catalogs.set(allFiles, catalog);
+  return catalog;
 }
