@@ -9,6 +9,7 @@ import {
   normalizeSlug,
   sectionPageSlugs,
 } from "./quartz/util/sectionPages";
+import { isObservationChannel } from "./quartz/util/observationChannel";
 import navigation from "./data/navigation.config.json";
 
 /**
@@ -196,11 +197,15 @@ export const defaultContentPageLayout: PageLayout = {
     // Same-level siblings only; primary roots rely on the child index below.
     Component.ConditionalRender({
       component: Component.SectionSubnav(),
-      condition: isSectionPage,
+      condition: (page) => isSectionPage(page) && !isObservationChannel(page.fileData.slug ?? "") && normalizeSlug(page.fileData.slug ?? "") !== "china/analysis",
     }),
     Component.ConditionalRender({
       component: Component.SectionOverview(),
-      condition: isIndexSectionPage,
+      condition: (page) => isIndexSectionPage(page) && !isObservationChannel(page.fileData.slug ?? ""),
+    }),
+    Component.ConditionalRender({
+      component: Component.ObservationChannel(),
+      condition: (page) => isObservationChannel(page.fileData.slug ?? ""),
     }),
     Component.ConditionalRender({
       component: Component.ArticleHub(),
@@ -282,11 +287,15 @@ export const defaultListPageLayout: PageLayout = {
     }),
     Component.ConditionalRender({
       component: Component.SectionSubnav(),
-      condition: isSectionPage,
+      condition: (page) => isSectionPage(page) && !isObservationChannel(page.fileData.slug ?? "") && normalizeSlug(page.fileData.slug ?? "") !== "china/analysis",
     }),
     Component.ConditionalRender({
       component: Component.SectionOverview(),
-      condition: isIndexSectionPage,
+      condition: (page) => isIndexSectionPage(page) && !isObservationChannel(page.fileData.slug ?? ""),
+    }),
+    Component.ConditionalRender({
+      component: Component.ObservationChannel(),
+      condition: (page) => isObservationChannel(page.fileData.slug ?? ""),
     }),
     Component.ConditionalRender({
       component: Component.ArticleHub(),

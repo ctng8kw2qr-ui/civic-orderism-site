@@ -8,6 +8,7 @@ import style from "./styles/v6Navigation.scss";
 import script from "./scripts/v6Navigation.inline";
 // @ts-ignore — reuse Quartz system-theme initialization without adding a control.
 import themeScript from "./scripts/darkmode.inline";
+import { observationCategories, observationSeries, observationRoot } from "../util/observationChannel";
 import navigation from "../../data/navigation.config.json";
 import migrationMap from "../../content-migration-map.json";
 import contentMap from "../../data/phase2-content-map.json";
@@ -154,7 +155,9 @@ const PrimaryNavigation: QuartzComponent = ({
         <div class="v6-nav__links" id="v6-nav-links">
           {navItems.map((item, index) => {
             const active = isActive(item.href);
-            const groups = childGroups(item);
+            const groups = item.href === observationRoot.href
+              ? [{ group: "", links: [...observationCategories, observationSeries] }]
+              : childGroups(item);
             const linkCount = groups.reduce(
               (count, group) => count + group.links.length,
               0,

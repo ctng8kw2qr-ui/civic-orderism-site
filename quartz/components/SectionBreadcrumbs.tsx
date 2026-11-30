@@ -3,6 +3,7 @@ import {
   QuartzComponentConstructor,
   QuartzComponentProps,
 } from "./types";
+import { isObservationChannel } from "../util/observationChannel";
 import style from "./styles/breadcrumbs.scss";
 import {
   navContextForSlug,
@@ -45,7 +46,7 @@ const SectionBreadcrumbs: QuartzComponent = ({
   } else {
     crumbs.push({ label: context.item.label, href: context.item.href });
 
-    if (context.currentGroup?.group) {
+    if (context.currentGroup?.group && !isObservationChannel(slug)) {
       crumbs.push({ label: context.currentGroup.group });
     }
 

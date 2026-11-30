@@ -26,8 +26,6 @@ export const fullContentSectionSlugs = new Set([
   "civic-orderism/economic-redemption",
   "civic-orderism/research",
   "china/analysis",
-  "china/latest",
-  "china/ccp-politics",
   "theory",
   "institution",
   "institution-design",

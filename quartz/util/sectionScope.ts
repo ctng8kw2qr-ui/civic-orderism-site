@@ -19,6 +19,7 @@ type ArticleRecord = {
   recommended?: boolean;
   primary_section?: string;
   category?: string;
+  subcategory?: string;
   section?: string;
   tags?: string[];
 };
@@ -81,6 +82,7 @@ function buildCatalog(allFiles: QuartzPluginData[]) {
       primary_section: findNavItem(entry.slug)?.label,
       category: typeof fm.category === "string" ? fm.category : undefined,
       section: typeof fm.section === "string" ? fm.section : undefined,
+      subcategory: typeof fm.subcategory === "string" ? fm.subcategory : undefined,
       tags: fm.tags,
     });
     articleSlugs.add(entry.slug);
