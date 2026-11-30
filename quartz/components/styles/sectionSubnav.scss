@@ -9,8 +9,6 @@
 .section-subnav {
   box-sizing: border-box;
   width: 100%;
-  border-bottom: 1px solid var(--v6-border);
-  background: var(--v6-background);
 }
 
 .section-subnav__inner {
@@ -18,7 +16,7 @@
   width: 100%;
   max-width: var(--v6-container);
   margin: 0 auto;
-  padding: 0.35rem var(--v6-gutter) 0;
+  padding: 0.5rem var(--v6-gutter) 0.5rem;
 }
 
 .section-subnav__tabs {
@@ -27,6 +25,7 @@
   gap: 1rem;
   overflow-x: auto;
   overflow-y: hidden;
+  border-bottom: 1px solid var(--v6-border);
   scrollbar-width: thin;
   scrollbar-color: var(--v6-border-strong) transparent;
   -webkit-overflow-scrolling: touch;

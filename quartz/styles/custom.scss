@@ -10697,8 +10697,8 @@ body[data-page-kind="article"] .page > #quartz-body .sidebar.right {
   white-space: nowrap;
 }
 
-/* china/index joins the institutional landing shell */
-body[data-slug="china/index"] {
+/* Each observation channel view uses the same institutional landing shell. */
+body:has([data-observation-channel]) {
   .page {
     max-width: none !important;
   }

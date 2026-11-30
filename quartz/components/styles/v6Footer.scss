@@ -12,8 +12,6 @@
 .v6-footer {
   box-sizing: border-box;
   width: 100%;
-  border-top: 1px solid var(--v6-border);
-  background: var(--v6-surface-sunken);
   color: var(--v6-text-secondary);
   font-family: var(--v6-font-sans);
   font-size: 0.9rem;
@@ -25,13 +23,13 @@
   width: 100%;
   max-width: var(--v6-container);
   margin: 0 auto;
-  padding: clamp(3rem, 6vw, 4.5rem) var(--v6-gutter) clamp(1.75rem, 3vw, 2.5rem);
+  padding: clamp(2.5rem, 5vw, 3.5rem) var(--v6-gutter) clamp(1.5rem, 3vw, 2rem);
 }
 
 .v6-footer__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(2rem, 4vw, 4rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
 }
 
 /* ── 栏目 01 · 机构身份 ───────────────────────────────────────── */
@@ -70,8 +68,6 @@
   align-items: baseline;
   max-width: 36ch;
   margin-top: 1.1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--v6-brand-line);
   color: var(--v6-text-primary);
   font-size: 0.86rem;
   font-weight: var(--v6-weight-strong);
@@ -126,8 +122,8 @@
 .v6-footer__list {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  margin: 1.1rem 0 0;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -179,9 +175,7 @@
   gap: 0.75rem 2rem;
   align-items: baseline;
   justify-content: space-between;
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--v6-border);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
 }
 
 .v6-footer__legal {

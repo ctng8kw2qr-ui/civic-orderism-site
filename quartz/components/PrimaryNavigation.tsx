@@ -162,7 +162,7 @@ const PrimaryNavigation: QuartzComponent = ({
               (count, group) => count + group.links.length,
               0,
             );
-            const useColumns = groups.length > 1 || linkCount > 6;
+            const useColumns = groups.length > 1 || linkCount > 8;
             const subId = `v6-nav-sub-${index}`;
             return (
               <div

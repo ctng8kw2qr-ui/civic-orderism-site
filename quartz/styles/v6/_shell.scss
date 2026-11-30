@@ -15,9 +15,9 @@ body:not([data-page-kind="article"]) {
     width: 100%;
     max-width: var(--v6-container);
     margin: 0 auto;
-    padding: 0.95rem var(--v6-gutter) 0;
+    padding: 0.6rem var(--v6-gutter) 0;
     color: var(--v6-text-muted);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     line-height: 1.5;
   }
 
@@ -131,7 +131,7 @@ body:not([data-page-kind="article"]) .center > .page-body {
 
 @media (max-width: 800px) {
   body:not([data-page-kind="article"]) .breadcrumb-container {
-    padding-top: 0.7rem;
+    padding-top: 0.5rem;
   }
 }
 
@@ -237,8 +237,7 @@ body[data-slug^="tags/"] {
   }
 
   .page-listing li.section-li {
-    border-top: 1px solid var(--v6-border);
-    padding: 0.95rem 0;
+    padding: 0.8rem 0;
   }
 
   .page-listing li.section-li .meta {

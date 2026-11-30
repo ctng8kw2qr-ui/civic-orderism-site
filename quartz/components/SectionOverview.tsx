@@ -214,12 +214,12 @@ const SectionOverview: QuartzComponent = ({
       </header>
 
       {introTexts.length > 0 ? (
-        <div class="section-note">
-          <p class="section-note__label">栏目说明</p>
+        <details class="section-note section-overview__details">
+          <summary class="section-note__label">栏目说明</summary>
           {introTexts.map((text) => (
             <p>{text}</p>
           ))}
-        </div>
+        </details>
       ) : null}
 
       {childGroups.length > 0 ? (
