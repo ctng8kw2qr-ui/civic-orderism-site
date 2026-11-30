@@ -19,7 +19,7 @@ import {
 const SectionSubnav: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
   const slug = normalizeSlug(fileData.slug ?? "");
   const context = navContextForSlug(slug);
-  if (!context || context.isRoot || !context.currentLink) return null;
+  if (!context?.currentLink || (context.isRoot && slug !== "civic-orderism")) return null;
 
   const siblings = context.siblings;
   if (siblings.length < 2) return null;

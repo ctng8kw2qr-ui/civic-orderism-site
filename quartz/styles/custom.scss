@@ -11495,3 +11495,48 @@ body[data-page-kind="article"] .article-inst__meta {
     padding-block: 1.05rem;
   }
 }
+
+/* The route overview uses the shared section tabs and native disclosures. */
+.route-overview {
+  box-sizing: border-box;
+  width: min(100%, 54rem);
+  margin-inline: auto;
+  padding: 0 var(--v6-gutter) var(--v6-space-xl);
+  color: var(--v6-text-primary);
+  font: 1.0625rem/1.8 var(--v6-font-sans);
+  overflow-wrap: anywhere;
+
+  > header { display: block; padding-block: clamp(1.25rem, 3vw, 2.5rem) .75rem; }
+  h1, h2 { color: var(--v6-text-primary); font-family: var(--v6-font-serif); }
+  h1 { margin: 0 0 .65rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; }
+  header > p:first-of-type { font-size: 1.22rem; font-weight: 600; }
+  h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.35; margin: 0 0 .8rem; }
+  h3, h4 { font-size: 1.05rem; line-height: 1.55; margin: 1rem 0 .25rem; }
+  p { margin: .4rem 0 .7rem; }
+  > section { margin-top: clamp(1.5rem, 3.5vw, 2.8rem); }
+  a { color: var(--v6-brand-text); text-decoration: underline; text-underline-offset: .2em; }
+  :is(a, summary):focus-visible { outline: 2px solid var(--v6-focus); outline-offset: 3px; }
+  .route-list { list-style: none; padding: 0; margin: .65rem 0; }
+  .route-list > li { margin: 0; }
+  details { border-bottom: 1px solid var(--v6-border); }
+  summary { display: flex; gap: .75rem; align-items: baseline; cursor: pointer; padding: .65rem 0; min-height: 44px; box-sizing: border-box; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; align-self: center; flex: 0 0 .4rem; height: .4rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: 0 .4rem 0 auto; }
+  details[open] > summary::after { transform: rotate(225deg); }
+  .route-number { color: var(--v6-text-muted); font: .85rem/1.5 var(--v6-font-mono); }
+  .route-detail { padding: 0 0 .85rem; }
+  ul, ol { padding-inline-start: 1.5rem; }
+  li { margin-block: .25rem; }
+  figure { margin: 1rem 0; }
+  img { max-width: 100%; height: auto; }
+  .research-group { padding-block: .45rem; }
+  .research-group > a { display: block; width: fit-content; margin-block: .35rem; }
+  .research-group summary { font-weight: 450; color: var(--v6-text-secondary); }
+}
+
+.route-overview summary h3 {
+  margin: 0;
+  font: inherit;
+  .route-number { margin-inline-end: .75rem; }
+  a[role="anchor"] { display: none; }
+}

@@ -1489,21 +1489,17 @@ assert(
 // /civic-orderism/ — six-stage peaceful transition route, five settled
 // principles and the deferred institutional research archive.
 const routeHtml = fs.readFileSync(publicHtml("civic-orderism/index"), "utf8");
-const transitionRouteHtml =
-  routeHtml.match(
-    /<section class="inst4l-section" id="peaceful-transition">[\s\S]*?<\/section>/,
-  )?.[0] ?? "";
+const transitionRouteHtml = elementById(routeHtml, "peaceful-transition");
+const routeStages = elementsByClass(transitionRouteHtml, "details", "route-stage");
 assert(
-  transitionRouteHtml.includes("PEACEFUL TRANSITION ROUTE") &&
-    visiblePageText(transitionRouteHtml).includes(
-      civicOrderismConfig.peacefulRoute.title,
-    ) &&
-    (transitionRouteHtml.match(/<div class="inst4-route__readstage">/g) ?? [])
-      .length === civicOrderismConfig.readingStages.length &&
-    (transitionRouteHtml.match(/inst4-route__readstage-title/g) ?? [])
-      .length === civicOrderismConfig.readingStages.length,
+  visiblePageText(transitionRouteHtml).includes(civicOrderismConfig.peacefulRoute.title) &&
+    routeStages.length === civicOrderismConfig.readingStages.length &&
+    routeStages.every((html, i) => elementSummary(html).includes(civicOrderismConfig.readingStages[i].name)),
   "/civic-orderism/ 和平转轨路线未按六个阶段组织",
 );
+function elementSummary(html) {
+  return visiblePageText(html.match(/<summary\b[^>]*>[\s\S]*?<\/summary>/)?.[0] ?? "");
+}
 for (const stage of civicOrderismConfig.readingStages) {
   assert(
     visiblePageText(transitionRouteHtml).includes(stage.name) &&
@@ -1516,9 +1512,7 @@ for (const stage of civicOrderismConfig.readingStages) {
   );
 }
 // Stage 06 must show the transition-research status, not old institution articles.
-const lastStageHtml = transitionRouteHtml.slice(
-  transitionRouteHtml.lastIndexOf('<div class="inst4-route__readstage">'),
-);
+const lastStageHtml = routeStages.at(-1) ?? "";
 assert(
   visiblePageText(lastStageHtml).includes(
     civicOrderismConfig.transitionResearch.statusLabel,
@@ -1526,7 +1520,7 @@ assert(
     civicOrderismConfig.transitionResearch.directions.every((direction) =>
       visiblePageText(lastStageHtml).includes(direction),
     ) &&
-    !lastStageHtml.includes("inst4l-row"),
+    linkedSlugs(lastStageHtml).filter(Boolean).length === 0,
   "第 06 阶段必须只呈现过渡制度研究状态与研究方向，不得填充旧制度设计文章",
 );
 // The published route delegates its complete archive to /institution-design/.
@@ -1578,13 +1572,10 @@ for (const slug of civicOrderismConfig.institutionArchive.extraItems) {
   );
 }
 // Why the route can happen — chain plus the four judgments.
-const whyRouteHtml =
-  routeHtml.match(
-    /<section class="inst4l-section" id="why-the-route-can-happen">[\s\S]*?<\/section>/,
-  )?.[0] ?? "";
+const whyRouteHtml = elementById(routeHtml, "why-the-route-can-happen");
 assert(
   visiblePageText(whyRouteHtml).includes("为什么和平转轨能够发生") &&
-    (whyRouteHtml.match(/<li><span>\d<\/span>/g) ?? []).length ===
+    (whyRouteHtml.match(/<ol>[\s\S]*?<\/ol>/)?.[0].match(/<li>/g) ?? []).length ===
       civicOrderismConfig.transition.chain.length &&
     whyRouteHtml.includes(civicOrderismConfig.lowResistance.title),
   "/civic-orderism/ 缺少“为什么和平转轨能够发生”论证区",
@@ -1597,18 +1588,13 @@ for (const item of civicOrderismConfig.transitionQuestions) {
   );
 }
 // Five settled principles, with the extra judgments folded in as explanation.
-const principlesHtml =
-  routeHtml.match(
-    /<section class="inst4l-section" id="established-principles">[\s\S]*?<\/section>/,
-  )?.[0] ?? "";
+const principlesHtml = elementById(routeHtml, "established-principles");
+const principles = elementsByClass(principlesHtml, "details", "route-principle");
 assert(
-  principlesHtml.includes(
-    civicOrderismConfig.establishedPrinciples.englishLabel,
-  ) &&
-    (principlesHtml.match(/inst4-route__principle-num/g) ?? []).length === 5 &&
+  principles.length === 5 &&
+    principles.every((html, i) => elementSummary(html).includes(civicOrderismConfig.establishedPrinciples.items[i].name)) &&
     civicOrderismConfig.establishedPrinciples.items.length === 5 &&
-    !principlesHtml.includes('inst4-route__principle-num">06') &&
-    visiblePageText(principlesHtml).includes(
+    visiblePageText(principlesHtml.replace(/<\/?a\b[^>]*>/g, "")).includes(
       civicOrderismConfig.establishedPrinciples.note,
     ),
   "已确定的政治原则必须严格为五条，并说明与过渡方案的分层",
@@ -1626,7 +1612,7 @@ for (const principle of civicOrderismConfig.establishedPrinciples.items) {
 // Same complete archive, intentionally centralized rather than duplicated.
 const archiveHtml = archiveHub;
 assert(
-  archiveHtml.includes(civicOrderismConfig.institutionArchive.englishLabel) &&
+  visiblePageText(archiveHtml).includes("未来制度研究") &&
     visiblePageText(archiveHtml).includes(
       civicOrderismConfig.institutionArchive.desc,
     ) &&
@@ -1649,15 +1635,12 @@ assert(
     routeHtml.indexOf('id="established-principles"') <
       routeHtml.indexOf('id="future-institutional-research"') &&
     routeHtml.indexOf('id="future-institutional-research"') <
-      routeHtml.indexOf("inst4-route__core-statement"),
+      routeHtml.indexOf('id="value-goal"'),
   "/civic-orderism/ 层级顺序不正确（六阶段 → 已确定原则 → 制度研究 → 价值目标）",
 );
 // The value-goal block introduces the value-goal article by its role, not as a
 // second “political framework” (政治总论).
-const routeCoreStatementHtml =
-  routeHtml.match(
-    /<section class="inst4l-section inst4-route__core-statement">[\s\S]*?<\/section>/,
-  )?.[0] ?? "";
+const routeCoreStatementHtml = elementById(routeHtml, "value-goal");
 assert(
   routeCoreStatementHtml.length > 0 &&
     visiblePageText(routeCoreStatementHtml).includes(
@@ -1713,7 +1696,7 @@ for (const [label, pageFile, expectTitle, expectLabel] of [
   const html = fs.readFileSync(publicHtml(pageFile), "utf8");
   const text = visiblePageText(html);
   assert(
-    html.includes("inst4l") &&
+    (label === "route" ? html.includes('class="route-overview"') : html.includes("inst4l")) &&
       text.includes(expectTitle) &&
       html.includes(expectLabel),
     `一级页面 ${label} 未进入 V4 institutional shell`,
