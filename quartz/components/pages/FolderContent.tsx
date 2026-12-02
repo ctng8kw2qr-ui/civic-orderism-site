@@ -51,6 +51,7 @@ export default ((opts?: Partial<FolderContentOptions>) => {
   const FolderContent: QuartzComponent = (props: QuartzComponentProps) => {
     const { tree, fileData, allFiles, cfg } = props;
     const slug = fileData.slug ?? "";
+    if (normalizeSlug(slug) === "preparation") return null;
     if (isArticleArchiveSlug(slug) || isArticleHubSlug(slug)) return null;
     if (
       isSectionPageSlug(slug) &&

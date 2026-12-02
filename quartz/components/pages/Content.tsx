@@ -84,6 +84,7 @@ function normalizeLocalJudgmentLabels(tree: Root) {
 
 const Content: QuartzComponent = ({ fileData, tree }: QuartzComponentProps) => {
   const slug = fileData.slug ?? "";
+  if (normalizeSlug(slug) === "preparation") return null;
   if (isArticleArchiveSlug(slug) || isArticleHubSlug(slug)) return null;
   if (
     isSectionPageSlug(slug) &&

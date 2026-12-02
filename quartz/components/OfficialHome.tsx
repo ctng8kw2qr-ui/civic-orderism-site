@@ -312,7 +312,7 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
               </a>
               <a class="theory-org-entry" href="/preparation">
                 <h3>组织建设</h3>
-                <p>筹备与边界</p>
+                <p>正式筹备文件</p>
               </a>
               <a class="theory-org-entry" href="/about/initiator">
                 <h3>关于发起人</h3>
@@ -322,6 +322,14 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
             <p class="org-status">
               公民秩序主义目前处于组织筹备阶段，尚未完成法人注册及首届董事会设立，也不以政党身份运行。
             </p>
+            <a
+              class="link org-brief"
+              href="/files/civic-orderism-founding-board-brief-2026.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              阅读董事会筹备简报（PDF）
+            </a>
           </div>
         </section>
       </div>

@@ -104,3 +104,5 @@ export { default as PoliticalRouteContext } from "./PoliticalRouteContext";
 export { default as KnowledgeBrowser } from "./KnowledgeBrowser";
 
 export { default as ObservationChannel } from "./ObservationChannel";
+
+export { default as PreparationPage } from "./PreparationPage";

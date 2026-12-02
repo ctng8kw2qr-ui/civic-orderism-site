@@ -1,0 +1,256 @@
+/* Formal document page: title, one PDF, one legal status sentence, contact. */
+.preparation-document {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--v6-container);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 2.1rem var(--v6-gutter) 4rem;
+}
+
+.preparation-document__head {
+  display: block;
+  max-width: 46rem;
+  margin: 0;
+  padding-bottom: 1.35rem;
+}
+
+.preparation-document__title {
+  margin: 0;
+  color: var(--v6-text-primary);
+  font-family: var(--v6-font-serif);
+  font-size: clamp(2rem, 3.3vw, 2.7rem);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.preparation-document__subtitle {
+  margin: 0.6rem 0 0;
+  color: var(--v6-text-secondary);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.preparation-document__file {
+  max-width: 52rem;
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid var(--v6-border);
+  background: var(--v6-surface);
+}
+
+.preparation-document__file-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--v6-border);
+}
+
+.preparation-document__file-label {
+  margin: 0;
+  color: var(--v6-text-muted);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.preparation-document__file-meta {
+  margin: 0;
+  color: var(--v6-text-muted);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.preparation-document__file-title {
+  min-width: 0;
+  margin: 16px 0 0;
+  color: var(--v6-text-primary);
+  font-family: var(--v6-font-serif);
+  font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+  font-weight: 540;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.preparation-document__file-title a {
+  color: inherit;
+  text-decoration: none;
+  background-image: none;
+}
+
+.preparation-document__file-title a:hover,
+.preparation-document__file-title a:focus-visible {
+  color: var(--v6-brand-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.preparation-document__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.preparation-document__button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--v6-brand);
+  border-radius: var(--v6-radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  background-image: none;
+}
+
+.preparation-document__button--primary {
+  background: var(--v6-brand);
+  color: var(--v6-text-on-brand);
+}
+
+.preparation-document__button--primary:hover,
+.preparation-document__button--primary:focus-visible {
+  background: var(--v6-brand-hover);
+  color: var(--v6-text-on-brand);
+}
+
+.preparation-document__button--secondary {
+  background: transparent;
+  color: var(--v6-brand-text);
+}
+
+.preparation-document__button--secondary:hover,
+.preparation-document__button--secondary:focus-visible {
+  background: var(--v6-brand-subtle);
+  color: var(--v6-brand);
+}
+
+.preparation-document__button:focus-visible,
+.preparation-document__contact a:focus-visible,
+.preparation-document__file-title a:focus-visible {
+  outline: 2px solid var(--v6-focus);
+  outline-offset: 2px;
+}
+
+.preparation-document__legal {
+  max-width: 52rem;
+  margin: 1.45rem 0 0;
+  color: var(--v6-text-muted);
+  font-size: 0.84rem;
+  line-height: 1.75;
+}
+
+.preparation-document__contact {
+  max-width: 52rem;
+  margin: 0.7rem 0 0;
+  color: var(--v6-text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.preparation-document__contact a {
+  color: var(--v6-brand-text);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .preparation-document__file {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 800px) {
+  .preparation-document {
+    padding: 1.25rem var(--v6-gutter) 2.5rem;
+  }
+
+  .preparation-document__head {
+    padding-bottom: 1.1rem;
+  }
+
+  .preparation-document__title {
+    font-size: clamp(1.85rem, 8vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .preparation-document__subtitle {
+    margin-top: 0.45rem;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .preparation-document__file-top {
+    gap: 6px;
+    padding-bottom: 10px;
+  }
+
+  .preparation-document__file-label {
+    font-size: 0.6rem;
+  }
+
+  .preparation-document__file-title {
+    margin-top: 14px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+
+  .preparation-document__actions {
+    margin-top: 16px;
+  }
+
+  .preparation-document__button {
+    flex: 1 1 8rem;
+  }
+
+  .preparation-document__legal {
+    margin-top: 1.15rem;
+    font-size: 0.8rem;
+    line-height: 1.65;
+  }
+
+  .preparation-document__contact {
+    margin-top: 0.55rem;
+    font-size: 0.8rem;
+    line-height: 1.65;
+  }
+}
+
+/* The page is a document, not a separate page-footer module. */
+body[data-slug="preparation"] .center > hr {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .preparation-document__file {
+    padding: 16px;
+  }
+
+  .preparation-document__actions {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .preparation-document__button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+}

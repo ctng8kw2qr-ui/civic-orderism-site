@@ -30,6 +30,9 @@ const isSectionPage = (page: QuartzComponentProps) =>
     normalizeSlug(page.fileData.slug ?? ""),
   );
 
+const isPreparationPage = (page: QuartzComponentProps) =>
+  normalizeSlug(page.fileData.slug ?? "") === "preparation";
+
 const isIndexSectionPage = (page: QuartzComponentProps) =>
   isSectionPage(page) &&
   !fullContentSectionSlugs.has(normalizeSlug(page.fileData.slug ?? ""));
@@ -135,7 +138,8 @@ export const sharedPageComponents: SharedLayout = {
     Component.ArticleReadingFooter(),
     Component.ConditionalRender({
       component: Component.ArticleEndingCta(),
-      condition: isNotInstitutionalArticle,
+      condition: (page) =>
+        isNotInstitutionalArticle(page) && !isPreparationPage(page),
     }),
     Component.ConditionalRender({
       component: Component.ManualModals(),
@@ -196,6 +200,10 @@ export const defaultContentPageLayout: PageLayout = {
     }),
     // Same-level siblings only; primary roots rely on the child index below.
     Component.ConditionalRender({
+      component: Component.PreparationPage(),
+      condition: isPreparationPage,
+    }),
+    Component.ConditionalRender({
       component: Component.SectionSubnav(),
       condition: (page) => isSectionPage(page) && !isObservationChannel(page.fileData.slug ?? "") && normalizeSlug(page.fileData.slug ?? "") !== "china/analysis",
     }),
@@ -247,12 +255,14 @@ export const defaultContentPageLayout: PageLayout = {
         isNotInstitutionalArticle(page) &&
         !isSectionPage(page) &&
         !isArticleArchive(page) &&
-        !isArticleHub(page),
+        !isArticleHub(page) &&
+        !isPreparationPage(page),
     }),
     Component.ArticleSeriesNavigation(),
     Component.ConditionalRender({
       component: Component.ArticleCoreJudgmentCard(),
-      condition: isNotInstitutionalArticle,
+      condition: (page) =>
+        isNotInstitutionalArticle(page) && !isPreparationPage(page),
     }),
     Component.ConditionalRender({
       component: Component.TableOfContents(),
@@ -284,6 +294,10 @@ export const defaultListPageLayout: PageLayout = {
       }),
       condition: (page) =>
         page.fileData.slug !== "index" && !isSectionPage(page),
+    }),
+    Component.ConditionalRender({
+      component: Component.PreparationPage(),
+      condition: isPreparationPage,
     }),
     Component.ConditionalRender({
       component: Component.SectionSubnav(),
