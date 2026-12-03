@@ -976,10 +976,10 @@ assert(
   "首页必须直接链接经济赎买独立页面",
 );
 assert(
-  heroHtml.includes("zhao-pengbo-b-desktop-1086.webp") &&
-    heroHtml.includes("zhao-pengbo-b-portrait-590.webp") &&
+  heroHtml.includes("zhao-pengbo-maple-desktop-1086.webp") &&
+    heroHtml.includes("zhao-pengbo-maple-portrait-590.webp") &&
     heroHtml.includes('fetchPriority="high"'),
-  "B 首屏必须使用批准的真实照片和响应式资源",
+  "首页首屏必须使用对应的真实照片和响应式资源",
 );
 assert(
   !homepageHtml.includes("v6-hero__mark") &&

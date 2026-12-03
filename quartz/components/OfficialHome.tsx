@@ -93,7 +93,7 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
                   src={portrait.desktop.src}
                   srcset={portrait.desktop.srcset}
                   sizes={portrait.desktop.sizes}
-                  alt="赵鹏博在真实公园环境中的半身照片，身着深色条纹西装与领带"
+                  alt="赵鹏博身着深色条纹西装，站在红枫树下"
                   width="1086"
                   height="724"
                   fetchPriority="high"

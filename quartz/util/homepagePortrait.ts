@@ -1,5 +1,5 @@
-/** Approved B delivery assets. Shared by HTML preload and picture to avoid duplicate downloads. */
-const base = "/static/assets/v6/people/zhao-pengbo-b";
+/** Homepage portrait assets. Shared by HTML preload and picture to avoid duplicate downloads. */
+const base = "/static/assets/v6/people/zhao-pengbo-maple";
 export const homepagePortrait = {
   desktop: {
     src: `${base}-desktop-1086.webp`,
