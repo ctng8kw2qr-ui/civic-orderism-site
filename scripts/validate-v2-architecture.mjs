@@ -1059,10 +1059,13 @@ assert(
 let previousNav = -1;
 for (const [url, label] of [
   ["/civic-orderism/", "政治路线"],
+  ["/about/initiator", "发起人"],
+  ["/preparation", "组织与文件"],
+  ["/articles", "研究"],
   ["/china/", "政治经济观察"],
   ["/theory/", "理论与制度"],
-  ["/about/initiator", "关于赵鹏博"],
-  ["/preparation", "组织建设"],
+  ["/future-china/", "未来中国"],
+  ["/participate", "联系"],
 ]) {
   const position = instNavHtml.indexOf(`href="${url}"`);
   assert(

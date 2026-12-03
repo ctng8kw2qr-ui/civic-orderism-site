@@ -6,7 +6,7 @@
  *
  * 机构化顶栏。四条原则：
  *   1. 品牌区两行（中文为主、英文为辅），避免长标题与 Logo 互相挤压。
- *   2. 桌面只保留最核心入口，不拥挤、不做二级悬浮菜单。
+ *   2. 桌面保留四个主入口，研究提供下拉。
  *   3. 移动端是独立设计：汉堡按钮 + 全宽抽屉，触控目标 ≥ 44px。
  *   4. 不使用大面积色块与阴影，只靠一条细边线与留白分层。
  */
@@ -134,7 +134,6 @@ body.v6-nav-open {
   box-sizing: border-box;
   min-height: var(--v6-nav-link-h);
   align-items: center;
-  margin-left: var(--v6-nav-item-gap);
   padding: 0 var(--v6-nav-hit-pad-x);
   border: 0;
   border-radius: 0;
@@ -193,7 +192,12 @@ body.v6-nav-open {
     display: inline-flex;
   }
 
+  .v6-nav[data-open="true"] .v6-nav__inner {
+    row-gap: 0;
+  }
+
   .v6-nav[data-open="true"] .v6-nav__toggle {
+    margin-block: 14px;
     border-color: var(--v6-brand);
     color: var(--v6-brand-text);
   }
@@ -281,7 +285,6 @@ body.v6-nav-open {
 
   .v6-nav__search {
     min-height: var(--v6-nav-mobile-row);
-    margin: 0.4rem 0 0;
     padding: 0.4rem 0.15rem;
     border: 0;
     border-bottom: 1px solid var(--v6-border);
@@ -343,42 +346,67 @@ body[data-page-kind="article"] {
   }
 }
 
-/**
- * V6 — second-level navigation
- * ================================================================
- * 桌面端：一级栏目 hover / 键盘聚焦时展开轻量下拉，只列二级栏目。
- * 移动端：一级栏目行右侧的展开按钮切换手风琴子列表。
- * 两级之外不再展开，也不展示后台英文标识或技术路径。
- */
-
+/* Research disclosure */
 .v6-nav__item {
   position: relative;
-  display: flex;
-  align-items: center;
 }
 
 .v6-nav__row {
-  position: relative;
   display: flex;
   align-items: center;
 }
 
-/* Desktop-only affordances are hidden by default and re-enabled below. */
+.v6-nav__contact {
+  margin-left: var(--v6-nav-item-gap);
+  color: var(--v6-text-muted);
+}
+
 .v6-nav__group-toggle,
 .v6-nav__dropdown {
   display: none;
 }
 
 @media (min-width: 901px) {
-  .v6-nav__item:hover > .v6-nav__dropdown,
-  .v6-nav__item:focus-within > .v6-nav__dropdown {
+  .v6-nav__contact,
+  .v6-nav__search {
+    font-size: 0.8rem;
+  }
+
+  .v6-nav__group-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    min-height: var(--v6-nav-link-h);
+    margin-left: -0.35rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--v6-text-muted);
+    cursor: pointer;
+  }
+
+  .v6-nav__group-toggle-icon {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .v6-nav__group-toggle[aria-expanded="true"] .v6-nav__group-toggle-icon {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  .v6-nav__item.is-open > .v6-nav__dropdown {
     display: block;
   }
 
   .v6-nav__dropdown {
     position: absolute;
+    box-sizing: border-box;
     top: 100%;
-    left: calc(-1 * var(--v6-space-sm));
+    right: 0;
     z-index: 70;
     min-width: 252px;
     max-height: calc(100vh - 9rem);
@@ -390,36 +418,6 @@ body[data-page-kind="article"] {
     box-shadow: 0 18px 40px rgb(20 45 61 / 7%);
     scrollbar-width: thin;
     scrollbar-color: var(--v6-border-strong) transparent;
-  }
-
-  /* Keep right-edge panels inside the viewport. */
-  .v6-nav__links > .v6-nav__item:nth-last-child(-n + 3) > .v6-nav__dropdown {
-    right: calc(-1 * var(--v6-space-sm));
-    left: auto;
-  }
-
-  .v6-nav__dropdown-inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--v6-space-xs);
-  }
-
-  .v6-nav__dropdown-group + .v6-nav__dropdown-group {
-    padding-top: var(--v6-space-xs);
-    border-top: 1px solid var(--v6-border);
-  }
-
-  .v6-nav__dropdown-label {
-    margin: 0 0 0.35rem;
-    color: var(--v6-text-muted);
-    font-size: 0.62rem;
-    font-weight: var(--v6-weight-label);
-    letter-spacing: 0.15em;
-    line-height: 1.4;
-  }
-
-  .v6-nav__dropdown-group--plain > .v6-nav__dropdown-label {
-    display: none;
   }
 
   .v6-nav__dropdown-list {
@@ -469,170 +467,13 @@ body[data-page-kind="article"] {
   }
 }
 
-/* ── Mobile accordion ─────────────────────────────────────────── */
-/* Grouped dropdowns use two columns once there is enough viewport width.
-   They expand left from their trigger and never use the narrow mobile panel. */
-@media (min-width: 1024px) {
-  .v6-nav__dropdown--columns {
-    right: auto;
-    left: 50%;
-    min-width: 500px;
-    transform: translateX(-50%);
-  }
-
-  .v6-nav__dropdown-inner--columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1.5rem;
-    align-items: start;
-  }
-
-  .v6-nav__dropdown-inner--columns
-    .v6-nav__dropdown-group
-    + .v6-nav__dropdown-group {
-    padding-top: 0;
-    padding-left: 1.5rem;
-    border-top: 0;
-    border-left: 1px solid var(--v6-border);
-  }
-
-  .v6-nav__dropdown-inner--columns
-    .v6-nav__dropdown-group:only-child
-    .v6-nav__dropdown-list {
-    column-count: 2;
-    column-gap: 1.5rem;
-  }
-
-  .v6-nav__dropdown-inner--columns .v6-nav__dropdown-list li {
-    break-inside: avoid;
-  }
-}
-
 @media (max-width: 900px) {
-  .v6-nav__item {
-    display: block;
-  }
-
-  .v6-nav__row {
-    display: flex;
-    align-items: stretch;
-    border-bottom: 1px solid var(--v6-border);
-  }
-
   .v6-nav__row > .v6-nav__link {
-    flex: 1 1 auto;
-    min-height: var(--v6-nav-mobile-row);
-    align-items: center;
-    border-bottom: 0;
-    -webkit-tap-highlight-color: transparent;
+    flex: 1;
   }
 
-  .v6-nav__group-toggle {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    min-height: var(--v6-nav-mobile-row);
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--v6-text-muted);
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .v6-nav__group-toggle-icon {
-    width: 8px;
-    height: 8px;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(45deg);
-  }
-
-  .v6-nav__item.is-open .v6-nav__group-toggle-icon {
-    transform: rotate(-135deg);
-  }
-
-  .v6-nav__group-toggle:focus-visible {
-    outline: 2px solid var(--v6-focus);
-    outline-offset: var(--v6-nav-focus-offset);
-  }
-
-  /* On the drawer, hover/focus-within must not open the panel: only the
-     explicit accordion toggle does. */
-  .v6-nav__item:hover > .v6-nav__dropdown,
-  .v6-nav__item:focus-within > .v6-nav__dropdown {
-    display: none;
-  }
-
-  .v6-nav__item.is-open > .v6-nav__dropdown {
-    display: block;
-  }
-
-  .v6-nav__dropdown {
-    position: static;
-    padding: 0.15rem 0 0.65rem 0.55rem;
-    border: 0;
-    background: transparent;
-  }
-
-  .v6-nav__dropdown-inner {
-    display: block;
-  }
-
-  .v6-nav__dropdown-group + .v6-nav__dropdown-group {
-    margin-top: 0.4rem;
-    padding-top: 0.4rem;
-    border-top: 1px solid var(--v6-border);
-  }
-
-  .v6-nav__dropdown-label {
-    display: block;
-    margin: 0.55rem 0 0.15rem;
-    padding-left: 0.85rem;
-    color: var(--v6-text-muted);
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .v6-nav__dropdown-group--plain > .v6-nav__dropdown-label {
-    display: none;
-  }
-
-  .v6-nav__dropdown-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .v6-nav__sublink {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0.3rem 0.35rem 0.3rem 0.85rem;
-    border-left: 1px solid var(--v6-border);
-    border-bottom: 0;
-    color: var(--v6-text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.45;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .v6-nav__sublink[aria-current="page"] {
-    border-left-color: var(--v6-brand);
-    background: color-mix(in srgb, var(--v6-brand) 6%, transparent);
-    color: var(--v6-brand-text);
-    font-weight: var(--v6-weight-strong);
-  }
-
-  .v6-nav__sublink:focus-visible {
-    outline: 2px solid var(--v6-focus);
-    outline-offset: var(--v6-nav-focus-offset);
+  .v6-nav__contact {
+    margin-left: 0;
   }
 }
 

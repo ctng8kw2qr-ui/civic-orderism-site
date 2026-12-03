@@ -1,4 +1,34 @@
 {
+  "header": {
+    "items": [
+      { "label": "政治路线", "href": "/civic-orderism/", "match": ["civic-orderism"] },
+      { "label": "发起人", "href": "/about/initiator", "match": ["about/initiator"] },
+      { "label": "组织与文件", "href": "/preparation", "match": ["preparation"] },
+      {
+        "label": "研究",
+        "href": "/articles",
+        "match": [
+          "articles",
+          "china",
+          "china-stage",
+          "china-future",
+          "topics",
+          "theory",
+          "institution",
+          "institution-design",
+          "institutional-architecture",
+          "concepts",
+          "future-china"
+        ],
+        "children": [
+          { "label": "政治经济观察", "href": "/china/" },
+          { "label": "理论与制度", "href": "/theory/" },
+          { "label": "未来中国", "href": "/future-china/" }
+        ]
+      }
+    ],
+    "contact": { "label": "联系", "href": "/participate" }
+  },
   "primary": [
     {
       "label": "政治路线",

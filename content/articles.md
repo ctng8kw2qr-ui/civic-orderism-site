@@ -17,6 +17,7 @@ coverAlt: "一面裸露的坡地占满画面，四条各自完整的小路横过
 <p class="inst4-eyebrow">READING MAP</p>
 <h1 class="inst4l-title">阅读地图</h1>
 <p class="inst4l-lead">根据你现在最想理解的问题，选择一条阅读路径。这里不是完整文章目录，而是为不同问题准备的入口。</p>
+<p><a href="/china/">政治经济观察</a> · <a href="/theory/">理论与制度</a> · <a href="/future-china/">未来中国</a></p>
   </section>
 
   <figure class="v6-primary-visual">
