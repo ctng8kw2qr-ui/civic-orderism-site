@@ -8,7 +8,7 @@ function PreparationPage() {
   return (
     <main class="preparation-document" id="main-content">
       <header class="preparation-document__head">
-        <h1 class="preparation-document__title">组织建设</h1>
+        <h1 class="preparation-document__title">组织与文件</h1>
         <p class="preparation-document__subtitle">
           北美非营利法人及首届董事会筹备
         </p>

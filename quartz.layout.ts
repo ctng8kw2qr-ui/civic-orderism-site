@@ -22,7 +22,9 @@ const breadcrumbLabels: Record<string, string> = {
   articles: "文章",
   "articles/all": "全部文章",
   about: "关于赵鹏博",
-  preparation: "组织建设",
+  preparation: "组织与文件",
+  institution: "制度机制",
+  "institutional-architecture": "制度架构",
 };
 
 const isSectionPage = (page: QuartzComponentProps) =>

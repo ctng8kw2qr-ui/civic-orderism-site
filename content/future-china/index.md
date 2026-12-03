@@ -35,18 +35,7 @@ noindex: false
 <div class="inst4l-section__head">
 <h2 class="inst4l-section__title">研究方向</h2>
 </div>
-<div class="inst4-future-directions">
-<div class="inst4-future-direction">
-<h3>经济与发展</h3>
-<p>研究经济增长、财富创造、人工智能与新技术带来的发展机会。</p>
-<a class="inst4-future-direction__link" href="/tags/经济与发展" aria-label="经济与发展"></a>
-</div>
-<div class="inst4-future-direction">
-<h3>社会与文化</h3>
-<p>关注人的选择、文化创造与社会生活的多样性。</p>
-<a class="inst4-future-direction__link" href="/tags/社会与文化" aria-label="社会与文化"></a>
-</div>
-</div>
+<p class="inst4l-link"><a href="/tags/经济与发展">经济与发展</a> · <a href="/tags/社会与文化">社会与文化</a></p>
   </section>
 
   <section class="inst4l-section" id="related">

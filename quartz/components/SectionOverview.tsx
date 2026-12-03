@@ -61,6 +61,7 @@ const SectionOverview: QuartzComponent = ({
   tree,
 }: QuartzComponentProps) => {
   const slug = normalizeSlug(fileData.slug ?? "");
+  const isFutureChina = slug === "future-china";
   const fm = (fileData.frontmatter ?? {}) as Record<string, unknown>;
   const context = navContextForSlug(slug);
   const bySlug = new Map(
@@ -117,7 +118,7 @@ const SectionOverview: QuartzComponent = ({
     ? scopedEntries
     : linkedEntriesFromTree(tree, allFiles, slug);
   const isLeafSection = childGroups.length === 0;
-  const recent = entries.slice(0, isLeafSection ? 20 : 6);
+  const recent = isFutureChina ? entries : entries.slice(0, isLeafSection ? 20 : 6);
   const totalCount = entries.length;
   const hasScope = scopedSlugs.length > 0;
   const archiveHref = context?.isRoot
@@ -313,6 +314,7 @@ const SectionOverview: QuartzComponent = ({
 
       {relatedLinks.length > 0 ? (
         <section class="section-related" aria-labelledby="section-related">
+          {isFutureChina ? <span id="section-children" /> : null}
           <div class="section-related__head">
             <h2 id="section-related">相关入口</h2>
             <span>{relatedLinks.length} 个链接</span>

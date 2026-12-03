@@ -2,7 +2,7 @@
 title: "路线研究"
 date: 2026-11-09
 updated: 2026-11-09
-description: "公民秩序主义政治路线的延伸研究，按真实发布日期排列的 27 篇文章。"
+description: "公民秩序主义政治路线的延伸研究，按真实发布日期排列的 34 篇文章。"
 contentType: "栏目"
 status: published
 listed: true
@@ -14,7 +14,7 @@ noindex: false
   <section class="inst4l-hero">
 <p class="inst4-eyebrow">POLITICAL ROUTE · 延伸研究</p>
 <h1 class="inst4l-title">路线研究</h1>
-<p class="inst4l-lead">公民秩序主义政治路线的延伸研究，共 27 篇。</p>
+<p class="inst4l-lead">公民秩序主义政治路线的延伸研究，共 34 篇。</p>
 <p class="inst4l-link"><a href="/civic-orderism/">返回政治路线 <span aria-hidden="true">→</span></a></p>
   </section>
 <section class="inst4l-section">
@@ -27,6 +27,11 @@ noindex: false
 <a class="inst4l-row" href="/civic-orderism/civic-orderism-overview">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-08-25</span><span class="inst4l-row__title">公民秩序主义总论：保留国家，改变政治</span></span>
   <span class="inst4l-row__desc">公民秩序主义首先回答的，不是什么制度最理想，而是一个更加现实的问题：当旧政治秩序逐渐失去制造共同未来、协调社会利益和维持政治信任的能力，中国应该如何完成下一次政治转型？答案：保留国家，改变政治；承接秩序，重建规则。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/china/security-led-governance-model">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-08-12</span><span class="inst4l-row__title">安全化、再集中与治理边界</span></span>
+  <span class="inst4l-row__desc">当安全、统一和组织控制在中共治理排序中的权重持续上升，一个“安全化—清洗—再集中—再失灵”的循环正在形成。本文区分选择型与分配型问题，解释控制能力为何可能上升而治理效能反而下降。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 <a class="inst4l-row" href="/civic-orderism/north-america-nonprofit-board-preparation-manifesto">
@@ -47,6 +52,21 @@ noindex: false
 <a class="inst4l-row" href="/civic-orderism/peaceful-state-transition">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-07-19</span><span class="inst4l-row__title">国家如何平稳转轨：公民秩序主义不是中共官僚的敌人</span></span>
   <span class="inst4l-row__desc">社会需要尊严与秩序，官僚需要保障与预期，国家需要行政连续性。公民秩序主义试图在三者之间建立一条清晰、稳健、不按政治身份实施普遍追责的转轨道路。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/china-stage/ccp-second-reform-opening-possibility">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-07-19</span><span class="inst4l-row__title">中共还有没有二次改开的可能？</span></span>
+  <span class="inst4l-row__desc">本文认为，讨论中共是否可能二次改开，真正关键不是领导人是否愿意改革，而是中共是否再次走到类似1978年的组织绝境。第一次改革开放来自旧路线破产、共同求生和全球化窗口；今天面对的则是繁荣退潮后的损失分配，因此二次改开的门槛更高。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/china/why-ccp-cannot-reduce-grassroots-burden">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-07-12</span><span class="inst4l-row__title">中共为什么永远无法真正为基层减负？</span></span>
+  <span class="inst4l-row__desc">本文认为，中共基层减负长期无法真正完成，并不是因为中央缺少组织能力，而是因为真正减负意味着重新分配政治责任。减负的收益分散而隐性，事故风险却集中而具体，最终没有人愿意为改革后的偶发事故承担无边界的政治后果。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/china/why-ccp-will-not-relax-party-pressure">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-07-09</span><span class="inst4l-row__title">中共为什么不会真正放松党内高压？</span></span>
+  <span class="inst4l-row__desc">本文提出一个可检验的假说：当体制的利益分配能力持续下降，而组织存续又高度依赖中央集权时，审查、追责和清洗会系统性地替代利益激励，成为维持干部服从和组织运转的主要工具。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 <a class="inst4l-row" href="/civic-orderism/why-civic-orderism">
@@ -152,6 +172,21 @@ noindex: false
 <a class="inst4l-row" href="/civic-orderism/why-not-left-right-democracy-autocracy">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-10</span><span class="inst4l-row__title">为什么公民秩序主义不纠结于左右、民主专制之争</span></span>
   <span class="inst4l-row__desc">公民秩序主义问答。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/theory/party-state-structural-failure">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-10</span><span class="inst4l-row__title">党国系统的结构性失效：一个组织诊断</span></span>
+  <span class="inst4l-row__desc">理解中共的未来，存在两种常见误区。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/china/ccp-bureaucracy-double-deadlock">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-10</span><span class="inst4l-row__title">不抓人就躺平，一抓人就失真：中共官僚体系为何陷入双重死结</span></span>
+  <span class="inst4l-row__desc">很多人谈中国官僚体系的问题，喜欢把原因简单归结为一句话：</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/theory/high-rigidity-system-ccp">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-10</span><span class="inst4l-row__title">解析高刚性体制：中共无以为继的结构性根因</span></span>
+  <span class="inst4l-row__desc">中共体制无以为继的根因，并不在外部环境，也不在所谓敌对势力的反对。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 </div>

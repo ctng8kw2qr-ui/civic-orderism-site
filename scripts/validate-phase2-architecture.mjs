@@ -213,11 +213,14 @@ for (const phrase of [
 const theoryLinks = pageLinks("/theory/");
 for (const href of [
   "/institution-design/",
-  "/institution/",
-  "/institutional-architecture",
   "/china/analysis/",
 ]) {
   check(theoryLinks.has(href), `theory hub missing link: ${href}`);
+}
+
+for (const href of ["/institution/", "/institutional-architecture"]) {
+  check(!theoryLinks.has(href), `theory hub should leave the deeper link to institution design: ${href}`);
+  check(pageLinks("/institution-design/").has(href), `institution-design missing link: ${href}`);
 }
 
 const institution = read("/institution/");
@@ -253,8 +256,8 @@ for (const slug of [
   );
 }
 check(
-  route.includes("16 设计 + 3 延伸"),
-  "route page must explain 19 = 16 design + 3 extension",
+  theory.includes("16 设计 + 3 延伸"),
+  "theory page must explain 19 = 16 design + 3 extension",
 );
 
 const theoryEntries = phase2.filter(

@@ -1503,15 +1503,15 @@ assert(
 function elementSummary(html) {
   return visiblePageText(html.match(/<summary\b[^>]*>[\s\S]*?<\/summary>/)?.[0] ?? "");
 }
-for (const stage of civicOrderismConfig.readingStages) {
+for (const [index, stage] of civicOrderismConfig.readingStages.entries()) {
   assert(
     visiblePageText(transitionRouteHtml).includes(stage.name) &&
       visiblePageText(transitionRouteHtml).includes(stage.desc),
     `/civic-orderism/ 缺少阶段：${stage.num} ${stage.name}`,
   );
   assert(
-    stage.representative.length <= 2,
-    `/civic-orderism/ 阶段代表文章超过两篇：${stage.num}`,
+    linkedSlugs(routeStages[index] ?? "").filter(Boolean).length <= 1,
+    `/civic-orderism/ 阶段代表文章超过一篇：${stage.num}`,
   );
 }
 // Stage 06 must show the transition-research status, not old institution articles.
@@ -1539,9 +1539,10 @@ const archiveContract = institutionArchiveContract(
   civicOrderismConfig.institutionArchive.extraItems,
 );
 const archiveHub = elementById(routeHtml, "future-institutional-research");
+const theoryHubHtml = fs.readFileSync(publicRouteHtml("theory"), "utf8");
 const archiveEntryPresent = linkedSlugs(
-  archiveHub,
-  "https://civicorderism.com/civic-orderism/",
+  elementById(theoryHubHtml, "archive"),
+  "https://civicorderism.com/theory/",
 ).includes("institution-design");
 const transitionLinks = linkedSlugs(
   transitionRouteHtml,
@@ -1565,13 +1566,13 @@ for (const slug of institutionSlugs) {
   );
   assert(
     archiveEntryPresent && archiveContract.one(slug) && publicRouteExists(slug),
-    `制度设计文章未通过路线入口到达唯一档案卡片：${slug}`,
+    `制度设计文章未通过理论与制度入口到达唯一档案卡片：${slug}`,
   );
 }
 for (const slug of civicOrderismConfig.institutionArchive.extraItems) {
   assert(
     archiveEntryPresent && archiveContract.one(slug) && publicRouteExists(slug),
-    `制度研究延伸文章未通过路线入口到达唯一档案卡片：${slug}`,
+    `制度研究延伸文章未通过理论与制度入口到达唯一档案卡片：${slug}`,
   );
 }
 // Why the route can happen — chain plus the four judgments.
@@ -1641,22 +1642,17 @@ assert(
       routeHtml.indexOf('id="value-goal"'),
   "/civic-orderism/ 层级顺序不正确（六阶段 → 已确定原则 → 制度研究 → 价值目标）",
 );
-// The value-goal block introduces the value-goal article by its role, not as a
-// second “political framework” (政治总论).
-const routeCoreStatementHtml = elementById(routeHtml, "value-goal");
+const routeResearchHref = "https://civicorderism.com/civic-orderism/research/";
+const routeResearchHtml = fs.readFileSync(publicRouteHtml("civic-orderism/research"), "utf8");
+const researchEntry = elementById(routeHtml, "route-research");
 assert(
-  routeCoreStatementHtml.length > 0 &&
-    visiblePageText(routeCoreStatementHtml).includes(
-      `阅读${site.corePoliticalStatement.roleLabel}全文`,
-    ) &&
-    !visiblePageText(routeCoreStatementHtml).includes("阅读核心政治总论"),
-  "/civic-orderism/ 的价值目标区仍在把它称作“核心政治总论”",
+  visiblePageText(researchEntry).includes("查看路线研究") &&
+    linkedSlugs(researchEntry, "https://civicorderism.com/civic-orderism/").join() === "civic-orderism/research" &&
+    linkedSlugs(routeResearchHtml, routeResearchHref).includes(site.corePoliticalStatement.slug),
+  "/civic-orderism/ 页尾须使用一个研究入口，并在索引中保留价值目标文章",
 );
 
-// Phase 2A — institutional landing pages share the V4 shell
-// /theory/ is the research hub: three directions plus three auxiliary
-// entrances, asserted inside the page body (not inherited from the navigation).
-const theoryHubHtml = fs.readFileSync(publicRouteHtml("theory"), "utf8");
+// The theory landing introduces institutional design before its deeper pages.
 const theoryHubBody =
   theoryHubHtml.match(/<article[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";
 const theoryHubText = visiblePageText(theoryHubBody);
@@ -1667,8 +1663,8 @@ assert(
     theoryHubText.includes("司法与宪政") &&
     theoryHubText.includes("制度研究档案") &&
     /href="[^"]*institution-design\/?"/.test(theoryHubBody) &&
-    /href="[^"]*institution\/?"/.test(theoryHubBody) &&
-    /href="[^"]*institutional-architecture\/?"/.test(theoryHubBody),
+    !/href="[^"]*institution\/?"/.test(theoryHubBody) &&
+    !/href="[^"]*institutional-architecture\/?"/.test(theoryHubBody),
   "理论与制度页缺少五个栏目或制度研究入口",
 );
 for (const [label, pattern] of [

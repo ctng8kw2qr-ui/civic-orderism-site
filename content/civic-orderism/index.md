@@ -18,6 +18,7 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
     <p>保留国家，改变政治。</p>
     <p>一条面向中国未来的低阻力、低风险<a href="#peaceful-transition">和平政治转轨路线</a>。</p>
     <p>公民秩序主义关注的，不只是旧政治秩序如何结束，而是中国如何在保持<a href="#state-continuity">国家连续性</a>的前提下，建立下一套能够长期运行的政治秩序。</p>
+    <p><a class="v2-button v2-button--primary" href="/civic-orderism/economic-redemption/">经济赎买</a></p>
     <a href="/civic-orderism/civic-orderism-overview">阅读《公民秩序主义总论》 <span aria-hidden="true">→</span>
     </a>
   </header>
@@ -144,7 +145,7 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
   </section>
   <section id="peaceful-transition">
     <h2>和平转轨路线：六个阶段</h2>
-    <p>六个阶段首先说明中国政治转轨为什么能够展开，其次才是文章入口。每一阶段只列一到两篇代表文章，其余研究进入延伸阅读。</p>
+    <p>六个阶段说明中国政治转轨为什么能够展开。每个阶段最多列一篇代表文章，延伸阅读见页尾的路线研究。</p>
     <p>这是路线的完整阶段定义。首页与「5分钟了解」中的步骤是同一主线的摘要，与本页阶段不逐条对应。</p>
     <ol class="route-list">
       <li>
@@ -154,34 +155,12 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
         </summary>
           <div class="route-detail">
             <p>现有政治、经济、官僚与社会运行机制为什么越来越难以持续。</p>
-            <h4>本阶段代表研究（1 篇）</h4>
+            <span id="查看这一阶段的延伸研究5"></span>
+            <h4 id="本阶段代表研究1-篇">代表文章</h4>
             <ul>
               <li>
                 <a href="/china/what-is-the-ccp-becoming">中共正在变成什么？</a>
                 <p>中共今天真正发生的变化，不是简单的强大或衰落，而是它正在从一个能够制造增长、分配利益、组织合作和提供未来预期的政治组织，逐渐转变为一个以安全、控制、组织防御和损失分配为主要任务的政治系统。理解这一变化，是公民秩序主义解析今天中共的起点。</p>
-              </li>
-            </ul>
-            <h4>查看这一阶段的延伸研究（5）</h4>
-            <ul>
-              <li>
-                <a href="/civic-orderism/civic-orderism-overview">公民秩序主义总论：保留国家，改变政治</a>
-                <p>公民秩序主义首先回答的，不是什么制度最理想，而是一个更加现实的问题：当旧政治秩序逐渐失去制造共同未来、协调社会利益和维持政治信任的能力，中国应该如何完成下一次政治转型？答案：保留国家，改变政治；承接秩序，重建规则。</p>
-              </li>
-              <li>
-                <a href="/theory/party-state-structural-failure">党国系统的结构性失效：一个组织诊断</a>
-                <p>理解中共的未来，存在两种常见误区。</p>
-              </li>
-              <li>
-                <a href="/china/ccp-bureaucracy-double-deadlock">不抓人就躺平，一抓人就失真：中共官僚体系为何陷入双重死结</a>
-                <p>很多人谈中国官僚体系的问题，喜欢把原因简单归结为一句话：</p>
-              </li>
-              <li>
-                <a href="/china/security-led-governance-model">安全化、再集中与治理边界</a>
-                <p>当安全、统一和组织控制在中共治理排序中的权重持续上升，一个“安全化—清洗—再集中—再失灵”的循环正在形成。本文区分选择型与分配型问题，解释控制能力为何可能上升而治理效能反而下降。</p>
-              </li>
-              <li>
-                <a href="/civic-orderism/information-age-and-political-transition">信息化时代与政治转型</a>
-                <p>世界已经进入信息化时代，但绝大多数国家仍运行着工业时代建立起来的治理体系。本文从时代错位、改革开放遗留问题与资源约束出发，解释公民秩序主义为何在今天提出。</p>
               </li>
             </ul>
           </div>
@@ -194,30 +173,12 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
         </summary>
           <div class="route-detail">
             <p>问题不是中共看不到问题，而是改革的风险由推动者立即承担，不改革的风险却可以继续向后转移。局内人因此存在拖延与自保的结构性动力。</p>
-            <h4>本阶段代表研究（2 篇）</h4>
+            <span id="查看这一阶段的延伸研究3"></span>
+            <h4 id="本阶段代表研究2-篇">代表文章</h4>
             <ul>
               <li>
                 <a href="/china/ccp-reform-political-balance-deadlock">中共的真正死局：改革未必救经济，却一定先打破政治平衡</a>
                 <p>一个政权最危险的时刻，不是问题最多的时候，而是它已经看清问题，却发现所有出路都比问题本身更危险的时候。</p>
-              </li>
-              <li>
-                <a href="/china-stage/ccp-second-reform-opening-possibility">中共还有没有二次改开的可能？</a>
-                <p>本文认为，讨论中共是否可能二次改开，真正关键不是领导人是否愿意改革，而是中共是否再次走到类似1978年的组织绝境。第一次改革开放来自旧路线破产、共同求生和全球化窗口；今天面对的则是繁荣退潮后的损失分配，因此二次改开的门槛更高。</p>
-              </li>
-            </ul>
-            <h4>查看这一阶段的延伸研究（3）</h4>
-            <ul>
-              <li>
-                <a href="/china/why-ccp-cannot-reduce-grassroots-burden">中共为什么永远无法真正为基层减负？</a>
-                <p>本文认为，中共基层减负长期无法真正完成，并不是因为中央缺少组织能力，而是因为真正减负意味着重新分配政治责任。减负的收益分散而隐性，事故风险却集中而具体，最终没有人愿意为改革后的偶发事故承担无边界的政治后果。</p>
-              </li>
-              <li>
-                <a href="/china/why-ccp-will-not-relax-party-pressure">中共为什么不会真正放松党内高压？</a>
-                <p>本文提出一个可检验的假说：当体制的利益分配能力持续下降，而组织存续又高度依赖中央集权时，审查、追责和清洗会系统性地替代利益激励，成为维持干部服从和组织运转的主要工具。</p>
-              </li>
-              <li>
-                <a href="/theory/high-rigidity-system-ccp">解析高刚性体制：中共无以为继的结构性根因</a>
-                <p>中共体制无以为继的根因，并不在外部环境，也不在所谓敌对势力的反对。</p>
               </li>
             </ul>
           </div>
@@ -230,30 +191,12 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
         </summary>
           <div class="route-detail">
             <p>当所有局内人都被原有权力、责任与利益关系锁住，结束旧游戏的方案只能由旧体系之外提前形成。</p>
-            <h4>本阶段代表研究（2 篇）</h4>
+            <span id="查看这一阶段的延伸研究3-1"></span>
+            <h4 id="本阶段代表研究2-篇-1">代表文章</h4>
             <ul>
               <li>
                 <a href="/theory/internal-change-external-change">内变引外变：现代政治为何走到十字路口</a>
                 <p>现代政治已经走到了一个历史性的十字路口。</p>
-              </li>
-              <li>
-                <a href="/civic-orderism/why-civic-orderism-is-easier-to-succeed">为什么公民秩序主义在未来接替难度最小：它不是推倒国家，而是接管、校正和重组国家运行系统</a>
-                <p>公民秩序主义在未来如果面对中国秩序重建问题，它的接替难度相对最小，原因不在于它最激进，也不在于它口号最响，而在于它最接近中国现实国家机器的真实形态。</p>
-              </li>
-            </ul>
-            <h4>查看这一阶段的延伸研究（3）</h4>
-            <ul>
-              <li>
-                <a href="/civic-orderism/why-civic-orderism">为什么是公民秩序主义？</a>
-                <p>公民秩序主义不是否定民主、自由、人权，而是试图把这些价值翻译成中国现实条件下可理解、可操作、可承接的政治路线。本文解释为什么政治变革需要路线，以及为什么“公民”“秩序”“主义”必须同时出现。</p>
-              </li>
-              <li>
-                <a href="/civic-orderism/what-civic-orderism-solves-if-you-read-only-one">如果你只读一篇：公民秩序主义到底想解决什么</a>
-                <p>公民秩序主义不是口号、政党或情绪化革命方案。它关注现代国家与普通人之间的秩序关系：问题能否进入系统、权力能否追责、行政能否持续运行、制度能否纠错，以及普通人能否持续获得解释和反馈。</p>
-              </li>
-              <li>
-                <a href="/civic-orderism/civic-orderism-manual">公民秩序主义说明书：一套面向中国现实与信息化时代的现代国家治理方案</a>
-                <p>公民秩序主义，是一套面向现代社会，尤其面向中国现实问题的国家治理理论。</p>
               </li>
             </ul>
           </div>
@@ -266,26 +209,12 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
         </summary>
           <div class="route-detail">
             <p>和平转轨不要求整个官僚系统倒戈，也不要求所有人接受同一种政治理想。真正需要降低的是继续阻止政治变化的收益，提高接受和平承接的安全感与可预期性。</p>
-            <h4>本阶段代表研究（2 篇）</h4>
+            <span id="查看这一阶段的延伸研究2"></span>
+            <h4 id="本阶段代表研究2-篇-2">代表文章</h4>
             <ul>
               <li>
                 <a href="/civic-orderism/peaceful-state-transition">国家如何平稳转轨：公民秩序主义不是中共官僚的敌人</a>
                 <p>社会需要尊严与秩序，官僚需要保障与预期，国家需要行政连续性。公民秩序主义试图在三者之间建立一条清晰、稳健、不按政治身份实施普遍追责的转轨道路。</p>
-              </li>
-              <li>
-                <a href="/civic-orderism/possibility-of-peaceful-political-transition-in-china">中国和平政治转型的可能性</a>
-                <p>中国的未来并非只有维持现状与失控崩塌两种结局。如果旧体系越来越难以提供长期预期，而新的政治道路能够保障国家运行、划清责任边界并为体制成员提供可信退路，合作就可能逐步取代对抗。</p>
-              </li>
-            </ul>
-            <h4>查看这一阶段的延伸研究（2）</h4>
-            <ul>
-              <li>
-                <a href="/civic-orderism/why-against-moral-narrative">为什么公民秩序主义反对道德叙事，也反对对公职人员的道德审判</a>
-                <p>公民秩序主义问答。</p>
-              </li>
-              <li>
-                <a href="/civic-orderism/why-not-left-right-democracy-autocracy">为什么公民秩序主义不纠结于左右、民主专制之争</a>
-                <p>公民秩序主义问答。</p>
               </li>
             </ul>
           </div>
@@ -298,22 +227,12 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
         </summary>
           <div class="route-detail">
             <p>保留国家，改变政治。国家行政体系不是革命对象，政治转轨不等于国家停摆。没有完成调整的制度继续运行，调整一样，修改一样。</p>
-            <h4>本阶段代表研究（1 篇）</h4>
+            <span id="查看这一阶段的延伸研究2-1"></span>
+            <h4 id="本阶段代表研究1-篇-1">代表文章</h4>
             <ul>
               <li>
                 <a href="/civic-orderism/state-must-rely-on-systems-not-drivers">国家不能只靠驾驶员：为什么现代治理必须依赖系统</a>
                 <p>本文以现代汽车系统为比喻，说明国家作为复杂系统不能依赖单一领导人的英明，而必须依靠行政、司法、监督、财政、媒体、信息和立法等子系统的相对独立、差异性反馈与自我修复能力。文章以中共集权为反面案例，论证政党集权为何会破坏国家系统可靠性。</p>
-              </li>
-            </ul>
-            <h4>查看这一阶段的延伸研究（2）</h4>
-            <ul>
-              <li>
-                <a href="/civic-orderism/public-politics-without-party-dominance">弱化政党政治之后，公共政治如何继续存在</a>
-                <p></p>
-              </li>
-              <li>
-                <a href="/civic-orderism/what-civic-orderism-ultimately-solves">公民秩序主义最终要解决的问题：它不是为了换一批人掌权，而是为了重建国家与普通人之间的秩序关系</a>
-                <p>公民秩序主义最终要解决的问题，不是简单的“谁上台”，也不是抽象的“要不要民主”“要不要自由”“要不要强政府”。</p>
               </li>
             </ul>
           </div>
@@ -413,8 +332,6 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
     <h2>相关研究</h2>
     <div id="organization" class="research-group">
       <h3>组织建设</h3>
-      <a href="/civic-orderism/north-america-nonprofit-board-preparation-manifesto">了解当前组织工作 <span aria-hidden="true">→</span>
-      </a>
       <details>
         <summary>
           <h3 id="为什么必须提前建立组织">为什么必须提前建立组织？</h3>
@@ -434,10 +351,6 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
     </div>
     <div id="future-institutional-research" class="research-group">
       <h3>未来制度研究</h3>
-      <a href="/institution-design/">进入制度研究档案（19 篇：16 设计 + 3 延伸） <span aria-hidden="true">→</span>
-      </a>
-      <a href="/institutional-architecture">查看制度架构：从过渡到退出的整体地图 <span aria-hidden="true">→</span>
-      </a>
       <details>
         <summary>
           <span>研究范围与方案状态</span>
@@ -485,8 +398,6 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
           <p>一个有边界、有责任、有秩序、有尊严，也能够不断自我纠错的正常国家。</p>
         </div>
       </details>
-      <a href="/civic-orderism/this-time-let-china-be-your-pride">阅读价值目标全文 <span aria-hidden="true">→</span>
-      </a>
       <details>
         <summary>
           <h3 id="这一次让中国成为你的骄傲">这一次，让中国成为你的骄傲</h3>
@@ -497,18 +408,8 @@ coverAlt: "一只小船停在平整静止的水面上，水线笔直；船体一
         </div>
       </details>
     </div>
-    <div id="route-research" class="research-group">
-      <h3 id="浏览全部路线研究">全部路线研究</h3>
-      <a href="/civic-orderism/research/">浏览全部路线研究 <span aria-hidden="true">→</span>
-      </a>
-      <details>
-        <summary>
-          <span>收录范围</span>
-        </summary>
-        <div class="route-detail">
-          <p>27 篇<a href="#overview">公民秩序主义政治路线</a>文章，按发布日期排列。制度设计研究归入“理论与制度”，不再混入路线文章列表。</p>
-        </div>
-      </details>
-    </div>
+  </section>
+  <section id="route-research">
+    <p id="浏览全部路线研究"><a href="/civic-orderism/research/">查看路线研究 <span aria-hidden="true">→</span></a></p>
   </section>
 </div>

@@ -44,10 +44,6 @@
         {
           "label": "经济赎买",
           "href": "/civic-orderism/economic-redemption/"
-        },
-        {
-          "label": "研究索引",
-          "href": "/civic-orderism/research/"
         }
       ]
     },
@@ -140,14 +136,6 @@
             {
               "label": "制度设计",
               "href": "/institution-design/"
-            },
-            {
-              "label": "制度机制",
-              "href": "/institution/"
-            },
-            {
-              "label": "制度架构",
-              "href": "/institutional-architecture"
             }
           ]
         }
@@ -158,20 +146,6 @@
       "href": "/future-china/",
       "match": [
         "future-china"
-      ],
-      "children": [
-        {
-          "label": "栏目首页",
-          "href": "/future-china/"
-        },
-        {
-          "label": "经济与发展",
-          "href": "/tags/经济与发展"
-        },
-        {
-          "label": "社会与文化",
-          "href": "/tags/社会与文化"
-        }
       ]
     },
     {

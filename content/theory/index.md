@@ -21,6 +21,14 @@ coverAlt: "在一个完全完好、闭合的沉重框架内，多根素面受拉
 <p class="inst4l-status">6 个栏目 · 23 篇理论/制度文章 · 制度档案 19（16 设计 + 3 延伸）</p>
   </section>
 
+<section class="inst4l-section" id="archive">
+<div class="inst4l-section__head">
+<h2 class="inst4l-section__title" id="制度研究主入口">制度研究档案</h2>
+<p class="inst4l-section__desc">19 篇制度研究文章（16 设计 + 3 延伸），6 个制度模块，新制度稳定运行时的机制地图。</p>
+</div>
+<p><a class="v2-button v2-button--primary" href="/institution-design/">制度设计</a></p>
+</section>
+
   <figure class="v6-primary-visual">
   <img src="/static/assets/v6/editorial/editorial-institution-design.webp" alt="在一个完全完好、闭合的沉重框架内，多根素面受拉构件沿一条竖轴向内汇聚、共同夹住轴线上一根很小的试件，这根试件刚在中段断开，其余构件仍然绷直未动。" width="1600" height="842" loading="lazy" decoding="async" />
 </figure>
@@ -29,7 +37,7 @@ coverAlt: "在一个完全完好、闭合的沉重框架内，多根素面受拉
 <div class="inst4l-section__head">
 <p class="inst4-eyebrow">FIVE SECTIONS · 栏目结构</p>
 <h2 class="inst4l-section__title">从理论到制度</h2>
-<p class="inst4l-section__desc">六个栏目回答不同问题：为什么改变、权力如何组织、行政如何运行、司法如何约束、国家如何连续运行，以及已有制度研究如何归档。</p>
+<p class="inst4l-section__desc">五个研究方向回答不同问题：为什么改变、权力如何组织、行政如何运行、司法如何约束，以及国家如何连续运行。</p>
 </div>
 <div class="inst4l-secindex">
   <a class="inst4l-secindex__item" href="#theory">
@@ -51,10 +59,6 @@ coverAlt: "在一个完全完好、闭合的沉重框架内，多根素面受拉
   <a class="inst4l-secindex__item" href="#continuity">
     <span class="inst4l-secindex__num" aria-hidden="true">05</span>
     <span class="inst4l-secindex__body"><span class="inst4l-secindex__title">国家承接与连续运行</span><span class="inst4l-secindex__en" lang="en">STATE CONTINUITY</span><span class="inst4l-secindex__desc">政治转轨中，行政、公共服务、财政与法治如何保持连续。</span></span>
-  </a>
-  <a class="inst4l-secindex__item" href="#archive">
-    <span class="inst4l-secindex__num" aria-hidden="true">06</span>
-    <span class="inst4l-secindex__body"><span class="inst4l-secindex__title">制度研究档案</span><span class="inst4l-secindex__en" lang="en">INSTITUTIONAL ARCHIVE</span><span class="inst4l-secindex__desc">制度设计、制度机制与制度架构的完整入口。</span></span>
   </a>
 </div>
 </section>
@@ -156,11 +160,6 @@ coverAlt: "在一个完全完好、闭合的沉重框架内，多根素面受拉
   <span class="inst4l-row__desc">入口权与判断权必须分开，避免委员会成为新的私人权力中心。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
-<a class="inst4l-row" href="/institution-design/">
-  <span class="inst4l-row__cell"><span class="inst4l-row__meta">制度主入口</span><span class="inst4l-row__title">制度设计：19 篇制度研究文章（16 设计 + 3 延伸）与 6 个制度模块</span></span>
-  <span class="inst4l-row__desc">从问题入口、委员会判断、政治官员统合、行政执行到司法与责任纠错。</span>
-  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
-</a>
 </div>
 </section>
 
@@ -184,11 +183,6 @@ coverAlt: "在一个完全完好、闭合的沉重框架内，多根素面受拉
 <a class="inst4l-row" href="/civic-orderism/why-elections-reject-political-donations">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">制度设计</span><span class="inst4l-row__title">为什么选举要拒绝政治捐款</span></span>
   <span class="inst4l-row__desc">选举如何从资金竞争回到岗位筛选、公共授权与责任记录。</span>
-  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
-</a>
-<a class="inst4l-row" href="/institutional-architecture">
-  <span class="inst4l-row__cell"><span class="inst4l-row__meta">制度架构</span><span class="inst4l-row__title">从旧制度到新制度，再到临时权力退出</span></span>
-  <span class="inst4l-row__desc">整体架构与生命周期；与制度设计地图分工不同，不互相替代。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 <a class="inst4l-row" href="/theory/us-separation-of-powers-integrative-capacity-crisis">
@@ -219,31 +213,6 @@ coverAlt: "在一个完全完好、闭合的沉重框架内，多根素面受拉
 </div>
 </section>
 
-<section class="inst4l-section" id="archive">
-<div class="inst4l-section__head">
-<p class="inst4-eyebrow">06 INSTITUTIONAL ARCHIVE · 制度研究档案</p>
-<h2 class="inst4l-section__title">制度研究主入口</h2>
-<p class="inst4l-section__desc">制度研究以“制度设计”为主入口；制度机制提供机制说明与归档；制度架构提供从过渡到退出的整体地图。</p>
-</div>
-<div class="inst4l-list">
-<a class="inst4l-row" href="/institution-design/">
-  <span class="inst4l-row__cell"><span class="inst4l-row__meta">主入口</span><span class="inst4l-row__title">制度设计</span></span>
-  <span class="inst4l-row__desc">19 篇制度研究文章（16 设计 + 3 延伸），6 个制度模块，新制度稳定运行时的机制地图。</span>
-  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
-</a>
-<a class="inst4l-row" href="/institution/">
-  <span class="inst4l-row__cell"><span class="inst4l-row__meta">机制说明</span><span class="inst4l-row__title">制度机制</span></span>
-  <span class="inst4l-row__desc">委员会、入口权与判断权的机制说明；不再重复陈列整批文章。</span>
-  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
-</a>
-<a class="inst4l-row" href="/institutional-architecture">
-  <span class="inst4l-row__cell"><span class="inst4l-row__meta">整体架构</span><span class="inst4l-row__title">制度架构</span></span>
-  <span class="inst4l-row__desc">从旧制度到新制度、直到临时权力退出的整体地图。</span>
-  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
-</a>
-</div>
-</section>
-
 <section class="inst4l-section" id="research">
 <div class="inst4l-section__head">
 <p class="inst4-eyebrow">EXTENDED RESEARCH · 延伸研究</p>
@@ -263,6 +232,6 @@ coverAlt: "在一个完全完好、闭合的沉重框架内，多根素面受拉
 </section>
 
   <div class="inst4l-index-links">
-<p class="inst4l-link"><a href="/civic-orderism/">回到政治路线 <span aria-hidden="true">→</span></a> · <a href="/institution-design/">直接进入制度设计 <span aria-hidden="true">→</span></a></p>
+<p class="inst4l-link"><a href="/civic-orderism/">回到政治路线 <span aria-hidden="true">→</span></a></p>
   </div>
 </div>

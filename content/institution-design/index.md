@@ -17,14 +17,14 @@ coverAlt: "在一个完全完好、闭合的沉重框架内，多根素面受拉
   <p class="resource-label">制度地图</p>
   <h1>制度设计</h1>
   <p class="institution-hero__description">将理论转化为可讨论、可修正、可检验的具体制度机制。</p>
-  <p class="inst4l-link"><a href="/theory/">所属栏目：理论与制度 <span aria-hidden="true">→</span></a> · <a href="/institution/">查看制度机制说明 <span aria-hidden="true">→</span></a></p>
+  <p class="inst4l-link"><a href="/theory/">所属栏目：理论与制度 <span aria-hidden="true">→</span></a> · <a href="/institution/">具体机制</a></p>
   <div class="section-stats"><span>19 篇制度研究文章（16 设计 + 3 延伸）</span><span>6 个制度模块</span><span>更新至 2026-05-17</span></div>
   <div class="section-core-judgment"><strong>栏目核心判断</strong><p>制度设计必须同时回答问题如何进入、谁来判断、谁来执行、错误如何纠正，以及责任如何被识别与更替。</p></div>
 </header>
 
 <section class="institution-map" aria-labelledby="institution-map-title">
   <div class="institution-section-heading"><p class="resource-label">从输入到纠错</p><h2 id="institution-map-title">制度运行地图</h2></div>
-  <p class="inst4l-link"><a href="/institutional-architecture">本页是新制度稳定运行时的机制地图；从旧制度到新制度、直到临时权力退出的整体架构，见制度架构 <span aria-hidden="true">→</span></a></p>
+  <p class="inst4l-link">本页是新制度稳定运行时的机制地图；从旧制度到新制度、直到临时权力退出的整体架构，见<a href="/institutional-architecture">整体架构</a>。</p>
   <ol><li>社会问题与公共需求</li>
 <li>前端机构与秘书处整理</li>
 <li>委员会判断、监督与纠偏</li>
