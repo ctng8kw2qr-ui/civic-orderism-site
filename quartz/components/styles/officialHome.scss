@@ -1665,6 +1665,32 @@
   }
 }
 
+/* Keep the existing picture crops and fade only their outer edges. */
+.co-home .hero-portrait {
+  border-color: transparent;
+  background: transparent;
+
+  img {
+    --portrait-fade-start: 17%;
+    --portrait-fade-end: 4%;
+    --portrait-fade-top: 2%;
+    --portrait-fade-bottom: 12%;
+    mask-image:
+      linear-gradient(to right, transparent, black var(--portrait-fade-start), black calc(100% - var(--portrait-fade-end)), transparent),
+      linear-gradient(to bottom, transparent, black var(--portrait-fade-top), black calc(100% - var(--portrait-fade-bottom)), transparent);
+    mask-composite: intersect;
+  }
+}
+
+@media (max-width: 768px) {
+  .co-home .hero-portrait img {
+    --portrait-fade-start: 8%;
+    --portrait-fade-end: 1.5%;
+    --portrait-fade-top: 1.5%;
+    --portrait-fade-bottom: 5%;
+  }
+}
+
 /* 未来中国 homepage band — reuses the band / theory-org grid system so the
    new entry keeps the existing visual rhythm instead of adding new cards. */
 .co-home {

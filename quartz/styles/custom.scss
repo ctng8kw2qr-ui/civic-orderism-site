@@ -10853,28 +10853,30 @@ body:has(.inst4l) {
    不横跨正文宽度，也不做成 full-bleed 背景。文字负责表达，照片负责identify。
 
    全部规则作用域限定在本页使用的 .inst4l-hero--portrait /
-   .inst4l-hero__body / .inst4l-portrait；不触碰任何全局 img / figure /
+   .inst4l-hero__identity / .inst4l-portrait；不触碰任何全局 img / figure /
    grid / h1 规则，也不影响其他页面。只复用既有变量与既有网格、
    间距、字体刻度；不新增颜色、字体、阴影、圆角或卡片体系。 */
 .inst4l-hero--portrait {
-  display: block;
-}
-
-/* 身份块与「声明 + 肖像」之间留出层级间距，使标题先行、内容随后。 */
-.inst4l-hero__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(340px, 25vw, 360px);
-  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-areas:
+    "identity portrait"
+    "opening portrait";
+  column-gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
+}
+
+.inst4l-hero__identity {
+  grid-area: identity;
+}
+
+.inst4l-hero__opening {
+  grid-area: opening;
   margin-top: clamp(1.25rem, 1.8vw, 1.6rem);
 }
 
-/* 首屏自述的正文排版。此前该容器只设了 max-width：既没有段落间距，
-   也没有 line-height，因此 10 个单句 <p> 会紧贴成一片，读起来像手动
-   换行的连续文本。这里补齐真正的段落排版，沿用站点既有 token 与
-   .v6-who__body 的同一套做法（正文行高 1.8、段间距 --v6-space-md）。 */
 .inst4l-hero__opening > p {
-  max-width: 62ch; /* ≈663px：落在 620–700px 的可读行长区间 */
+  max-width: 62ch;
   line-height: var(--v6-leading-body);
 }
 
@@ -10883,6 +10885,7 @@ body:has(.inst4l) {
 }
 
 .inst4l-portrait {
+  grid-area: portrait;
   margin: 0;
 }
 
@@ -10890,30 +10893,36 @@ body:has(.inst4l) {
   display: block;
   width: 100%;
   height: auto;
-  /* 站点全局 img 规则带 margin: 1rem 0，会把照片在 figure 内下推 16px，
-     使肖像顶边无法与左侧开场声明的顶边对齐。此处仅在作用域内清零，
-     不修改任何全局 img 规则，也不影响其他页面的图片。 */
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 35%;
   margin: 0;
-  border: 1px solid var(--inst4-line);
+  mask-image:
+    linear-gradient(to right, transparent, black 8%),
+    linear-gradient(to top, transparent, black 8%);
+  mask-composite: intersect;
 }
 
-/* 窄屏：单栏，顺序为 身份 → 肖像 → 开场声明 → 正文。
-   肖像置于身份信息之后、正文之前，保留人物存在感但不占据整个首屏。 */
 @media (max-width: 900px) {
-  /* 首屏收紧顶部留白，让身份 → 肖像 → 开场声明同在首屏内，
-     折行落在段落之间而不是切断一行文字。仅本页生效。 */
   .inst4l-hero--portrait {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "identity" "portrait" "opening";
+    row-gap: 1.7rem;
     padding-top: clamp(2.6rem, 9vh, 3.4rem);
   }
 
-  .inst4l-hero__body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.7rem;
+  .inst4l-hero__opening {
+    margin-top: 0;
   }
 
   .inst4l-portrait {
-    order: -1;
     max-width: min(82vw, 300px);
+  }
+
+  .inst4l-portrait img {
+    mask-image:
+      linear-gradient(to right, transparent, black 5%),
+      linear-gradient(to top, transparent, black 6%);
   }
 }
 
