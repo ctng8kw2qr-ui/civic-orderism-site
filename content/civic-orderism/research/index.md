@@ -2,7 +2,7 @@
 title: "路线研究"
 date: 2026-11-09
 updated: 2026-11-09
-description: "公民秩序主义政治路线的延伸研究，按真实发布日期排列的 34 篇文章。"
+description: "公民秩序主义政治路线的延伸研究，按真实发布日期排列的 43 篇文章。"
 contentType: "栏目"
 status: published
 listed: true
@@ -14,7 +14,7 @@ noindex: false
   <section class="inst4l-hero">
 <p class="inst4-eyebrow">POLITICAL ROUTE · 延伸研究</p>
 <h1 class="inst4l-title">路线研究</h1>
-<p class="inst4l-lead">公民秩序主义政治路线的延伸研究，共 34 篇。</p>
+<p class="inst4l-lead">公民秩序主义政治路线的延伸研究，共 43 篇。</p>
 <p class="inst4l-link"><a href="/civic-orderism/">返回政治路线 <span aria-hidden="true">→</span></a></p>
   </section>
 <section class="inst4l-section">
@@ -27,6 +27,10 @@ noindex: false
 <a class="inst4l-row" href="/civic-orderism/civic-orderism-overview">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-08-25</span><span class="inst4l-row__title">公民秩序主义总论：保留国家，改变政治</span></span>
   <span class="inst4l-row__desc">公民秩序主义首先回答的，不是什么制度最理想，而是一个更加现实的问题：当旧政治秩序逐渐失去制造共同未来、协调社会利益和维持政治信任的能力，中国应该如何完成下一次政治转型？答案：保留国家，改变政治；承接秩序，重建规则。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/china/what-is-the-ccp-becoming">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-08-25</span><span class="inst4l-row__title">中共正在变成什么？</span></span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 <a class="inst4l-row" href="/china/security-led-governance-model">
@@ -74,9 +78,17 @@ noindex: false
   <span class="inst4l-row__desc">公民秩序主义不是否定民主、自由、人权，而是试图把这些价值翻译成中国现实条件下可理解、可操作、可承接的政治路线。本文解释为什么政治变革需要路线，以及为什么“公民”“秩序”“主义”必须同时出现。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
+<a class="inst4l-row" href="/theory/democracy-still-exists-but-cannot-penetrate-reality">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-06-13</span><span class="inst4l-row__title">民主还在，但越来越难穿透现实</span></span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/civic-orderism/state-must-rely-on-systems-not-drivers">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-06-08</span><span class="inst4l-row__title">国家不能只靠驾驶员：为什么现代治理必须依赖系统</span></span>
   <span class="inst4l-row__desc">本文以现代汽车系统为比喻，说明国家作为复杂系统不能依赖单一领导人的英明，而必须依靠行政、司法、监督、财政、媒体、信息和立法等子系统的相对独立、差异性反馈与自我修复能力。文章以中共集权为反面案例，论证政党集权为何会破坏国家系统可靠性。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/theory/end-of-party-politics-in-information-age">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-06-08</span><span class="inst4l-row__title">政党的历史终结：信息化时代为什么不再需要政党垄断政治入口</span></span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 <a class="inst4l-row" href="/theory/organizational-collapse-begins-with-loss-of-institutional-trust">
@@ -104,9 +116,21 @@ noindex: false
   <span class="inst4l-row__desc">本文分析信息化时代如何通过共同现实破碎、平台奖励机制、媒体中枢衰退、地方整合层空心化和妥协空间压缩，系统性瓦解美国的统合能力。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
+<a class="inst4l-row" href="/theory/us-industrial-system-cannot-carry-information-age">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-12</span><span class="inst4l-row__title">美国的问题不在于民主或专制，而在于工业时代制度已无法承载信息化时代</span></span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/theory/us-separation-of-powers-integrative-capacity-crisis">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-12</span><span class="inst4l-row__title">美国三权分立的真正危机，不是分权，而是失去统合能力</span></span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/theory/costly-industrial-governance-information-age">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-11</span><span class="inst4l-row__title">一套正在变贵的管理方式：论工业型治理的历史合理性与信息化时代的结构性代价</span></span>
   <span class="inst4l-row__desc">本文从工业型治理的历史合理性出发，分析它在信息化时代为什么会压制反馈、尝试与协作信任，并把越来越高的系统成本转移给普通人。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/theory/us-supreme-court-partisan-final-battleground">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-11</span><span class="inst4l-row__title">美国最高法院为何滑向党争终局战场</span></span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 <a class="inst4l-row" href="/theory/overseas-political-movements-fail">
@@ -187,6 +211,18 @@ noindex: false
 <a class="inst4l-row" href="/theory/high-rigidity-system-ccp">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-10</span><span class="inst4l-row__title">解析高刚性体制：中共无以为继的结构性根因</span></span>
   <span class="inst4l-row__desc">中共体制无以为继的根因，并不在外部环境，也不在所谓敌对势力的反对。</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/theory/ai-monitoring-organizational-friction">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-10</span><span class="inst4l-row__title">AI监控并不降低组织摩擦：一份冷静推演</span></span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/theory/modern-social-syndrome">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-10</span><span class="inst4l-row__title">现代社会候群症</span></span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
+<a class="inst4l-row" href="/china/ccp-reform-political-balance-deadlock">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-05-10</span><span class="inst4l-row__title">中共的真正死局：改革未必救经济，却一定先打破政治平衡</span></span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 </div>

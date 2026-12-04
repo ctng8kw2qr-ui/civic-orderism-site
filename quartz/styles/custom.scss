@@ -11524,28 +11524,27 @@ body[data-page-kind="article"] .article-inst__meta {
   p { margin: .4rem 0 .7rem; }
   > section { margin-top: clamp(1.5rem, 3.5vw, 2.8rem); }
   a { color: var(--v6-brand-text); text-decoration: underline; text-underline-offset: .2em; }
-  :is(a, summary):focus-visible { outline: 2px solid var(--v6-focus); outline-offset: 3px; }
-  .route-list { list-style: none; padding: 0; margin: .65rem 0; }
-  .route-list > li { margin: 0; }
-  details { border-bottom: 1px solid var(--v6-border); }
-  summary { display: flex; gap: .75rem; align-items: baseline; cursor: pointer; padding: .65rem 0; min-height: 44px; box-sizing: border-box; font-weight: 600; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: ""; align-self: center; flex: 0 0 .4rem; height: .4rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: 0 .4rem 0 auto; }
-  details[open] > summary::after { transform: rotate(225deg); }
-  .route-number { color: var(--v6-text-muted); font: .85rem/1.5 var(--v6-font-mono); }
-  .route-detail { padding: 0 0 .85rem; }
-  ul, ol { padding-inline-start: 1.5rem; }
-  li { margin-block: .25rem; }
-  figure { margin: 1rem 0; }
-  img { max-width: 100%; height: auto; }
-  .research-group { padding-block: .45rem; }
-  .research-group > a { display: block; width: fit-content; margin-block: .35rem; }
-  .research-group summary { font-weight: 450; color: var(--v6-text-secondary); }
-}
-
-.route-overview summary h3 {
-  margin: 0;
-  font: inherit;
-  .route-number { margin-inline-end: .75rem; }
-  a[role="anchor"] { display: none; }
+  a:focus-visible { outline: 2px solid var(--v6-focus); outline-offset: 3px; }
+  .route-list { list-style: none; padding: 0; margin: 0; }
+  .route-list > li {
+    margin: 0;
+    padding-block: .7rem;
+    border-bottom: 1px solid var(--v6-border);
+  }
+  .route-list h3 { margin: 0; }
+  .route-list p { margin: .2rem 0 0; }
+  .route-list--stages { counter-reset: route-stage; }
+  .route-stage { counter-increment: route-stage; }
+  .route-stage h3::before {
+    content: counter(route-stage, decimal-leading-zero);
+    color: var(--v6-text-muted);
+    font: .85rem/1.5 var(--v6-font-mono);
+    margin-inline-end: .75rem;
+  }
+  .route-status {
+    display: inline-block;
+    color: var(--v6-text-muted);
+    font-weight: 500;
+    margin-inline-start: .3rem;
+  }
 }

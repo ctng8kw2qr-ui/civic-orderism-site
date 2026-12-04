@@ -171,7 +171,7 @@ export default ((opts?: Partial<FolderContentOptions>) => {
     return (
       <div class="popover-hint" id="main-content" role="main" tabIndex={-1}>
         <article class={classes}>{content}</article>
-        {isConceptIndex || !hasListedPages ? null : isPrimarySection ? (
+        {listPageSlug === "civic-orderism" || isConceptIndex || !hasListedPages ? null : isPrimarySection ? (
           <details class="page-listing section-archive" data-section-archive>
             <summary>
               {listPageSlug === "china"

@@ -1489,46 +1489,28 @@ assert(
     linkedSlugs(preparationHtml.slice(contactPosition)).includes("participate"),
   "法人筹备页缺少下一步入口或返回路线的路径",
 );
-// /civic-orderism/ — six-stage peaceful transition route, five settled
-// principles and the deferred institutional research archive.
+// The route overview presents principles before one six-stage sequence.
 const routeHtml = fs.readFileSync(publicHtml("civic-orderism/index"), "utf8");
 const transitionRouteHtml = elementById(routeHtml, "peaceful-transition");
-const routeStages = elementsByClass(transitionRouteHtml, "details", "route-stage");
+const routeStages = elementsByClass(transitionRouteHtml, "li", "route-stage");
+const principles = elementsByClass(elementById(routeHtml, "established-principles"), "li", "route-principle");
 assert(
-  visiblePageText(transitionRouteHtml).includes(civicOrderismConfig.peacefulRoute.title) &&
-    routeStages.length === civicOrderismConfig.readingStages.length &&
-    routeStages.every((html, i) => elementSummary(html).includes(civicOrderismConfig.readingStages[i].name)),
-  "/civic-orderism/ 和平转轨路线未按六个阶段组织",
+  principles.length === 5 &&
+    principles.every((item, i) => visiblePageText(item).includes(civicOrderismConfig.establishedPrinciples.items[i].name)) &&
+    routeHtml.indexOf('id="established-principles"') < routeHtml.indexOf('id="peaceful-transition"'),
+  "/civic-orderism/ 必须先列出五条已定原则",
 );
-function elementSummary(html) {
-  return visiblePageText(html.match(/<summary\b[^>]*>[\s\S]*?<\/summary>/)?.[0] ?? "");
-}
-for (const [index, stage] of civicOrderismConfig.readingStages.entries()) {
-  assert(
-    visiblePageText(transitionRouteHtml).includes(stage.name) &&
-      visiblePageText(transitionRouteHtml).includes(stage.desc),
-    `/civic-orderism/ 缺少阶段：${stage.num} ${stage.name}`,
-  );
-  assert(
-    linkedSlugs(routeStages[index] ?? "").filter(Boolean).length <= 1,
-    `/civic-orderism/ 阶段代表文章超过一篇：${stage.num}`,
-  );
-}
-// Stage 06 must show the transition-research status, not old institution articles.
-const lastStageHtml = routeStages.at(-1) ?? "";
 assert(
-  visiblePageText(lastStageHtml).includes(
-    civicOrderismConfig.transitionResearch.statusLabel,
-  ) &&
-    civicOrderismConfig.transitionResearch.directions.every((direction) =>
-      visiblePageText(lastStageHtml).includes(direction),
+  routeStages.length === civicOrderismConfig.readingStages.length &&
+    routeStages.every((item, i) =>
+      visiblePageText(item).includes(civicOrderismConfig.readingStages[i].name) &&
+      (item.match(/<p>/g) ?? []).length === 1 &&
+      linkedSlugs(item).filter(Boolean).length === 0
     ) &&
-    linkedSlugs(lastStageHtml).filter(Boolean).length === 0,
-  "第 06 阶段必须只呈现过渡制度研究状态与研究方向，不得填充旧制度设计文章",
+    visiblePageText(routeStages.at(-1) ?? "").includes("研究中") &&
+    !routeHtml.includes("data-section-archive"),
+  "/civic-orderism/ 只保留六阶段摘要，研究文章统一进入独立索引",
 );
-// The published route delegates its complete archive to /institution-design/.
-// Verify actual reachable cards in that single directory, not obsolete data-slug
-// duplicates on the route. No content/card may silently disappear from the hub.
 const institutionDirectoryHtml = fs.readFileSync(
   publicHtml("institution-design/index"),
   "utf8",
@@ -1538,7 +1520,6 @@ const archiveContract = institutionArchiveContract(
   institutionSections,
   civicOrderismConfig.institutionArchive.extraItems,
 );
-const archiveHub = elementById(routeHtml, "future-institutional-research");
 const theoryHubHtml = fs.readFileSync(publicRouteHtml("theory"), "utf8");
 const archiveEntryPresent = linkedSlugs(
   elementById(theoryHubHtml, "archive"),
@@ -1575,73 +1556,6 @@ for (const slug of civicOrderismConfig.institutionArchive.extraItems) {
     `制度研究延伸文章未通过理论与制度入口到达唯一档案卡片：${slug}`,
   );
 }
-// Why the route can happen — chain plus the four judgments.
-const whyRouteHtml = elementById(routeHtml, "why-the-route-can-happen");
-assert(
-  visiblePageText(whyRouteHtml).includes("为什么和平转轨能够发生") &&
-    (whyRouteHtml.match(/<ol>[\s\S]*?<\/ol>/)?.[0].match(/<li>/g) ?? []).length ===
-      civicOrderismConfig.transition.chain.length &&
-    whyRouteHtml.includes(civicOrderismConfig.lowResistance.title),
-  "/civic-orderism/ 缺少“为什么和平转轨能够发生”论证区",
-);
-for (const item of civicOrderismConfig.transitionQuestions) {
-  assert(
-    visiblePageText(whyRouteHtml).includes(item.question) &&
-      visiblePageText(whyRouteHtml).includes(item.judgment),
-    `/civic-orderism/ 缺少转轨判断：${item.question}`,
-  );
-}
-// Five settled principles, with the extra judgments folded in as explanation.
-const principlesHtml = elementById(routeHtml, "established-principles");
-const principles = elementsByClass(principlesHtml, "details", "route-principle");
-assert(
-  principles.length === 5 &&
-    principles.every((html, i) => elementSummary(html).includes(civicOrderismConfig.establishedPrinciples.items[i].name)) &&
-    civicOrderismConfig.establishedPrinciples.items.length === 5 &&
-    visiblePageText(principlesHtml.replace(/<\/?a\b[^>]*>/g, "")).includes(
-      civicOrderismConfig.establishedPrinciples.note,
-    ),
-  "已确定的政治原则必须严格为五条，并说明与过渡方案的分层",
-);
-for (const principle of civicOrderismConfig.establishedPrinciples.items) {
-  assert(
-    visiblePageText(principlesHtml).includes(principle.name) &&
-      visiblePageText(principlesHtml).includes(principle.desc) &&
-      principle.notes.every((note) =>
-        visiblePageText(principlesHtml).includes(note),
-      ),
-    `已确定原则缺少文案或解释文字：${principle.name}`,
-  );
-}
-// Same complete archive, intentionally centralized rather than duplicated.
-const archiveHtml = archiveHub;
-assert(
-  visiblePageText(archiveHtml).includes("未来制度研究") &&
-    visiblePageText(archiveHtml).includes(
-      civicOrderismConfig.institutionArchive.desc,
-    ) &&
-    visiblePageText(archiveHtml).includes(
-      civicOrderismConfig.institutionArchive.note,
-    ) &&
-    archiveEntryPresent &&
-    archiveContract.complete &&
-    archiveContract.flat &&
-    visiblePageText(archiveHtml).includes(
-      `${archiveContract.expected.length} 篇`,
-    ) &&
-    !archiveHtml.includes("inst4l-row"),
-  "未来制度研究入口必须指向完整且唯一的统一档案，不得重复陈列或遗漏文章",
-);
-// Layer order: route -> principles -> institution research -> value goal.
-assert(
-  routeHtml.indexOf('id="peaceful-transition"') <
-    routeHtml.indexOf('id="established-principles"') &&
-    routeHtml.indexOf('id="established-principles"') <
-      routeHtml.indexOf('id="future-institutional-research"') &&
-    routeHtml.indexOf('id="future-institutional-research"') <
-      routeHtml.indexOf('id="value-goal"'),
-  "/civic-orderism/ 层级顺序不正确（六阶段 → 已确定原则 → 制度研究 → 价值目标）",
-);
 const routeResearchHref = "https://civicorderism.com/civic-orderism/research/";
 const routeResearchHtml = fs.readFileSync(publicRouteHtml("civic-orderism/research"), "utf8");
 const researchEntry = elementById(routeHtml, "route-research");
