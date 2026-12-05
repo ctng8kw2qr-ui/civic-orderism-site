@@ -86,16 +86,16 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
                   media={portrait.desktop.media}
                   srcset={portrait.desktop.avifSrcset}
                   sizes={portrait.desktop.sizes}
-                  width="1086"
-                  height="724"
+                  width="464"
+                  height="580"
                 />
                 <img
                   src={portrait.desktop.src}
                   srcset={portrait.desktop.srcset}
                   sizes={portrait.desktop.sizes}
                   alt="赵鹏博身着深色条纹西装，站在红枫树下"
-                  width="1086"
-                  height="724"
+                  width="464"
+                  height="580"
                   fetchPriority="high"
                   decoding="async"
                 />

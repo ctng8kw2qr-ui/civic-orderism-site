@@ -1667,22 +1667,32 @@
   background: transparent;
 
   img {
-    --portrait-fade-start: 17%;
-    --portrait-fade-end: 4%;
-    --portrait-fade-top: 2%;
-    --portrait-fade-bottom: 12%;
+    --portrait-fade-start: 14.5%;
+    --portrait-fade-bottom: 9.5%;
     mask-image:
-      linear-gradient(to right, transparent, black var(--portrait-fade-start), black calc(100% - var(--portrait-fade-end)), transparent),
-      linear-gradient(to bottom, transparent, black var(--portrait-fade-top), black calc(100% - var(--portrait-fade-bottom)), transparent);
+      linear-gradient(to right, transparent, black var(--portrait-fade-start)),
+      linear-gradient(to top, transparent, black var(--portrait-fade-bottom));
     mask-composite: intersect;
+  }
+}
+
+@media (min-width: 769px) {
+  .co-home .hero-portrait {
+    align-self: center;
+    width: min(100%, 352px);
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    border: 0;
+
+    img {
+      object-position: center;
+    }
   }
 }
 
 @media (max-width: 768px) {
   .co-home .hero-portrait img {
-    --portrait-fade-start: 8%;
-    --portrait-fade-end: 1.5%;
-    --portrait-fade-top: 1.5%;
+    --portrait-fade-start: 6%;
     --portrait-fade-bottom: 5%;
   }
 }

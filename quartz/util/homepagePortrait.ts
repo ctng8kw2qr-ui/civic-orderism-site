@@ -2,11 +2,11 @@
 const base = "/static/assets/v6/people/zhao-pengbo-maple";
 export const homepagePortrait = {
   desktop: {
-    src: `${base}-desktop-1086.webp`,
-    avifSrc: `${base}-desktop-1086.avif`,
-    avifSrcset: `${base}-desktop-768.avif 768w, ${base}-desktop-1086.avif 1086w`,
-    srcset: `${base}-desktop-768.webp 768w, ${base}-desktop-1086.webp 1086w`,
-    sizes: "(max-width: 1100px) 42vw, 509px",
+    src: `${base}-formal-464.webp`,
+    avifSrc: `${base}-formal-464.avif`,
+    avifSrcset: `${base}-formal-352.avif 352w, ${base}-formal-464.avif 464w`,
+    srcset: `${base}-formal-352.webp 352w, ${base}-formal-464.webp 464w`,
+    sizes: "(max-width: 1000px) min(42vw, 352px), 352px",
     media: "(min-width: 769px)",
   },
   mobile: {
