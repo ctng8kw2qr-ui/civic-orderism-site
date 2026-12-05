@@ -103,6 +103,42 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
             </figure>
           </div>
         </section>
+        <section class="board-preparation-band" aria-labelledby="home-board-preparation">
+          <div class="wrap board-preparation-layout">
+            <div>
+              <p class="board-preparation-label">当前组织工作</p>
+              <h2 id="home-board-preparation">首届董事会筹建</h2>
+              <p class="board-preparation-lead">北美非营利法人及首届董事会正在筹备。</p>
+              <p class="board-preparation-status">法人尚未注册，首届董事会尚未成立。</p>
+              <a class="board-preparation-link" href="/preparation">
+                查看组织与文件 <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="board-brief-card">
+              <img
+                src="/static/files/civic-orderism-founding-board-brief-2026-cover.webp"
+                width="297"
+                height="420"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <p class="board-brief-code">CO—2026—002</p>
+                <h3>董事会筹备简报</h3>
+                <p class="board-brief-meta">PDF · 15 页</p>
+                <a
+                  class="board-brief-button"
+                  href="/files/civic-orderism-founding-board-brief-2026.pdf"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  阅读简报（PDF）
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
         <section
           class="route band political-route"
           id="political-route"
@@ -322,14 +358,6 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
             <p class="org-status">
               公民秩序主义目前处于组织筹备阶段，尚未完成法人注册及首届董事会设立，也不以政党身份运行。
             </p>
-            <a
-              class="link org-brief"
-              href="/files/civic-orderism-founding-board-brief-2026.pdf"
-              target="_blank"
-              rel="noopener"
-            >
-              阅读董事会筹备简报（PDF）
-            </a>
           </div>
         </section>
       </div>

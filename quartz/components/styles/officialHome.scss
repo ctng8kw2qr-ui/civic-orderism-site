@@ -1140,10 +1140,6 @@
     font-size: 15px;
     line-height: 1.85;
   }
-  .org-brief {
-    margin-top: 14px;
-    color: var(--navy);
-  }
   @media (max-width: 1100px) {
     .hero-route {
       margin-top: 22px;
@@ -1756,6 +1752,107 @@
       font-size: 15px;
     }
     .future-grid--pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.co-home .compact .board-preparation-band {
+  background: #142b3b;
+  color: #faf8f5;
+  border-bottom: 1px solid #566875;
+  padding-block: clamp(2.25rem, 5vw, 4.5rem);
+
+  .board-preparation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    align-items: center;
+    gap: clamp(1.75rem, 6vw, 5rem);
+  }
+
+  .board-preparation-label {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    color: #ebd6a8;
+    font-size: .875rem;
+
+    &::before {
+      content: "";
+      width: 1.75rem;
+      border-top: 1px solid #cba669;
+    }
+  }
+
+  h2 {
+    margin-block: .55rem .75rem;
+    font: 600 clamp(1.8rem, 4vw, 3rem)/1.25 var(--serif);
+  }
+
+  .board-preparation-lead {
+    color: inherit;
+  }
+
+  .board-preparation-status {
+    margin-top: .4rem;
+    color: #d2dce1;
+    font-size: .95rem;
+  }
+
+  .board-preparation-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 44px;
+    margin-top: .75rem;
+    font-size: .95rem;
+    text-decoration: underline;
+    text-underline-offset: .25rem;
+  }
+
+  .board-brief-card {
+    display: grid;
+    grid-template-columns: clamp(4rem, 9vw, 6.5rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.8rem, 3vw, 1.5rem);
+    padding: clamp(.9rem, 2.5vw, 1.5rem);
+    border: 1px solid #78909e;
+    background: #1a3445;
+
+    h3 {
+      margin-block: .25rem;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+    }
+  }
+
+  .board-brief-code,
+  .board-brief-meta {
+    color: #d2dce1;
+    font-size: .82rem;
+  }
+
+  .board-brief-code {
+    font-family: var(--v6-font-mono);
+  }
+
+  .board-brief-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: .75rem;
+    padding: .4rem .75rem;
+    background: #faf8f5;
+    color: #142b3b;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+
+  :is(.board-preparation-link, .board-brief-button):focus-visible {
+    outline-color: #ebd6a8;
+  }
+
+  @media (max-width: 768px) {
+    .board-preparation-layout {
       grid-template-columns: minmax(0, 1fr);
     }
   }
