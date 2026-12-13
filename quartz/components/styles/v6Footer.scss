@@ -1,308 +1,162 @@
 @use "../../styles/variables.scss" as *;
 
-/**
- * V6 — Institutional Editorial · Footer
- * ================================================================
- *
- * 机构式收束：四栏（身份 / 站点导航 / 联系方式 / 官方平台）。
- * 用一条细边线与留白分层，不使用卡片、阴影、图标或色块。
- * 移动端自然堆叠为单列。
- */
-
 .v6-footer {
-  box-sizing: border-box;
   width: 100%;
+  background: var(--v6-background);
   color: var(--v6-text-secondary);
   font-family: var(--v6-font-sans);
-  font-size: 0.9rem;
-  line-height: 1.7;
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+    color: inherit;
+    line-height: inherit;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 1.65rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: inherit;
+    font-weight: var(--v6-weight-body);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+    background: none;
+    transition: color var(--v6-duration) var(--v6-ease);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--v6-brand-text);
+      text-decoration: underline;
+    }
+  }
 }
 
 .v6-footer__inner {
   box-sizing: border-box;
-  width: 100%;
   max-width: var(--v6-container);
-  margin: 0 auto;
-  padding: clamp(2.5rem, 5vw, 3.5rem) var(--v6-gutter) clamp(1.5rem, 3vw, 2rem);
+  margin-inline: auto;
+  padding: 2.25rem var(--v6-gutter) 1.5rem;
 }
 
 .v6-footer__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 4vw, 3rem);
-}
-
-/* ── 栏目 01 · 机构身份 ───────────────────────────────────────── */
-.v6-footer__identity {
-  min-width: 0;
+  grid-template-columns: minmax(0, 4fr) repeat(2, minmax(0, 3fr));
+  gap: 1.5rem;
 }
 
 .v6-footer__brand {
-  color: var(--v6-text-muted);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: var(--v6-weight-label);
   letter-spacing: var(--v6-tracking-label);
-  line-height: 1.4;
-  text-transform: uppercase;
 }
 
-.v6-footer__name {
-  margin-top: 0.5rem;
+.v6-footer .v6-footer__name {
+  margin-block: 0.35rem;
   color: var(--v6-text-primary);
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: var(--v6-weight-display);
   letter-spacing: 0.02em;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .v6-footer__tagline {
-  max-width: 34ch;
-  margin-top: 0.85rem;
-  color: var(--v6-text-secondary);
-}
-
-/* 机构状态：本站最重要的可信度信号，用一条品牌色细线 + 小圆点标出。 */
-.v6-footer__status {
-  display: flex;
-  gap: 0.5rem;
-  align-items: baseline;
-  max-width: 36ch;
-  margin-top: 1.1rem;
-  color: var(--v6-text-primary);
-  font-size: 0.86rem;
-  font-weight: var(--v6-weight-strong);
-  line-height: 1.6;
-}
-
-.v6-footer__status-dot {
-  flex: 0 0 auto;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: var(--v6-radius-pill);
-  background: var(--v6-brand);
-  transform: translateY(-0.15em);
-}
-
-.v6-footer__status-list {
-  margin: 0.65rem 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--v6-text-muted);
-  font-size: 0.78rem;
-  line-height: 1.75;
-}
-
-.v6-footer__status-list li {
-  padding-left: 0.9rem;
-  text-indent: -0.9rem;
-}
-
-/* ── 栏目 02–04 · 导航 / 联系 / 平台 ─────────────────────────── */
-.v6-footer__col {
-  min-width: 0;
+  letter-spacing: 0.06em;
 }
 
 .v6-footer__col-head {
-  color: var(--v6-text-muted);
-  font-size: 0.68rem;
-  font-weight: var(--v6-weight-label);
-  letter-spacing: var(--v6-tracking-label);
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.v6-footer__col-head span {
-  margin-left: 0.45rem;
-  font-size: 0.76rem;
-  font-weight: var(--v6-weight-body);
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 0.8125rem;
+  font-weight: var(--v6-weight-heading);
+  letter-spacing: 0.04em;
 }
 
 .v6-footer__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  margin: 0.9rem 0 0;
+  display: grid;
+  gap: 0.125rem;
+  margin: 0.375rem 0 0;
   padding: 0;
   list-style: none;
-}
 
-.v6-footer__list li {
-  min-width: 0;
-}
-
-.v6-footer__label {
-  display: block;
-  color: var(--v6-text-muted);
-  font-size: 0.72rem;
-  line-height: 1.5;
-}
-
-.v6-footer__list a {
-  color: var(--v6-text-secondary);
-  font-weight: 500;
-  overflow-wrap: anywhere;
-  text-decoration: none;
-  background-image: none;
-  transition: color var(--v6-duration) var(--v6-ease);
-}
-
-.v6-footer__list a:hover,
-.v6-footer__list a:focus-visible {
-  color: var(--v6-brand-text);
-}
-
-.v6-footer__handle {
-  color: var(--v6-text-muted);
-  font-weight: var(--v6-weight-body);
-}
-
-/* ── 机构声明 / 底部 ─────────────────────────────────────────── */
-.v6-footer__note {
-  max-width: var(--v6-measure);
-  margin-top: clamp(2rem, 4vw, 3rem);
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--v6-border);
-  color: var(--v6-text-muted);
-  font-size: 0.78rem;
-  line-height: 1.7;
+  svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
 }
 
 .v6-footer__bottom {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  margin-top: clamp(1.25rem, 3vw, 2rem);
+  gap: 0.5rem 1rem;
+  margin-top: 1.625rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--v6-border);
+  font-size: 0.8125rem;
 }
 
 .v6-footer__legal {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.35rem;
-  align-items: center;
-}
-
-.v6-footer__legal a {
-  color: var(--v6-text-secondary);
-  font-size: 0.82rem;
-  text-decoration: none;
-  background-image: none;
-  transition: color var(--v6-duration) var(--v6-ease);
-}
-
-.v6-footer__legal a:hover,
-.v6-footer__legal a:focus-visible {
-  color: var(--v6-brand-text);
-}
-
-.v6-footer__copyright {
-  color: var(--v6-text-muted);
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Responsive ──────────────────────────────────────────────── */
-@media (max-width: 1000px) {
-  .v6-footer__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .v6-footer__identity {
-    grid-column: 1 / -1;
-  }
-
-  .v6-footer__col--sitemap {
-    display: none;
-  }
+  gap: 0.25rem 1.5rem;
 }
 
 @media all and ($mobile) {
-  .v6-footer {
-    font-size: 0.84rem;
-  }
-
   .v6-footer__inner {
-    padding-block: 2rem 1.35rem;
+    padding-block: 1.5rem 1.25rem;
   }
 
-  /* The header menu already exposes the six primary destinations; hiding
-     the duplicate sitemap column keeps the mobile footer compact. */
   .v6-footer__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.35rem 1.25rem;
+    gap: 1.25rem 1rem;
   }
 
   .v6-footer__identity {
     grid-column: 1 / -1;
   }
 
-  .v6-footer__col--sitemap {
-    display: none;
-  }
-
-  .v6-footer__name {
-    font-size: 1.25rem;
-  }
-
-  .v6-footer__tagline {
-    max-width: none;
-    margin-top: 0.55rem;
-    font-size: 0.84rem;
-    line-height: 1.65;
-  }
-
-  .v6-footer__status {
-    margin-top: 0.8rem;
-    padding-top: 0.7rem;
-    font-size: 0.82rem;
-  }
-
-  .v6-footer__status-list {
-    display: none;
-  }
-
-  .v6-footer__col-head {
-    font-size: 0.64rem;
-  }
-  /* 移动端触控目标 ≥ 44px */
-  .v6-footer__list {
-    gap: 0.1rem;
-    margin-top: 0.7rem;
-  }
-
-  .v6-footer__list a,
-  .v6-footer__legal a {
-    display: inline-flex;
+  .v6-footer a {
     min-height: 2.75rem;
-    align-items: center;
+  }
+
+  .v6-footer__list {
+    margin-top: 0.125rem;
+    gap: 0;
   }
 
   .v6-footer__bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.35rem;
-    margin-top: 1.1rem;
-    padding-top: 1rem;
+    gap: 0.25rem;
+    margin-top: 0.875rem;
+    padding-top: 0.5rem;
   }
 
   .v6-footer__legal {
-    gap: 0.1rem 1rem;
-  }
-
-  .v6-footer__legal a {
-    font-size: 0.78rem;
+    gap: 0 1rem;
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 27rem) {
   .v6-footer__grid {
-    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0.75rem;
   }
 
-  .v6-footer__identity {
-    grid-column: auto;
+  .v6-footer__list a {
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (width < 24rem) {
+  .v6-footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.875rem;
   }
 }

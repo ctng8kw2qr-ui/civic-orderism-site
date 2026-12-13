@@ -180,24 +180,12 @@
   ],
   "footerSecondary": [
     {
-      "label": "5分钟了解",
-      "href": "/start-here/"
-    },
-    {
-      "label": "阅读地图",
-      "href": "/articles"
+      "label": "关于本站",
+      "href": "/about"
     },
     {
       "label": "公开承诺",
       "href": "/about/commitments"
-    },
-    {
-      "label": "参与组织筹备",
-      "href": "/participate"
-    },
-    {
-      "label": "关于本站",
-      "href": "/about"
     },
     {
       "label": "隐私与数据处理",

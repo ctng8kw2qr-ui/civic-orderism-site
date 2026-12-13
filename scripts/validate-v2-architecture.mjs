@@ -1074,39 +1074,36 @@ for (const [url, label] of [
   );
   previousNav = position;
 }
-const footerHtml = homepageHtml.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
-const footerText = visiblePageText(footerHtml);
+const footerHtml = elementsByClass(homepageHtml, "footer", "v6-footer")[0] ?? "";
+const footerText = visiblePageText(footerHtml).trim();
+const footerLinks = Array.from(
+  footerHtml.matchAll(/<a\b[^>]* href="([^"]+)"/g),
+  (match) => match[1],
+);
+const expectedFooterLinks = [
+  "mailto:civicorderism@gmail.com",
+  "mailto:citizenorder@proton.me",
+  "https://x.com/CivicOrderism",
+  "https://www.youtube.com/@CivicOrderism",
+  "/about",
+  "/about/commitments",
+  "/privacy",
+];
 assert(
-  footerHtml.includes("v6-footer") &&
-    footerText.includes("CIVIC ORDERISM") &&
-    footerText.includes("公民秩序主义") &&
-    // Institutional status must stay explicit in the footer.
-    footerText.includes("北美非营利法人及首届董事会筹备中") &&
-    footerHtml.includes("v6-footer__status") &&
-    footerText.includes("北美非营利法人正在筹备") &&
-    footerText.includes("首届董事会尚未依法产生") &&
-    footerText.includes("CONTACT") &&
-    footerText.includes("联系方式") &&
-    footerText.includes("OFFICIAL CHANNELS") &&
-    footerText.includes("官方平台") &&
-    footerText.includes("主联系邮箱") &&
-    footerText.includes("备用邮箱") &&
-    footerText.includes("关于") &&
-    footerText.includes("政治路线") &&
-    footerText.includes("政治经济观察") &&
-    footerText.includes("理论与制度") &&
-    footerText.includes("关于赵鹏博") &&
-    footerText.includes("组织建设") &&
-    footerText.includes("董事会筹备") &&
-    footerHtml.includes("mailto:civicorderism@gmail.com") &&
-    footerHtml.includes("mailto:citizenorder@proton.me") &&
-    footerHtml.includes("https://x.com/CivicOrderism") &&
-    footerHtml.includes("https://www.youtube.com/@CivicOrderism") &&
-    !footerHtml.includes("Articles") &&
-    !footerHtml.includes("English") &&
-    !footerHtml.includes("Independent political research") &&
-    footerText.includes("© 2026 Civic Orderism"),
-  "页脚机构化收尾（v6-footer）不符合要求",
+  footerLinks.length === expectedFooterLinks.length &&
+    expectedFooterLinks.every((url, index) => footerLinks[index] === url),
+  "页脚邮箱、官方平台或政策链接缺失、重复或顺序不正确",
+);
+assert(
+  footerText ===
+    [
+      "CIVIC ORDERISM 公民秩序主义 秩序 · 平等 · 尊严",
+      "联系方式 civicorderism@gmail.com citizenorder@proton.me",
+      "官方平台 @CivicOrderism YouTube Civic Orderism",
+      "关于本站 公开承诺 隐私与数据处理",
+      `© ${new Date().getFullYear()} Civic Orderism`,
+    ].join(" "),
+  "页脚应仅保留品牌、联系方式、官方平台、政策链接和当年版权",
 );
 for (const forbidden of [
   "X 短贴",
@@ -1379,11 +1376,26 @@ for (const [label, html, text] of [
       html.includes('rel="canonical"'),
     `${label}缺少 OG、X 或 canonical 元数据`,
   );
-  assert(
-    text.includes(organization.statusLabels.registration) &&
-      text.includes(organization.statusLabels.board),
-    `${label}缺少法人或董事会状态说明`,
-  );
+  // A shared footer must never satisfy a page's disclosure requirement.
+  if (html === preparationHtml) {
+    const disclosure = visiblePageText(
+      elementsByClass(html, "p", "preparation-document__legal")[0] ?? "",
+    );
+    assert(
+      disclosure.includes("法人尚未依法成立") &&
+        disclosure.includes("具体注册法域和首届董事会均尚未确定"),
+      "法人筹备页正文缺少法人、注册法域或董事会状态说明",
+    );
+  } else {
+    const bodyText = visiblePageText(
+      html.replace(/<footer\b[\s\S]*?<\/footer>/gi, ""),
+    );
+    assert(
+      bodyText.includes(organization.statusLabels.registration) &&
+        bodyText.includes(organization.statusLabels.board),
+      `${label}正文缺少法人或董事会状态说明`,
+    );
+  }
   assert(!text.includes("法人已完成注册"), `${label}误称法人已经注册`);
   assert(!text.includes("首届董事会已经依法产生"), `${label}误称董事会已产生`);
 }

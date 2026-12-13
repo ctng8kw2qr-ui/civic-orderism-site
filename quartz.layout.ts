@@ -157,26 +157,15 @@ export const sharedPageComponents: SharedLayout = {
   footer: Component.Footer({
     brand: "CIVIC ORDERISM",
     nameZh: "公民秩序主义",
-    tagline: "建设一条低阻力、低风险、能够和平承接中国未来的政治道路。",
-    status: "北美非营利法人及首届董事会筹备中",
-    statusDetails: [
-      "北美非营利法人正在筹备",
-      "首届董事会尚未依法产生",
-      "法人尚未完成注册，具体法域尚未确定",
-    ],
-    navLinks: navigation.primary.map(({ label, href }) => ({ label, href })),
+    tagline: "秩序 · 平等 · 尊严",
     contact: {
-      email: "civicorderism@gmail.com",
-      emailLabel: "civicorderism@gmail.com",
-      secondaryEmail: "citizenorder@proton.me",
-      secondaryEmailLabel: "citizenorder@proton.me",
+      emails: ["civicorderism@gmail.com", "citizenorder@proton.me"],
       x: "https://x.com/CivicOrderism",
       xLabel: "@CivicOrderism",
       youtube: "https://www.youtube.com/@CivicOrderism",
       youtubeLabel: "Civic Orderism",
     },
-    copyright: "© 2026 Civic Orderism",
-    secondaryNavLinks: navigation.footerSecondary,
+    legalLinks: navigation.footerSecondary,
   }),
 };
 
