@@ -1,7 +1,7 @@
 ---
 title: "习近平时代"
 date: 2026-07-19
-updated: 2026-07-20
+updated: 2026-12-28
 description: "追踪权力集中、组织防御化与接班风险如何共同塑造习近平时代。"
 contentType: "专题"
 status: published
@@ -14,7 +14,7 @@ noindex: false
 
 追踪权力集中、组织防御化与接班风险如何共同塑造习近平时代。
 
-<div class="topic-hero-note"><strong>核心判断</strong><p>个人权力集中并未消除组织问题，而是把反馈、责任与继承风险进一步压缩到最高层。</p><small>7 篇相关文章 · 最近更新 2026-10-29</small></div>
+<div class="topic-hero-note"><strong>核心判断</strong><p>个人权力集中并未消除组织问题，而是把反馈、责任与继承风险进一步压缩到最高层。</p><small>8 篇相关文章 · 最近更新 2026-12-28</small></div>
 
 ## 推荐阅读顺序
 
@@ -25,6 +25,12 @@ noindex: false
 ## 全部相关文章
 
 <div class="knowledge-grid">
+<article class="knowledge-card" data-knowledge-card data-topics="xi-era" data-concepts="bureaucratic-shock crisis-management order-evaporation">
+  <p class="knowledge-card__meta"><span>2026-12-28</span><span>17 分钟阅读</span></p>
+  <h3><a href="/china/why-the-ccp-needs-xi">为什么中共必然会有一个习近平？</a></h3>
+  <p class="knowledge-card__summary">1989年，中共面对的是涌入广场的人。今天，它还得面对那些不再续租、不再投资、不再主动担责的人。从邓小平的两次讲话到习近平的“广开言路”，民主集中制如何在危机中反复把权力交给一个人？</p>
+  <p class="knowledge-card__chips"><span>专题：习近平时代</span></p>
+</article>
 <article class="knowledge-card" data-knowledge-card data-topics="xi-era" data-concepts="bureaucratic-shock crisis-management order-evaporation ruling-techniques">
   <p class="knowledge-card__meta"><span>2026-10-29</span><span>18 分钟阅读</span></p>
   <h3><a href="/china/the-world-xi-jinping-sees">习近平眼中的世界</a></h3>

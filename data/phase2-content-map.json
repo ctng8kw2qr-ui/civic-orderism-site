@@ -3,6 +3,32 @@
   "generated_from": "content-migration-map.json",
   "articles": [
     {
+      "slug": "china/why-the-ccp-needs-xi",
+      "title": "为什么中共必然会有一个习近平？",
+      "date": "2026-12-28",
+      "updated": "2026-12-28",
+      "summary": "1989年，中共面对的是涌入广场的人。今天，它还得面对那些不再续租、不再投资、不再主动担责的人。从邓小平的两次讲话到习近平的“广开言路”，民主集中制如何在危机中反复把权力交给一个人？",
+      "primary_section": "政治经济观察",
+      "section": "解析中共",
+      "category": "中共政治",
+      "subcategory": "最高权力",
+      "primary_topic": "xi-era",
+      "topics": [
+        "xi-era",
+        "ccp-governance"
+      ],
+      "tags": [
+        "解析中共",
+        "习近平",
+        "邓小平",
+        "民主集中制",
+        "六四事件",
+        "权力集中"
+      ],
+      "url": "/china/why-the-ccp-needs-xi",
+      "source": "editorial"
+    },
+    {
       "slug": "china/taxpayer-consciousness-and-governance-costs",
       "title": "中共为什么忌惮纳税人意识？",
       "date": "2026-11-28",

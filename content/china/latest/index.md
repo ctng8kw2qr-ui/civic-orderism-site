@@ -1,7 +1,7 @@
 ---
 title: "最新观察"
 date: 2026-11-09
-updated: 2026-11-09
+updated: 2026-12-28
 description: "按真实发布日期排序的全部中国政治经济观察文章；不按文件修改时间排序，也不补造缺失日期。"
 contentType: "栏目"
 status: published
@@ -13,11 +13,16 @@ noindex: false
   <section class="inst4l-hero">
 <p class="inst4-eyebrow">LATEST · 中国政治经济观察</p>
 <h1 class="inst4l-title">最新观察</h1>
-<p class="inst4l-lead">按文章发布日期排序的全部观察，共 58 篇。</p>
-<p class="inst4l-status">更新至 2026-11-28</p>
+<p class="inst4l-lead">按文章发布日期排序的全部观察，共 59 篇。</p>
+<p class="inst4l-status">更新至 2026-12-28</p>
 </section>
 <section class="inst4l-section">
 <div class="inst4l-list">
+<a class="inst4l-row" href="/china/why-the-ccp-needs-xi">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-12-28 · xi-era</span><span class="inst4l-row__title">为什么中共必然会有一个习近平？</span></span>
+  <span class="inst4l-row__desc">1989年，中共面对的是涌入广场的人。今天，它还得面对那些不再续租、不再投资、不再主动担责的人。从邓小平的两次讲话到习近平的“广开言路”，民主集中制如何在危机中反复把权力交给一个人？</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/china/taxpayer-consciousness-and-governance-costs">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · ccp-governance</span><span class="inst4l-row__title">中共为什么忌惮纳税人意识？</span></span>
   <span class="inst4l-row__desc">从行政复议、北京12345热线与财政收支出发，分析社会如何承担行政低效的隐性成本，以及回应诉求与维持强制能力分别给财政带来的压力。</span>
