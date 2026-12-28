@@ -1,7 +1,7 @@
 ---
 title: "中共政治"
 date: 2026-11-09
-updated: 2026-11-09
+updated: 2026-12-28
 description: "理解最高权力的形成与交接、中共组织如何运行，以及安全、外交与军事如何反过来塑造体制。"
 contentType: "栏目"
 status: published
@@ -14,7 +14,7 @@ noindex: false
 <p class="inst4-eyebrow">POLITICAL &amp; ECONOMIC OBSERVATION · CCP POLITICS</p>
 <h1 class="inst4l-title">中共政治</h1>
 <p class="inst4l-lead">理解最高权力的形成与交接、中共组织如何运行，以及安全、外交与军事如何反过来塑造体制。</p>
-<p class="inst4l-status">36 篇研究 · 更新至 2026-11-28</p>
+<p class="inst4l-status">37 篇研究 · 更新至 2026-12-28</p>
 <p class="inst4l-link"><a href="/china/">返回中国政治经济观察 <span aria-hidden="true">→</span></a></p>
   </section>
 <section class="inst4l-section">
@@ -23,6 +23,11 @@ noindex: false
 <h2 class="inst4l-section__title">最高权力</h2>
 </div>
 <div class="inst4l-list">
+<a class="inst4l-row" href="/china/why-the-ccp-needs-xi">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-12-28 · xi-era</span><span class="inst4l-row__title">为什么中共必然会有一个习近平？</span></span>
+  <span class="inst4l-row__desc">1989年，中共面对的是涌入广场的人。今天，它还得面对那些不再续租、不再投资、不再主动担责的人。从邓小平的两次讲话到习近平的“广开言路”，民主集中制如何在危机中反复把权力交给一个人？</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/china/the-world-xi-jinping-sees">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-10-29 · xi-era</span><span class="inst4l-row__title">习近平眼中的世界</span></span>
   <span class="inst4l-row__desc">最高权力并不直接观察整个中国，而是通过官僚体系获得经过筛选的现实。本文从信息过滤、压力上交、问题放大与调查验证出发，分析风险认知如何塑造安全政策，又如何反过来改变官僚体系的信息生产。</span>

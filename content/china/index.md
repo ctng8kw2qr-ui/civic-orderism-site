@@ -1,7 +1,7 @@
 ---
 title: "中国政治经济观察"
 date: 2026-11-09
-updated: 2026-11-09
+updated: 2026-12-28
 description: "以中共政治、中国经济与官僚体系为三条主入口，结合最新观察与专题研究，理解中国政治经济的运行与变化。"
 contentType: "栏目"
 status: published
@@ -17,7 +17,7 @@ coverAlt: "一片裸露的台地地面向下收成一条阶梯状的通道，两
 <h1 class="inst4l-title">中国政治经济观察</h1>
 <p class="inst4l-lead">从政治权力、经济结构与官僚体系三个入口，观察中国正在发生的变化。</p>
 <p class="inst4-route__intro">本栏目不以一篇“解析中共”长文代替全栏目入口。最新观察、分类研究、专题与概念，分别提供不同的阅读路径。</p>
-<p class="inst4l-status">58 篇观察 · 更新至 2026-11-28</p>
+<p class="inst4l-status">59 篇观察 · 更新至 2026-12-28</p>
   </section>
 
   <figure class="v6-primary-visual">
@@ -31,6 +31,11 @@ coverAlt: "一片裸露的台地地面向下收成一条阶梯状的通道，两
 <p class="inst4l-section__desc">按文章真实发布日期排序；完整列表见“最新观察”。</p>
 </div>
 <div class="inst4l-list">
+<a class="inst4l-row" href="/china/why-the-ccp-needs-xi">
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-12-28 · xi-era</span><span class="inst4l-row__title">为什么中共必然会有一个习近平？</span></span>
+  <span class="inst4l-row__desc">1989年，中共面对的是涌入广场的人。今天，它还得面对那些不再续租、不再投资、不再主动担责的人。从邓小平的两次讲话到习近平的“广开言路”，民主集中制如何在危机中反复把权力交给一个人？</span>
+  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
+</a>
 <a class="inst4l-row" href="/china/taxpayer-consciousness-and-governance-costs">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-11-28 · ccp-governance</span><span class="inst4l-row__title">中共为什么忌惮纳税人意识？</span></span>
   <span class="inst4l-row__desc">从行政复议、北京12345热线与财政收支出发，分析社会如何承担行政低效的隐性成本，以及回应诉求与维持强制能力分别给财政带来的压力。</span>
@@ -62,12 +67,7 @@ coverAlt: "一片裸露的台地地面向下收成一条阶梯状的通道，两
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-08-25</span><span class="inst4l-row__title">中共正在变成什么？</span></span>
   <span class="inst4l-row__desc">中共今天真正发生的变化，不是简单的强大或衰落，而是它正在从一个能够制造增长、分配利益、组织合作和提供未来预期的政治组织，逐渐转变为一个以安全、控制、组织防御和损失分配为主要任务的政治系统。理解这一变化，是公民秩序主义解析今天中共的起点。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
-</a><a class="inst4l-row" href="/china/party-state-stress-neither-party-nor-state">
-  <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-08-22 · ccp-governance</span><span class="inst4l-row__title">既不党，也不国：党国体制最终会变成什么？</span></span>
-  <span class="inst4l-row__desc">党和国家原本是两种不同性质的组织。增长时代，两套逻辑之间的矛盾可以被资源扩张掩盖；进入损失分配时代以后，党不断加强控制，国家却越来越难按照治理规律运行。本文以“党国应力”解释党国系统为何最终走向既不党、也不国。</span>
-  <span class="inst4l-row__arrow" aria-hidden="true">→</span>
-</a>
-</div>
+</a></div>
 <p class="inst4l-link"><a href="/china/latest/">浏览全部最新观察 <span aria-hidden="true">→</span></a></p>
 </section>
 
@@ -80,7 +80,7 @@ coverAlt: "一片裸露的台地地面向下收成一条阶梯状的通道，两
 <div class="inst4l-secindex">
   <a class="inst4l-secindex__item" href="/china/ccp-politics/">
     <span class="inst4l-secindex__num" aria-hidden="true">01</span>
-    <span class="inst4l-secindex__body"><span class="inst4l-secindex__title">中共政治</span><span class="inst4l-secindex__en" lang="en">CCP POLITICS</span><span class="inst4l-secindex__desc">36 篇 · 最高权力、组织运行与安全外交。</span></span>
+    <span class="inst4l-secindex__body"><span class="inst4l-secindex__title">中共政治</span><span class="inst4l-secindex__en" lang="en">CCP POLITICS</span><span class="inst4l-secindex__desc">37 篇 · 最高权力、组织运行与安全外交。</span></span>
   </a>
   <a class="inst4l-secindex__item" href="/china/china-economy/">
     <span class="inst4l-secindex__num" aria-hidden="true">02</span>
