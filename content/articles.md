@@ -1,7 +1,7 @@
 ---
 title: "阅读地图"
 date: 2026-07-19
-updated: 2026-07-20
+updated: 2027-01-01
 description: "根据你现在最想理解的问题，选择一条阅读路径：认识公民秩序主义、理解今天的中共、政治变化之后怎么办，以及和平转轨路线。"
 contentType: "索引"
 status: published
@@ -47,8 +47,8 @@ coverAlt: "一面裸露的坡地占满画面，四条各自完整的小路横过
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 <a class="inst4l-row" href="/preparation">
-  <span class="inst4l-row__cell"><span class="inst4l-row__meta">当前组织工作</span><span class="inst4l-row__title">北美非营利法人及首届董事会筹备</span></span>
-  <span class="inst4l-row__desc">当前最重要、最明确的组织工作。</span>
+  <span class="inst4l-row__cell"><span class="inst4l-row__meta">当前组织工作</span><span class="inst4l-row__title">组织筹建及首批核心成员招募</span></span>
+  <span class="inst4l-row__desc">先招募首批核心成员，共同筹建组织，再从核心成员中选拔董事，依法成立首届董事会。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 </div>

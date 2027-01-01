@@ -982,14 +982,14 @@ export const ArticleCta: QuartzComponent = ({
     <section class="article-cta" aria-label="文章结尾信息">
       <div class="article-cta__copy">
         <h2 class="article-cta__title">进一步了解公民秩序主义</h2>
-        <p>公民秩序主义目前正在推进北美非营利法人及首届董事会筹备工作。</p>
+        <p>公民秩序主义正在面向全球华人招募首批核心成员，共同筹建组织。</p>
       </div>
       <div class="article-cta__links">
         <div class="article-cta__item article-cta__item--primary">
           <span class="article-cta__label">当前重点</span>
           <span class="article-cta__value">
             <a class="article-cta__button" href="/preparation">
-              了解董事会筹备
+              了解筹建与招募
             </a>
           </span>
         </div>

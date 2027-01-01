@@ -1,7 +1,7 @@
 ---
 title: "发起人"
 date: 2026-10-06
-updated: 2026-10-06
+updated: 2027-01-01
 description: "赵鹏博，公民秩序主义路线发起人：为什么发起这条和平政治转轨路线，为什么明确反对革命与政治清算，以及发起人公开接受的政治责任与权力边界。"
 contentType: "页面"
 status: published
@@ -262,7 +262,7 @@ noindex: false
   </div>
   <p>公民秩序主义最初可以由一个人发起。</p>
   <p>但它不能永远属于一个人。</p>
-  <p>随着组织逐步形成，它需要董事、研究人员、志愿者、专业人士以及不同领域的参与者。</p>
+  <p>现阶段，我希望找到首批愿意共同筹建组织的核心成员。经过一段时间的共同工作和相互了解，再从核心成员中选拔董事，依法成立首届董事会。</p>
   <p>这些人不应该因为忠于赵鹏博而加入。</p>
   <p>他们应该因为认可一套原则、一条路线和一种政治方法而参与。</p>
   <p>组织内部最终建立的也不能是：</p>
@@ -295,7 +295,7 @@ noindex: false
         <a href="/about/">关于公民秩序主义 <span aria-hidden="true">→</span></a>
         <a href="/about/commitments">查看公开承诺 <span aria-hidden="true">→</span></a>
         <a href="/civic-orderism/">阅读政治路线 <span aria-hidden="true">→</span></a>
-        <a href="/preparation/">组织建设与筹备状态 <span aria-hidden="true">→</span></a>
+        <a href="/preparation">组织筹建与首批核心成员招募 <span aria-hidden="true">→</span></a>
 </nav>
 </aside>
   </div>

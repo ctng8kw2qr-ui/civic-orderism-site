@@ -1,8 +1,8 @@
 ---
 title: "建立联系"
 date: 2026-07-19
-updated: 2026-10-05
-description: "了解公民秩序主义当前需要什么能力、什么样的人适合建立联系、初次联系会发生什么，以及组织筹备的正式法律边界。"
+updated: 2027-01-01
+description: "公民秩序主义面向全球华人招募首批核心成员。了解筹建任务、用人原则、来信内容和正式招募邮箱。"
 contentType: "页面"
 status: published
 listed: true
@@ -14,58 +14,54 @@ noindex: false
   <section class="inst4l-hero">
     <p class="inst4-eyebrow">ESTABLISHING CONTACT</p>
     <h1 class="inst4l-title">建立联系</h1>
-    <p class="inst4l-lead">公民秩序主义正在建设中，需要与能够长期承担专业责任的人建立联系。如果你在治理、法律、财务、技术、研究或传播方面有可以长期投入的能力，欢迎通过正式渠道与我们联系。</p>
+    <p class="inst4l-lead">公民秩序主义面向全球华人公开招募首批核心成员。如果你认同“不革命、不清算，和平完成中国政治转轨”的基本方向，愿意共同筹建组织，欢迎来信。</p>
   </section>
 
   <section class="inst4l-section">
     <div class="inst4l-section__head">
-      <p class="inst4-eyebrow">WHY CONTACT NOW</p>
-      <h2 class="inst4l-section__title">为什么现在值得建立联系</h2>
+      <p class="inst4-eyebrow">CURRENT PRIORITIES</p>
+      <h2 class="inst4l-section__title">首批核心成员要做什么</h2>
     </div>
-    <p>组织能力不能在政治变化发生时临时形成。当前阶段正在确定法人宗旨与业务范围、设计章程与治理规则、识别首届董事候选人，并筹备法律与财务制度。这些工作会直接决定组织长期的责任边界和工作方式。</p>
-    <p>在这个阶段建立联系，意味着可以参与规则的早期形成，而不是在结构定型之后被动加入。此时投入的专业判断，会沉淀为组织制度本身。</p>
-    <p>现阶段的目标不是扩大人数，而是建立少量、可信、能够长期合作的联系。我们不会因为联系得早而给予身份、职位或话语权；可以确定的是，早期的专业投入会实际影响组织如何建立。</p>
+    <p>首批核心成员将共同确定组织架构，凝聚政治共识，推进北美非营利法人设立，建立稳定、合法的组织体系。</p>
+    <p>我们将结合个人意愿、实际能力、专业特长和组织需要，明确每个人负责的工作和承担的责任。</p>
+    <p>经过一段时间的共同工作、相互了解和实际考察，再从核心成员中选拔董事，依法成立首届董事会。</p>
   </section>
 
   <section class="inst4l-section">
     <div class="inst4l-section__head">
-      <p class="inst4-eyebrow">WHAT IS NEEDED</p>
-      <h2 class="inst4l-section__title">当前需要哪些能力</h2>
-      <p class="inst4l-section__desc">以下能力对应正在推进的具体工作，不是一般性的兴趣方向。</p>
+      <p class="inst4-eyebrow">WHO WE ARE LOOKING FOR</p>
+      <h2 class="inst4l-section__title">我们看重什么</h2>
+      <p class="inst4l-section__desc">学历、经历、职业和社会地位都不是主要标准。我们更看重你的意志和想法，以及你是否愿意承担责任、付诸行动。</p>
     </div>
     <ul class="inst4l-checklist">
-      <li><strong>法律与合规</strong><span>非营利法人设立、章程与附例、董事责任、隐私与信息合规。</span></li>
-      <li><strong>财务与审计</strong><span>预算、账务、公共资产监督、财务报告与内部控制。</span></li>
-      <li><strong>研究与写作</strong><span>政治与制度研究、文本编辑、正式出版物的长期维护。</span></li>
-      <li><strong>技术与信息安全</strong><span>网站与出版系统、数据保护、账号与数字资产的长期管理。</span></li>
-      <li><strong>组织与运营</strong><span>会议与记录制度、授权流程、志愿者与协作者的边界管理。</span></li>
-      <li><strong>公共传播与翻译</strong><span>中文与英文材料的准确表达、对外沟通规范、长期内容维护。</span></li>
-      <li><strong>北美非营利治理经验</strong><span>加拿大或美国非营利组织的治理、注册与合规实务经验。</span></li>
+      <li><strong>坚定的意志</strong><span>面对困难和不确定性，愿意长期投入，履行承诺。</span></li>
+      <li><strong>独立的思想</strong><span>对国家和社会问题有自己的判断，敢于提出不同意见，也愿意修正自己的认识。</span></li>
+      <li><strong>组织纪律</strong><span>尊重共同制定的规则，服从组织纪律，执行依照正式程序作出的合法决定。</span></li>
+      <li><strong>团队协作</strong><span>尊重彼此的差异，能够分工合作，对自己承担的工作负责。</span></li>
     </ul>
   </section>
 
   <section class="inst4l-section">
     <div class="inst4l-section__head">
       <p class="inst4-eyebrow">WHAT HAPPENS NEXT</p>
-      <h2 class="inst4l-section__title">建立联系以后会发生什么</h2>
+      <h2 class="inst4l-section__title">沟通与双向选择</h2>
     </div>
     <ol class="inst4l-steps">
-      <li><span>01</span><div><strong>初步沟通</strong><p>通过电子邮件了解彼此关注的问题、专业背景与可投入的时间。</p></div></li>
-      <li><span>02</span><div><strong>具体协作</strong><p>围绕一项明确的工作进行小规模合作，观察判断力与协作方式。</p></div></li>
-      <li><span>03</span><div><strong>明确边界</strong><p>在继续之前，说明信息处理方式、工作边界与是否存在利益冲突。</p></div></li>
-      <li><span>04</span><div><strong>长期关系</strong><p>在持续合作的基础上，再讨论是否进入正式治理或专业角色。</p></div></li>
+      <li><span>01</span><div><strong>初次来信</strong><p>请简要介绍参与意愿和个人想法、个人经历与专业特长，以及希望承担的工作。</p></div></li>
+      <li><span>02</span><div><strong>相互了解</strong><p>我们愿意听取你的意见，也会就你关心的问题坦诚交流。双方都可以自主决定是否继续参与。</p></div></li>
+      <li><span>03</span><div><strong>明确分工</strong><p>正式参与组织工作前，双方先明确身份、职责和权限。</p></div></li>
     </ol>
-    <p class="inst4-route__intro">这一过程没有固定时间表。任何正式治理身份都必须在法人制度准备和法律程序完成后，依照章程与正式程序产生。</p>
+    <p class="inst4-route__intro">是否适合长期共事，需要在实际工作中逐步了解。</p>
   </section>
 
-  <section class="inst4l-section">
+  <section class="inst4l-section" id="contact">
     <div class="inst4l-section__head">
       <p class="inst4-eyebrow">CONTACT</p>
       <h2 class="inst4l-section__title">联系方式</h2>
-      <p class="inst4l-section__desc">第一次联系不需要提供身份证件、详细住址或其他不必要的敏感个人信息。可以先使用化名，并说明希望采用的联系方式。</p>
+      <p class="inst4l-section__desc">有意参与筹建，请将来信发至正式招募邮箱。初次来信可使用化名，无须提交正式简历、学历证明或身份证明材料。请勿发送详细住址等不必要的个人信息。</p>
     </div>
     <div class="inst4l-contact">
-      <p class="inst4l-contact__entry"><span>主联系邮箱</span><a href="mailto:civicorderism@gmail.com">civicorderism@gmail.com</a></p>
+      <p class="inst4l-contact__entry"><span>正式招募邮箱</span><a href="mailto:civicorderism@gmail.com">civicorderism@gmail.com</a></p>
       <p class="inst4l-contact__entry"><span>备用邮箱</span><a href="mailto:citizenorder@proton.me">citizenorder@proton.me</a></p>
     </div>
   </section>
@@ -73,18 +69,18 @@ noindex: false
   <section class="inst4l-section">
     <div class="inst4l-section__head">
       <p class="inst4-eyebrow">BOUNDARIES</p>
-      <h2 class="inst4l-section__title">建立联系代表什么，不代表什么</h2>
+      <h2 class="inst4l-section__title">参与和授权的边界</h2>
     </div>
-    <p>建立联系不等于加入组织。了解与传播、提供意见、提供专业建议，都不产生组织身份、成员资格、授权关系或任何正式职务。</p>
+    <p>建立联系不等于加入组织。关注、转发、公开支持、提供意见或私人联系，都不自动产生组织身份或授权关系。任何组织身份均不自动赋予未来的公共职务。</p>
     <p><strong>任何对外代表行为都必须建立在明确授权基础上。</strong>未经正式授权，任何人不得代表公民秩序主义进行对外沟通、表态、联络或建立政治关系。</p>
-    <p class="inst4l-link"><a href="/preparation">了解组织筹备的完整法律边界 <span aria-hidden="true">→</span></a></p>
+    <p class="inst4l-link"><a href="/preparation">阅读组织筹建及首批核心成员招募说明 <span aria-hidden="true">→</span></a></p>
   </section>
 
   <section class="inst4l-section">
     <div class="inst4l-section__head">
       <p class="inst4-eyebrow">CURRENT WORK</p>
-      <h2 class="inst4l-section__title">当前正式组织工作</h2>
-      <p class="inst4l-section__desc">北美非营利法人及首届董事会筹备，是公民秩序主义当前最重要、最明确的组织工作。</p>
+      <h2 class="inst4l-section__title">现阶段的基本原则</h2>
+      <p class="inst4l-section__desc">现阶段不建立公开聊天群或非正式社群，不开展募款活动，不收取会员费。参与筹建不自动取得董事资格。</p>
     </div>
     <p class="inst4l-link"><a href="/preparation/board">了解首届董事会筹备 <span aria-hidden="true">→</span></a></p>
   </section>

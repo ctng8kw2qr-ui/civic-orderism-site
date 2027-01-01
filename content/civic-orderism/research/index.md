@@ -40,7 +40,7 @@ noindex: false
 </a>
 <a class="inst4l-row" href="/civic-orderism/north-america-nonprofit-board-preparation-manifesto">
   <span class="inst4l-row__cell"><span class="inst4l-row__meta">2026-08-05</span><span class="inst4l-row__title">公民秩序主义北美非营利法人及董事会筹备宣言</span></span>
-  <span class="inst4l-row__desc">公民秩序主义正式启动北美非营利法人及首届董事会筹备，目标是为理论、制度、人才、数字资产和长期公共责任建立合法、稳定、克制的组织基础。</span>
+  <span class="inst4l-row__desc">公民秩序主义面向全球华人招募首批核心成员，共同筹建组织，推进北美非营利法人设立，再从核心成员中选拔董事，依法成立首届董事会。</span>
   <span class="inst4l-row__arrow" aria-hidden="true">→</span>
 </a>
 <a class="inst4l-row" href="/civic-orderism/possibility-of-peaceful-political-transition-in-china">

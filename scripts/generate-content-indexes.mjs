@@ -1084,9 +1084,9 @@ const readingRouteConfigs = [
     label: "组织准备",
     title: "为什么现在开始组织准备",
     description:
-      "理论不能永久停留在文章层面。非营利法人、首届董事会与长期研究准备，是把政治路线转化为现实能力的开始。",
+      "先招募首批核心成员，共同筹建组织，再从核心成员中选拔董事，依法成立首届董事会。",
     entries: [
-      { href: "/preparation", title: "北美非营利法人及首届董事会筹备" },
+      { href: "/preparation", title: "组织筹建及首批核心成员招募" },
       { href: "/preparation/board", title: "首届董事会筹备" },
       { href: "/participate", title: "参与方式" },
     ],

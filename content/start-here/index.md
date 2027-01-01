@@ -1,7 +1,7 @@
 ---
 title: "5分钟了解公民秩序主义"
 date: 2026-07-19
-updated: 2026-07-20
+updated: 2027-01-01
 description: "用五分钟了解公民秩序主义是什么、为什么是现在、政治转轨意味着什么、准备怎么做、最终想建立什么、现在做到哪里，以及接下来读什么。"
 contentType: "新读者入口"
 status: published
@@ -32,19 +32,19 @@ coverAlt: "一只手按在一排七个相同素面操纵杆中的第四个上，
 <a class="start-editorial-link" href="/china-future/"><span>国家承接与连续运行</span><span class="start-editorial-link__arrow" aria-hidden="true">→</span></a>
 <a class="start-editorial-link" href="/future-china/"><span>未来中国</span><span class="start-editorial-link__arrow" aria-hidden="true">→</span></a>
 <a class="start-editorial-link" href="/articles"><span>阅读地图</span><span class="start-editorial-link__arrow" aria-hidden="true">→</span></a>
-<a class="start-editorial-link" href="/preparation"><span>当前组织建设</span><span class="start-editorial-link__arrow" aria-hidden="true">→</span></a>
+<a class="start-editorial-link" href="/preparation"><span>组织筹建与招募说明</span><span class="start-editorial-link__arrow" aria-hidden="true">→</span></a>
 </div></div></section>
-    <section><span>06</span><div><h2>我们现在做到哪里</h2><p>北美非营利法人及首届董事会筹备中。首届董事会尚未依法产生，法人尚未完成注册，具体法域尚未确定。</p><div class="start-page__actions start-page__actions--editorial">
-<a class="start-editorial-link" href="/preparation/"><span>了解组织建设</span><span class="start-editorial-link__arrow" aria-hidden="true">→</span></a>
+    <section><span>06</span><div><h2>我们现在做到哪里</h2><p>公民秩序主义正面向全球华人招募首批核心成员，共同筹建组织。经过共同工作和实际考察，再从核心成员中选拔董事，依法成立首届董事会。北美非营利法人尚未注册，具体注册法域尚未确定，首届董事会尚未成立。</p><div class="start-page__actions start-page__actions--editorial">
+<a class="start-editorial-link" href="/participate"><span>了解参与方式</span><span class="start-editorial-link__arrow" aria-hidden="true">→</span></a>
 <a class="start-editorial-link" href="/preparation/board"><span>董事会筹备</span><span class="start-editorial-link__arrow" aria-hidden="true">→</span></a>
 </div></div></section>
     <section><span>07</span><div><h2>继续阅读</h2><p>读到这里，你已经有了完整的框架。下面六个入口，前五个对应网站的主要部分，最后一个是按阅读目的选择的阅读地图。</p>
       <div class="start-exits">
       <a class="start-exit" href="/theory/"><span class="start-exit__num" aria-hidden="true">01</span><span class="start-exit__body"><span class="start-exit__title">研究</span><span class="start-exit__desc">理解我们如何判断当前中国。</span></span></a>
       <a class="start-exit" href="/civic-orderism/"><span class="start-exit__num" aria-hidden="true">02</span><span class="start-exit__body"><span class="start-exit__title">政治路线</span><span class="start-exit__desc">了解和平政治转轨方案。</span></span></a>
-      <a class="start-exit" href="/preparation/"><span class="start-exit__num" aria-hidden="true">03</span><span class="start-exit__body"><span class="start-exit__title">组织建设</span><span class="start-exit__desc">了解为什么现在开始准备承接力量。</span></span></a>
+      <a class="start-exit" href="/preparation/"><span class="start-exit__num" aria-hidden="true">03</span><span class="start-exit__body"><span class="start-exit__title">组织建设</span><span class="start-exit__desc">了解首批核心成员的筹建任务。</span></span></a>
       <a class="start-exit" href="/about/"><span class="start-exit__num" aria-hidden="true">04</span><span class="start-exit__body"><span class="start-exit__title">关于</span><span class="start-exit__desc">了解公民秩序主义是谁。</span></span></a>
-      <a class="start-exit" href="/participate/"><span class="start-exit__num" aria-hidden="true">05</span><span class="start-exit__body"><span class="start-exit__title">参与</span><span class="start-exit__desc">了解目前可以如何参与。</span></span></a>
+      <a class="start-exit" href="/participate/"><span class="start-exit__num" aria-hidden="true">05</span><span class="start-exit__body"><span class="start-exit__title">参与</span><span class="start-exit__desc">了解来信内容与正式招募邮箱。</span></span></a>
       <a class="start-exit" href="/articles/"><span class="start-exit__num" aria-hidden="true">—</span><span class="start-exit__body"><span class="start-exit__title">阅读地图</span><span class="start-exit__desc">按阅读目的选择文章路径。</span></span></a>
       </div>
       <p class="start-exits__hint">不知道从哪里继续？<a href="/articles/">查看阅读地图 →</a></p>
