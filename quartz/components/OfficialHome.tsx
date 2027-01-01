@@ -107,11 +107,11 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
           <div class="wrap board-preparation-layout">
             <div>
               <p class="board-preparation-label">当前组织工作</p>
-              <h2 id="home-board-preparation">首届董事会筹建</h2>
-              <p class="board-preparation-lead">北美非营利法人及首届董事会正在筹备。</p>
-              <p class="board-preparation-status">法人尚未注册，首届董事会尚未成立。</p>
+              <h2 id="home-board-preparation">招募首批核心成员</h2>
+              <p class="board-preparation-lead">面向全球华人公开招募首批核心成员，共同筹建组织。</p>
+              <p class="board-preparation-status">先共同工作、相互了解，再从核心成员中选拔董事，依法成立首届董事会。</p>
               <a class="board-preparation-link" href="/preparation">
-                查看组织与文件 <span aria-hidden="true">→</span>
+                了解筹建与招募 <span aria-hidden="true">→</span>
               </a>
             </div>
             <div class="board-brief-card">
@@ -125,15 +125,15 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
               />
               <div>
                 <p class="board-brief-code">CO—2026—002</p>
-                <h3>董事会筹备简报</h3>
-                <p class="board-brief-meta">PDF · 15 页</p>
+                <h3>组织筹建与招募说明</h3>
+                <p class="board-brief-meta">V2.0 · PDF · 10 页</p>
                 <a
                   class="board-brief-button"
                   href="/files/civic-orderism-founding-board-brief-2026.pdf"
                   target="_blank"
                   rel="noopener"
                 >
-                  阅读简报（PDF）
+                  阅读说明（PDF）
                 </a>
               </div>
             </div>
@@ -348,7 +348,7 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
               </a>
               <a class="theory-org-entry" href="/preparation">
                 <h3>组织建设</h3>
-                <p>正式筹备文件</p>
+                <p>首批核心成员招募</p>
               </a>
               <a class="theory-org-entry" href="/about/initiator">
                 <h3>关于发起人</h3>
@@ -356,7 +356,7 @@ const OfficialHome: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
               </a>
             </div>
             <p class="org-status">
-              公民秩序主义目前处于组织筹备阶段，尚未完成法人注册及首届董事会设立，也不以政党身份运行。
+              公民秩序主义现处于组织筹建阶段，北美非营利法人尚未注册，首届董事会尚未成立，现阶段不以政党身份运行。
             </p>
           </div>
         </section>

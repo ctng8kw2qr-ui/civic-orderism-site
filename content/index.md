@@ -1,8 +1,8 @@
 ---
 title: "公民秩序主义"
 date: 2026-07-19
-updated: 2026-11-18
-description: "公民秩序主义正在建设中国和平政治转轨的政治路线与组织承接能力，推进北美非营利法人及首届董事会筹备。"
+updated: 2027-01-01
+description: "公民秩序主义面向全球华人公开招募首批核心成员，共同筹建组织。经过共同工作和相互考察，再从核心成员中选拔首届董事会成员。"
 contentType: "首页"
 status: published
 listed: true

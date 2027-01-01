@@ -2,7 +2,7 @@ import type { QuartzComponentConstructor } from "./types";
 import style from "./styles/preparationPage.scss";
 
 const PDF_HREF = "/files/civic-orderism-founding-board-brief-2026.pdf";
-const PDF_TITLE = "公民秩序主义 北美非营利法人及 首届董事会筹备说明";
+const PDF_TITLE = "组织筹建及首批核心成员招募说明";
 
 function PreparationPage() {
   return (
@@ -10,7 +10,13 @@ function PreparationPage() {
       <header class="preparation-document__head">
         <h1 class="preparation-document__title">组织与文件</h1>
         <p class="preparation-document__subtitle">
-          北美非营利法人及首届董事会筹备
+          公民秩序主义面向全球华人公开招募首批核心成员，共同筹建组织。
+        </p>
+        <p class="preparation-document__subtitle">
+          首批核心成员将共同确定组织架构，凝聚政治共识，推进北美非营利法人设立，明确分工与责任。
+        </p>
+        <p class="preparation-document__subtitle">
+          经过一段时间的共同工作、相互了解和实际考察，再从核心成员中选拔董事，依法成立首届董事会。
         </p>
       </header>
 
@@ -22,7 +28,7 @@ function PreparationPage() {
           <p class="preparation-document__file-label">
             OFFICIAL DOCUMENT <span aria-hidden="true">·</span> CO—2026—002
           </p>
-          <p class="preparation-document__file-meta">2026 · PDF · 15 PAGES</p>
+          <p class="preparation-document__file-meta">2027 · V2.0 · PDF · 10 页</p>
         </div>
         <h2
           class="preparation-document__file-title"
@@ -44,7 +50,7 @@ function PreparationPage() {
           <a
             class="preparation-document__button preparation-document__button--secondary"
             href={PDF_HREF}
-            download="civic-orderism-founding-board-brief-2026.pdf"
+            download="civic-orderism-core-members-2027-v2.0.pdf"
           >
             下载 PDF
           </a>
@@ -52,13 +58,16 @@ function PreparationPage() {
       </section>
 
       <p class="preparation-document__legal">
-        当前仅处于北美非营利法人与首届董事会前期筹备阶段，法人尚未依法成立，具体注册法域和首届董事会均尚未确定。
+        北美非营利法人尚未注册，具体注册法域尚未确定，首届董事会尚未成立。参与筹建不自动取得董事资格。
       </p>
 
       <p class="preparation-document__contact">
-        联系：<a href="mailto:civicorderism@gmail.com">civicorderism@gmail.com</a>
+        初次来信请简要介绍参与意愿、个人经历、专业特长及希望承担的工作，无须提交身份证明材料。
+      </p>
+      <p class="preparation-document__contact">
+        <span>正式招募邮箱：<a href="mailto:civicorderism@gmail.com">civicorderism@gmail.com</a></span>
         <span aria-hidden="true"> · </span>
-        备用：<a href="mailto:citizenorder@proton.me">citizenorder@proton.me</a>
+        <span>备用邮箱：<a href="mailto:citizenorder@proton.me">citizenorder@proton.me</a></span>
       </p>
     </main>
   );

@@ -12,7 +12,6 @@
   display: block;
   max-width: 46rem;
   margin: 0;
-  padding-bottom: 1.35rem;
 }
 
 .preparation-document__title {
@@ -35,6 +34,7 @@
 }
 
 .preparation-document__file {
+  margin-top: 1.35rem;
   max-width: 52rem;
   box-sizing: border-box;
   padding: 24px;
@@ -80,7 +80,7 @@
   letter-spacing: -0.01em;
   line-height: 1.55;
   overflow-wrap: anywhere;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .preparation-document__file-title a {
@@ -164,6 +164,10 @@
   line-height: 1.7;
 }
 
+.preparation-document__contact > span {
+  display: inline-block;
+}
+
 .preparation-document__contact a {
   color: var(--v6-brand-text);
   text-underline-offset: 3px;
@@ -180,8 +184,8 @@
     padding: 1.25rem var(--v6-gutter) 2.5rem;
   }
 
-  .preparation-document__head {
-    padding-bottom: 1.1rem;
+  .preparation-document__file {
+    margin-top: 1.1rem;
   }
 
   .preparation-document__title {
@@ -239,6 +243,14 @@ body[data-slug="preparation"] .center > hr {
 @media (max-width: 600px) {
   .preparation-document__file {
     padding: 16px;
+  }
+
+  .preparation-document__contact > span[aria-hidden] {
+    display: none;
+  }
+
+  .preparation-document__contact > span:not([aria-hidden]) {
+    display: block;
   }
 
   .preparation-document__actions {
